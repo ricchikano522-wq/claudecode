@@ -1,0 +1,216 @@
+window.TIMELINE = {
+ "duration": 59.03,
+ "srcWidth": 1080,
+ "css": ".title{top:300px;min-width:0;padding:22px 60px 26px}.title .lab{font-size:22px}.title .lab i{max-width:80px}.title .kick{display:none}.title .ttl{margin-top:6px;font-size:68px}.pill{top:1330px;font-size:44px;padding:16px 40px 20px;box-shadow:0 12px 30px rgba(60,40,30,.28)}.pill.two{top:1310px}.prog{display:none}",
+ "caps": [
+  [
+   0.26,
+   2.7,
+   "最初のお仕事が来なかった理由は",
+   0
+  ],
+  [
+   2.7,
+   3.54,
+   "<em>スキル不足</em>でも",
+   0
+  ],
+  [
+   3.54,
+   6.92,
+   "探し方を知らなかったからでも<br>なかったんです",
+   0,
+   1
+  ],
+  [
+   6.92,
+   9.12,
+   "じゃあ何が足りなかったのか",
+   0
+  ],
+  [
+   9.12,
+   11.12,
+   "それは探すことじゃなくて",
+   0
+  ],
+  [
+   11.12,
+   13.37,
+   "<em>見つけてもらうこと</em>だったんですよね",
+   0
+  ],
+  [
+   13.37,
+   16.05,
+   "どんなに美味しいコーヒーを入れられても",
+   0
+  ],
+  [
+   16.05,
+   18.970000000000002,
+   "そのお店が誰にも知られてない<br>場所にあったら",
+   0,
+   1
+  ],
+  [
+   18.970000000000002,
+   21.91,
+   "お客さんは一人も行かないですよね",
+   0
+  ],
+  [
+   21.91,
+   24.09,
+   "デザインも全く同じなんです",
+   0
+  ],
+  [
+   24.09,
+   26.310000000000002,
+   "技術を磨くのと同じくらい",
+   0
+  ],
+  [
+   26.310000000000002,
+   29.28,
+   "それ以上に<em>知ってもらうこと</em>が<br>大事なんです",
+   0,
+   1
+  ],
+  [
+   29.28,
+   34.26,
+   "発信を始めて2ヶ月目ぐらいの<br>時のことなんですが",
+   0,
+   1
+  ],
+  [
+   34.26,
+   36.44,
+   "インスタのストーリーを見てたら",
+   0
+  ],
+  [
+   36.44,
+   40.75,
+   "「デザイナー募集してます」っていう<br>投稿が流れてきたんです",
+   0,
+   1
+  ],
+  [
+   40.75,
+   43.599999999999994,
+   "これだ！と思って<em>勇気を出して応募</em>しました",
+   0
+  ],
+  [
+   43.599999999999994,
+   47.5,
+   "これが私が個人でいただいた<br><em>最初のお仕事</em>です",
+   0,
+   1
+  ],
+  [
+   47.5,
+   50.36,
+   "<em>クラウドソーシングでも営業でもなく</em>",
+   0
+  ],
+  [
+   50.36,
+   53.64,
+   "<em>インスタ</em>の中で見つけたお仕事だったんですよね",
+   0
+  ],
+  [
+   53.64,
+   56.059999999999995,
+   "つまりあの時<em>発信を始めてなかったら</em>",
+   0
+  ],
+  [
+   56.059999999999995,
+   59.03,
+   "この募集に出会うことすらなかったんです",
+   0
+  ]
+ ],
+ "titles": [
+  [
+   0,
+   13.1,
+   "FIRST JOB",
+   "",
+   "お仕事が来ない<em>本当の理由</em>"
+  ],
+  [
+   13.1,
+   29.1,
+   "MINDSET",
+   "",
+   "技術より<em>知ってもらう</em>こと"
+  ],
+  [
+   29.1,
+   59.03,
+   "MY STORY",
+   "",
+   "私の<em>最初のお仕事</em>の見つけ方"
+  ]
+ ],
+ "cards": [],
+ "panels": [],
+ "punches": [],
+ "figs": [
+  [
+   2.6,
+   6.65,
+   "原因は？",
+   "<div class=\"row\" data-t=\"2.7\"><div class=\"tag\">スキル不足<i class=\"strike\" data-x=\"5.48\"></i></div></div><div class=\"row\" data-t=\"3.54\"><div class=\"tag\">探し方<i class=\"strike\" data-x=\"5.680000000000001\"></i></div></div><div class=\"note\" data-t=\"5.48\">どちらでもなかった</div>",
+   "left:56px;top:600px;width:400px"
+  ],
+  [
+   9.02,
+   13.049999999999999,
+   "足りなかったのは",
+   "<div data-t=\"9.12\"><svg viewBox=\"0 0 340 150\"><g filter=\"url(#grainy)\"><circle cx=\"70\" cy=\"64\" r=\"44\" fill=\"none\" stroke=\"#9AA3A6\" stroke-width=\"14\"/><path d=\"M102 98 L140 136\" stroke=\"#9AA3A6\" stroke-width=\"18\" stroke-linecap=\"round\"/></g>\n  <text x=\"250\" y=\"88\" text-anchor=\"middle\" font-size=\"44\" font-weight=\"700\" fill=\"#6E7477\" font-family=\"Zen Kaku Gothic New\">探す</text><path d=\"M190 76 H310\" stroke=\"#BA685C\" stroke-width=\"6\" stroke-linecap=\"round\" data-x=\"10.159999999999998\" style=\"transform-origin:190px 76px\"/></svg></div>\n  <div class=\"flow\"><div class=\"ar\" data-t=\"10.92\">▼</div></div>\n  <div data-t=\"11.12\"><svg viewBox=\"0 0 340 170\"><g filter=\"url(#grainy)\"><path d=\"M170 10 L250 160 H90 Z\" fill=\"#F3B892\" opacity=\".85\"/><circle cx=\"170\" cy=\"62\" r=\"26\" fill=\"#BA685C\"/><path d=\"M128 160 Q170 88 212 160Z\" fill=\"#BA685C\"/></g>\n  <use href=\"#spark\" transform=\"translate(96,40) scale(14)\" fill=\"#BA685C\"/><use href=\"#spark\" transform=\"translate(252,58) scale(10)\" fill=\"#7A999B\"/></svg>\n  <div class=\"note\" style=\"margin-top:0\">見つけてもらう</div></div>",
+   "left:56px;top:600px;width:400px"
+  ],
+  [
+   13.2,
+   21.86,
+   "カフェで例えると",
+   "<svg viewBox=\"0 0 340 330\"><g filter=\"url(#grainy)\">\n  <rect x=\"0\" y=\"0\" width=\"70\" height=\"330\" fill=\"#8D8A86\"/><rect x=\"270\" y=\"0\" width=\"70\" height=\"330\" fill=\"#8D8A86\"/>\n  <rect x=\"70\" y=\"60\" width=\"200\" height=\"230\" fill=\"#E9D8C3\"/><path d=\"M60 60 H280 L262 104 H78Z\" fill=\"#BA685C\"/>\n  <path d=\"M84 60 L96 104 M120 60 L126 104 M158 60 L160 104 M196 60 L194 104 M234 60 L226 104\" stroke=\"#F6EEE3\" stroke-width=\"12\"/>\n  <rect x=\"100\" y=\"140\" width=\"80\" height=\"150\" fill=\"#5E4636\"/><rect x=\"196\" y=\"140\" width=\"56\" height=\"70\" fill=\"#97B5C7\"/>\n  <rect x=\"0\" y=\"290\" width=\"340\" height=\"40\" fill=\"#6E6A66\"/>\n  <path d=\"M210 252 h44 v30 a22 22 0 0 1 -44 0z\" fill=\"#FFFDF9\"/><path d=\"M254 260 a10 10 0 0 1 0 18\" fill=\"none\" stroke=\"#FFFDF9\" stroke-width=\"6\"/></g>\n  <path d=\"M222 238 c-8 -10 8 -16 0 -28 M238 238 c-8 -10 8 -16 0 -28\" stroke=\"#B5A69A\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>\n  <text x=\"140\" y=\"34\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#3B3F42\" font-family=\"Zen Kaku Gothic New\" data-t=\"16.05\">人通りのない裏路地…</text></svg>\n  <div class=\"note\" data-t=\"18.970000000000002\">お客さん 0人</div>",
+   "left:56px;top:600px;width:400px"
+  ],
+  [
+   21.81,
+   29.05,
+   "デザインも同じ",
+   "<svg viewBox=\"0 0 340 260\">\n  <g data-tilt=\"26.310000000000002,14\" style=\"transform-origin:170px 120px\">\n   <rect x=\"20\" y=\"114\" width=\"300\" height=\"12\" rx=\"6\" fill=\"#6E7477\"/>\n   <g data-t=\"24.09\"><rect x=\"10\" y=\"40\" width=\"130\" height=\"74\" rx=\"14\" fill=\"#fff\" stroke=\"#9AA3A6\" stroke-width=\"3\"/><text x=\"75\" y=\"88\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#3B3F42\" font-family=\"Zen Kaku Gothic New\">技術</text></g>\n   <g data-t=\"26.310000000000002\"><rect x=\"186\" y=\"34\" width=\"150\" height=\"80\" rx=\"14\" fill=\"#BA685C\"/><text x=\"261\" y=\"68\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#fff\" font-family=\"Zen Kaku Gothic New\">知って</text><text x=\"261\" y=\"100\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#fff\" font-family=\"Zen Kaku Gothic New\">もらう</text></g>\n  </g>\n  <path d=\"M170 126 L140 210 H200 Z\" fill=\"#B9A089\"/><rect x=\"100\" y=\"210\" width=\"140\" height=\"14\" rx=\"7\" fill=\"#8D7A68\"/></svg>\n  <div class=\"note\" data-t=\"26.610000000000003\">知ってもらう方が大事</div>",
+   "left:56px;top:600px;width:400px"
+  ],
+  [
+   29.18,
+   43.38,
+   "発信2ヶ月目",
+   "<svg viewBox=\"0 0 340 470\"><rect x=\"70\" y=\"0\" width=\"200\" height=\"420\" rx=\"34\" fill=\"#222\"/><rect x=\"80\" y=\"10\" width=\"180\" height=\"400\" rx=\"26\" fill=\"#F4ECE2\"/>\n  <rect x=\"94\" y=\"22\" width=\"152\" height=\"5\" rx=\"3\" fill=\"#BA685C\"/><circle cx=\"104\" cy=\"44\" r=\"10\" fill=\"#97B5C7\"/><rect x=\"120\" y=\"38\" width=\"70\" height=\"10\" rx=\"5\" fill=\"#B5A69A\"/>\n  <g data-t=\"36.44\"><rect x=\"96\" y=\"120\" width=\"148\" height=\"170\" rx=\"14\" fill=\"#fff\"/><text x=\"170\" y=\"170\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#3B3F42\" font-family=\"Zen Kaku Gothic New\">デザイナー</text><text x=\"170\" y=\"202\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#3B3F42\" font-family=\"Zen Kaku Gothic New\">募集してます</text><use href=\"#spark\" transform=\"translate(170,250) scale(14)\" fill=\"#BA685C\"/></g>\n  <g data-t=\"40.75\"><rect x=\"104\" y=\"318\" width=\"132\" height=\"50\" rx=\"25\" fill=\"#BA685C\"/><text x=\"170\" y=\"352\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" font-family=\"Zen Kaku Gothic New\">応募する！</text></g>\n  <text x=\"170\" y=\"455\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#6E7477\" font-family=\"Zen Kaku Gothic New\" data-t=\"34.26\">インスタのストーリー</text></svg>",
+   "left:56px;top:600px;width:400px"
+  ],
+  [
+   43.49999999999999,
+   53.470000000000006,
+   "最初のお仕事は",
+   "<div class=\"row\" data-t=\"47.5\"><div class=\"mk\">✕</div><div class=\"tag\" style=\"font-size:24px;white-space:nowrap;padding:12px 14px 14px\">クラウドソーシング</div></div><div class=\"row\" data-t=\"48.699999999999996\"><div class=\"mk\">✕</div><div class=\"tag\">営業</div></div><div class=\"row\" data-t=\"50.36\"><div class=\"mk ok\">◎</div><div class=\"tag hl\">インスタ</div></div>",
+   "left:56px;top:600px;width:400px"
+  ],
+  [
+   53.54,
+   59.03,
+   "つまり",
+   "<div class=\"flow\"><div class=\"box\" data-t=\"53.94\">発信を始める</div><div class=\"ar\" data-t=\"55.199999999999996\">▼</div><div class=\"box\" data-t=\"56.059999999999995\">募集に出会う</div><div class=\"ar\" data-t=\"57.0\">▼</div><div class=\"box hl\" data-t=\"57.4\">最初のお仕事</div></div>",
+   "left:56px;top:600px;width:400px"
+  ]
+ ]
+};

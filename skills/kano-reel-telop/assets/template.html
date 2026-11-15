@@ -103,6 +103,25 @@ body.preview{background:#777}
 .vpill > span:first-child{position:relative;z-index:7;white-space:nowrap}
 .vpill em{font-style:normal;color:#B5513F;
   background:linear-gradient(90deg,transparent 6%,rgba(243,178,140,.62) 6%,rgba(243,178,140,.62) 34%,transparent 34%);background-repeat:no-repeat;background-size:100% 0%}
+
+/* ===== 図解・イラストのカード（映像の上に重ねる） ===== */
+.fig{background:rgba(251,248,243,.97);border-radius:22px;padding:30px 26px 30px;box-shadow:0 18px 40px rgba(60,40,30,.28);transform-origin:50% 50%}
+.fig > *:not(.star){position:relative;z-index:7}
+.fig .fl{text-align:center;margin-bottom:16px}
+.fig .fl span{display:inline-flex;gap:10px;align-items:center;font-size:30px;font-weight:700;color:var(--slate);background:var(--ivory2);padding:6px 18px 8px;border-left:1.5px solid var(--line);border-right:1.5px solid var(--line)}
+.fig .fl b{color:var(--rose);font-size:18px}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig .row{display:flex;align-items:center;gap:14px;margin:14px 0;font-size:34px;font-weight:700;color:var(--slate)}
+.fig .tag{flex:1;background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 22px 12px;position:relative}
+.fig .tag.hl{background:var(--rose);color:#fff;border-color:var(--rose)}
+.fig .tag .strike{position:absolute;left:14px;right:14px;top:52%;height:5px;border-radius:5px;background:var(--rose);transform-origin:left}
+.fig .mk{width:54px;height:54px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#fff;background:#9AA3A6}
+.fig .mk.ok{background:var(--rose)}
+.fig .note{text-align:center;font-size:30px;font-weight:700;color:var(--rose);margin-top:12px}
+.fig .flow{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fig .flow .box{width:100%;text-align:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 10px 16px;font-size:34px;font-weight:700;color:var(--slate)}
+.fig .flow .box.hl{background:var(--rose);color:#fff;border-color:var(--rose)}
+.fig .flow .ar{font-size:34px;color:var(--rose);line-height:1}
 .prog{position:absolute;left:0;bottom:0;height:6px;background:var(--rose);display:block;opacity:.9}
 </style>
 </head>
@@ -180,6 +199,7 @@ const STAR = '<svg viewBox="-1 -1 2 2"><use href="#spark" fill="currentColor"/><
 const stars = () => ['tl','tr','bl','br'].map(p => `<span class="star ${p}">${STAR}</span>`).join('');
 if (TL.css) { const st = document.createElement('style'); st.textContent = TL.css; document.head.appendChild(st); }
 const vcaps = TL.vcaps || [];
+const figs = TL.figs || [];
 const caps = TL.caps || [], titles = TL.titles || [], cards = TL.cards || [], panels = TL.panels || [], punches = TL.punches || [];
 
 // ---------- 動きの部品 ----------
@@ -295,6 +315,31 @@ function animVpill(p, t) {
   }
 }
 
+
+// ---------- 図解・イラスト ----------
+// figs: [開始, 終了, ラベル, 中身HTML, 位置CSS]
+// 中身の要素に data-t="秒" を付けるとその時刻に出る。data-x は打ち消し線を引く時刻、data-tilt="秒,角度" は傾ける
+for (const [a, b, label, html, style] of figs) {
+  const it = add(a, b, (label ? `<div class="fl"><span><b>✦</b>${label}<b>✦</b></span></div>` : '') + html + stars(), 'fig grain frame', style || '');
+  it.kind = 'fig';
+  it.steps = [...it.d.querySelectorAll('[data-t]')].map(e => ({ e, t: +e.dataset.t }));
+  it.strikes = [...it.d.querySelectorAll('[data-x]')].map(e => ({ e, t: +e.dataset.x }));
+  it.tilts = [...it.d.querySelectorAll('[data-tilt]')].map(e => { const [t, deg] = e.dataset.tilt.split(',').map(Number); return { e, t, deg }; });
+  it.stars = [...it.d.querySelectorAll('.star')];
+}
+function animFig(it, t) {
+  const p = clamp((t - it.t0) / 0.4), out = ease(clamp((t - (it.t1 - 0.3)) / 0.3));
+  it.d.style.opacity = clamp(p * 2) * (1 - out);
+  it.d.style.transform = `scale(${(0.86 + 0.14 * back(p)) * (1 - 0.04 * out)}) translateY(${(1 - ease(p)) * 30}px)`;
+  for (const { e, t: st } of it.steps) {
+    const q = clamp((t - st) / 0.35);
+    e.style.opacity = q; e.style.transform = `translateY(${(1 - ease(q)) * 18}px) scale(${0.9 + 0.1 * back(q)})`;
+  }
+  for (const { e, t: st } of it.strikes) e.style.transform = `scaleX(${ease(clamp((t - st) / 0.3))})`;
+  for (const { e, t: st, deg } of it.tilts) e.style.transform = `rotate(${deg * back(clamp((t - st) / 0.6))}deg)`;
+  twinkle(it.stars, t);
+}
+
 // ---------- 上部見出し ----------
 for (const [a, b, lab, k, tt] of titles) {
   const it = add(a, b, `<div class="lab"><i></i>${lab}<i></i></div><div><span class="kick"><b>✦</b>${k}<b>✦</b></span></div><div><span class="ttl">${tt}</span></div>` + stars(), 'title grain frame');
@@ -380,7 +425,7 @@ function animPunch(it, t) {
 }
 
 const FR = 1 / 30;
-const anim = { vpill: animVpill, pill: animPill, title: animTitle, panel: animPanel, card: animCard, punch: animPunch };
+const anim = { fig: animFig, vpill: animVpill, pill: animPill, title: animTitle, panel: animPanel, card: animCard, punch: animPunch };
 window.seek = (t) => {
   if (!measured) measure();
   for (const it of items) {
