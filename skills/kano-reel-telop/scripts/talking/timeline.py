@@ -7,7 +7,8 @@
 
 story.py に書くもの（例: examples/talking_shusei/story.py）
   CAPS  = [(元の秒, 'j' or 's', ...), ...]
-          'j' 通常モードの字幕 : (秒, 'j', 前の小さい文字, 大きい文字, 後の小さい文字, トーン)
+          'j' 通常モードの字幕 : (秒, 'j', 前の小さい文字, 大きい文字, 後の小さい文字, トーン[, 大きい文字だけ遅れて出す元の秒])
+               トーンに box を足すと大きい文字が黄色の箱＋白文字になる（例 'y box'）
                トーン: n=白 / w=暖色(プラス) / c=寒色(マイナス) / y=黄 / p=ピンク。縦書きは 'c vt' のように vt を足す
           's' 解説モードの字幕 : (秒, 's', 文（<br>で改行・<em>で強調）, '' or 'c')
           字幕は次の字幕が出るまで出し続ける
@@ -18,6 +19,7 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
   BROLL = [{'clip': 動画のパス, 'from': 元の秒, 'to': 元の秒, 'ss': 素材の開始秒}, ...]
           from/to は「その字幕が出る元の秒」をそのまま書く（字幕の切り替わりとぴったり合う）
   ZOOM  = [{'from': 元の秒, 'to': 元の秒, 'scale': 1.15}]
+  BUBBLES = [(元の秒から, 元の秒まで, '文', x, y, 'l' or 'r'), ...]  吹き出し（相手の心の声など）。右下のリールのボタン（x 940〜・y 1000〜）を避ける
   LAG   = 0.1（字幕を声より少し遅らせる。早いと言われたら増やす）
   SFX_EXTRA = [(元の秒, '音の名前'), ...]  効果音を足す（名前は assets/talking/se.json）
   SFX_SKIP  = [元の秒, ...]                その秒（±0.3秒）に自動で付く効果音を外す
@@ -50,13 +52,14 @@ st = [min(DUR, o(c[0]) + LAG) for c in C]; st[0] = 0.05
 jc, sc = [], []
 for i, c in enumerate(C):
     e = st[i + 1] if i + 1 < len(C) else DUR
-    if c[1] == 'j': jc.append([st[i], e, c[2], c[3], c[4], c[5]])
+    if c[1] == 'j': jc.append([st[i], e, c[2], c[3], c[4], c[5]] + ([round(o(c[6]) + LAG, 3)] if len(c) > 6 else []))
     else: sc.append([st[i], e, c[2], c[3] if len(c) > 3 else ''])
 t = lambda s: round(min(DUR, o(s) + LAG), 3)
 nextj = lambda s: min([c[0] for c in jc if c[0] > o(s)] + [DUR])
 lab = lambda n: f'<div class="lab">—— ✦ {n} ✦ ——</div>'
 cards = story['CARDS'](t, nextj, lab, DUR) if 'CARDS' in story else []
-open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards}, ensure_ascii=False) + ';\n')
+bubbles = [[t(b[0]), t(b[1]), b[2], b[3], b[4], b[5] if len(b) > 5 else 'l'] for b in story.get('BUBBLES', [])]
+open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards, 'bubbles': bubbles}, ensure_ascii=False) + ';\n')
 
 mg = []
 for a, b, _ in sorted(cards):
@@ -78,10 +81,11 @@ if story.get('SFX', True):
     #   冒頭（最初の図解より前）の通常字幕には鳴らさない。黄・ピンクの決め言葉（kiran）だけ鳴らす
     #   最初の図解から後は、区切りの字幕（2つ目は…など）にも pop を鳴らす
     first = min([c[0] for c in cards] + [DUR])
-    for a, b, pre, big, post, tone in jc:
+    for r in jc:
+        a, big, tone = r[0], r[3], r[5]; at = r[6] if len(r) > 6 else a  # 大きい文字が遅れて出る時はその瞬間に鳴らす
         if not big: continue
-        if tone.split()[0] in ('y', 'p'): sfx.append([a, 'kiran'])
-        elif a >= first - 0.05: sfx.append([a, 'pop'])
+        if tone.split()[0] in ('y', 'p'): sfx.append([at, 'kiran'])
+        elif a >= first - 0.05: sfx.append([at, 'pop'])
     for a, b, html in cards:
         if 'img class="full"' in html: sfx.append([a, 'kiran']); continue
         sfx.append([a, 'scene'])

@@ -25,6 +25,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .sm{left:40px;right:40px;top:736px;text-align:center;font-size:51px;font-weight:700;color:#4A4642;line-height:2.0;white-space:normal;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
 .sm em{font-style:normal;color:var(--warmD)} .sm.c em{color:var(--coolD)}
 .sm .bx{background:#fff;padding:6px 18px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 4px 12px rgba(60,40,30,.12)}
+/* 大キーワードを黄色の箱＋白文字に（tone に box を足す） */
+.jp.box .L{display:table;margin:16px auto 8px;background:#E9AE2E;color:#fff!important;padding:4px 36px 16px;border-radius:20px;box-shadow:0 10px 26px rgba(70,45,10,.35);text-shadow:0 2px 0 rgba(120,70,0,.25)}
+/* 吹き出し [開始,終了,文,x,y,しっぽの向き l/r] */
+.bub{background:#fff;color:#3B3F42;font-weight:900;font-size:54px;line-height:1.3;padding:26px 40px 30px;border-radius:44px;box-shadow:0 12px 30px rgba(40,28,22,.35);white-space:nowrap}
+.bub::after{content:"";position:absolute;bottom:-30px;width:0;height:0;border:22px solid transparent;border-top:34px solid #fff}
+.bub.l::after{left:70px} .bub.r::after{right:70px}
 /* 解説カード */
 .card{left:60px;top:110px;width:960px;min-height:580px;background:var(--ivory);border-radius:22px;padding:40px 56px 44px;box-shadow:0 14px 34px rgba(60,40,30,.22)}
 .card .lab{text-align:center;font-family:"Cormorant Garamond";letter-spacing:.3em;font-size:26px;color:#9A8A7A}
@@ -58,13 +64,15 @@ const ST=(x,y)=>`<svg class="st" viewBox="-1 -1 2 2" style="left:${x-15}px;top:$
 function add(t0,t1,cls,html){const d=document.createElement('div');d.className='el '+cls;d.innerHTML=html;root.appendChild(d);const it={t0,t1,d};items.push(it);return it}
 function split(el){const out=[];const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();for(const ch of c.textContent){if(!ch.trim()){f.appendChild(document.createTextNode(ch));continue}const s=document.createElement('span');s.className='ch';s.textContent=ch;f.appendChild(s);out.push(s)}c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)}};walk(el);return out}
 // 通常モードの字幕 [開始,終了,前,大,後,トーン]
-for(const [a,b,pre,big,post,tone] of T.jcaps){
+for(const [a,b,pre,big,post,tone,bigAt] of T.jcaps){
   const plain=!big;
   const html=plain?`${pre?`<span class="ln s">${pre}</span>`:''}${post?`<span class="ln s">${post}</span>`:''}`
     :`${pre?`<span class="ln s">${pre}</span>`:''}<span class="ln L">${big}</span>${post?`<span class="ln s">${post}</span>`:''}`;
   const it=add(a,b,'jp '+(tone||'n')+(plain?' plain':''),html); it.kind='jp';
-  it.L=it.d.querySelector('.L'); it.S=[...it.d.querySelectorAll('.s')]; it.vt=it.d.classList.contains('vt'); if(it.vt&&it.L) it.C=split(it.L);
+  it.L=it.d.querySelector('.L'); it.S=[...it.d.querySelectorAll('.s')]; it.vt=it.d.classList.contains('vt'); if(it.vt&&it.L) it.C=split(it.L); it.bigAt=bigAt||a;
 }
+// 吹き出し [開始,終了,文,x,y,向き]
+for(const [a,b,txt,x,y,side] of (T.bubbles||[])){const it=add(a,b,'bub '+(side||'l'),txt);it.kind='bub';it.d.style.left=x+'px';it.d.style.top=y+'px';it.d.style.transformOrigin=(side==='r'?'85%':'15%')+' 110%'}
 // 解説モードの字幕 [開始,終了,文,トーン]
 for(const [a,b,txt,tone] of T.scaps){const it=add(a,b,'sm '+(tone||''),txt.split('<br>').map(l=>`<span class="bx">${l}</span>`).join('<br>'));it.kind='sm'}
 // 解説カード [開始,終了,中身HTML]
@@ -87,8 +95,9 @@ window.seek=t=>{
     if(it.kind==='jp'){
       it.S.forEach((s,i)=>{const p=ease(clamp((u-i*0.08)/0.25));s.style.opacity=p;s.style.transform=`translateY(${(1-p)*16}px)`});
       if(it.vt&&it.C){it.C.forEach((c,i)=>{const p=clamp((u-0.08-i*0.06)/0.28);c.style.opacity=clamp(p*2);c.style.transform=`translateY(${(1-back(p))*-60}px)`})}
-      else if(it.L){const p=clamp((u-0.04)/0.32);it.L.style.opacity=clamp(p*3);it.L.style.transform=`scale(${0.72+0.28*back(p)})`}
-    }else if(it.kind==='sm'){const p=ease(clamp(u/0.25));it.d.style.opacity=p;it.d.style.transform=`translateY(${(1-p)*10}px)`}
+      else if(it.L){const p=clamp((t-it.bigAt-0.04)/0.32);it.L.style.opacity=clamp(p*3);it.L.style.transform=`scale(${0.72+0.28*back(p)})`}
+    }else if(it.kind==='bub'){const p=clamp(u/0.3),o=ease(clamp((t-(it.t1-0.2))/0.2));it.d.style.opacity=clamp(p*3)*(1-o);it.d.style.transform=`scale(${0.6+0.4*back(p)})`}
+    else if(it.kind==='sm'){const p=ease(clamp(u/0.25));it.d.style.opacity=p;it.d.style.transform=`translateY(${(1-p)*10}px)`}
     else{
       const p=clamp(u/0.35),o=ease(clamp((t-(it.t1-0.25))/0.25));
       it.d.style.opacity=clamp(p*2)*(1-o);it.d.style.transform=`scale(${0.92+0.08*back(p)})`;

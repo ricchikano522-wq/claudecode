@@ -8,6 +8,7 @@ cut.json の例は examples/talking_shusei/cut.json。
   ranges   : 使う区間 [[開始秒, 終了秒], ...]（元動画の秒）。言い直し・噛み・カット指示の部分はここから外す
              3つ目に [開始, 終了, "A"] / "B" / "AB" を書くと、その端は無音で詰めずに指定秒のまま使う
              （語頭の小さい子音や、語の途中で切りたい時）
+  pause_after : 言い切りの間 [{"at": 元の秒, "sec": 0.15}]。次の言葉とくっついて切れて聞こえる所に、止めたコマ＋無音を挟む
   seg_fix  : 自動で切った後の細かい直し [{"seg": 直したい区間の開始秒(segs.json の値), "start"/"end": 新しい秒}]
              噛み（「しゃ写真」）や言葉の切れ端（「だからこそ」の「そ」）を音量の波形で探して切る時に使う
 
@@ -72,13 +73,28 @@ for fx in cfg.get('seg_fix', []):
         if abs(sg[0] - fx['seg']) < 0.02:
             if 'start' in fx: sg[0] = round(fx['start'] / F) * F
             if 'end' in fx: sg[1] = round(fx['end'] / F) * F
+# 言い切りの間：{"at": 元の秒, "sec": 長さ} の所で区間を分け、最後のコマを止めた無音を挟む
+#（次の言葉とくっついて「切れて聞こえる」所に使う。本人の指摘「応募しなくても…の直後が切れている」）
+PAUSE = {}
+for pz in cfg.get('pause_after', []):
+    at = round(pz['at'] / F) * F
+    for k, sg in enumerate(segs):
+        if sg[0] < at < sg[1]:
+            segs[k:k + 1] = [[sg[0], at], [at, at], [at, sg[1]]]; PAUSE[len([x for x in segs[:k + 1]])] = pz['sec']; break
 json.dump(segs, open(W + '/segs.json', 'w'))
 
 w = wave.open(W + '/src.wav'); sr = w.getframerate()
 A = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).astype(np.float32)
 L, aud = [], []
+NF = []
 for i, (a, b) in enumerate(segs):
-    nf = round((b - a) * 30); o = f'{W}/parts/v{i:03d}.mp4'
+    o = f'{W}/parts/v{i:03d}.mp4'
+    if i in PAUSE:  # 止めたコマ＋無音
+        nf = round(PAUSE[i] * 30); NF.append(nf)
+        sh('-ss', f'{max(0, a - 1 / 30):.4f}', '-i', src, '-an', '-frames:v', '1', '-vf', 'fps=30,scale=1080:1920', W + '/parts/still.png')
+        sh('-loop', '1', '-framerate', '30', '-i', W + '/parts/still.png', '-frames:v', str(nf), '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', o)
+        L.append(f"file '{o}'"); aud.append(np.zeros((round(nf / 30 * sr), 2), np.float32)); continue
+    nf = round((b - a) * 30); NF.append(nf)
     sh('-ss', f'{a:.4f}', '-i', src, '-an', '-frames:v', str(nf), '-vf', 'fps=30,scale=1080:1920',
        '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-threads', '2', o)
     L.append(f"file '{o}'")
@@ -88,7 +104,7 @@ for i, (a, b) in enumerate(segs):
 open(W + '/parts/list.txt', 'w').write('\n'.join(L))
 out = wave.open(W + '/audio.wav', 'wb'); out.setnchannels(2); out.setsampwidth(2); out.setframerate(sr)
 out.writeframes(np.concatenate(aud).astype(np.int16).tobytes()); out.close()
-json.dump([round((b - a) * 30) / 30 for a, b in segs], open(W + '/act.json', 'w'))
+json.dump([n / 30 for n in NF], open(W + '/act.json', 'w'))
 sh('-f', 'concat', '-safe', '0', '-i', W + '/parts/list.txt', '-i', W + '/audio.wav',
    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'pcm_s16le', W + '/raw.mov')
-print('区間', len(segs), '長さ', round(sum(round((b - a) * 30) / 30 for a, b in segs), 2), '秒 →', W + '/raw.mov')
+print('区間', len(segs), '長さ', round(sum(NF) / 30, 2), '秒 →', W + '/raw.mov')
