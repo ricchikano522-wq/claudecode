@@ -38,8 +38,21 @@
 
 - 元動画・台本・特典画像などは Google Drive で受け取ることが多い。Drive MCP で探し、`drive.usercontent.google.com` から落とす（環境のネットワーク許可が要る）
 - **イメージ動画の素材**：Drive フォルダ `1II8e4vcQfGtkH5bR62EyoiBX1HNsbI5C`（48本）。**縦長（1080×1920 など）だけ使う**。横長は使わない
-  - 使ったことのある縦長素材：`1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw`（ノートPCで作業）、`1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF`（口元に手・考え込む）、`1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y`（ソファでPC）
-  - ほかの縦長：`1f46ciET-3H9caN9rwD5E9mABpF7HMet8` `1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1` `1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK` `1ichNK_5WPbWk9-AwV-o2OaRpiLKwvu3O` `1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq` `1YxKpli69wrJ437uYjTA8Vc9cJ-X-zfMz` `1c7TmVZLb3BzoAdl_VnPWybyKmun_iSgg`（回転メタデータあり） `1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM` `1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS`
+  - 縦長素材の中身（Drive の ID・長さ）。言葉に合うものを選ぶ
+    | 内容 | ID | 長さ |
+    |---|---|---|
+    | ノートPCで作業（机・正面） | `1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw` | 6.5秒 |
+    | PCの前で口元に手・考え込む／悩む | `1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF` | 13.3秒 |
+    | ソファでノートPC | `1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y` | 4.8秒 |
+    | ソファでPC＋紅茶を飲む（ひと息） | `1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS` | 4.5秒 |
+    | ソファで本を読む（学ぶ） | `1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM` | 4.6秒 |
+    | メガネでノートに書き込む（勉強・計画） | `1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq` | 10.8秒 |
+    | ベランダの椅子でくつろぐ（自由・休む） | `1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1` | 5.5秒 |
+    | 紅茶を注ぐ（手元） | `1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK` | 6.8秒 |
+    | キッチンで飲み物を用意（後ろ姿） | `1YxKpli69wrJ437uYjTA8Vc9cJ-X-zfMz` | 10.7秒 |
+    | キッチンの手元（カップ） | `1f46ciET-3H9caN9rwD5E9mABpF7HMet8` | 9.0秒 |
+    | ケトルを持って歩く | `1ichNK_5WPbWk9-AwV-o2OaRpiLKwvu3O` | 1.4秒 |
+    | ベランダの椅子と植物（人なし・回転メタデータあり） | `1c7TmVZLb3BzoAdl_VnPWybyKmun_iSgg` | 2.2秒 |
   - 選ぶ時は各素材の1コマを並べた一覧を作り、言葉の内容に合うものを選ぶ
 - **本人の映像を含む動画は GitHub に上げない**（`.gitignore` 済み）
 
