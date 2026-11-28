@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Cormorant+Garamond:wght@500;600&display=block" rel="stylesheet">
+<style>
+:root{--ivory:#FBF8F3;--slate:#3B3F42;--rose:#BA685C;--line:rgba(130,90,75,.38);--warm:#FFD9BE;--cool:#B4D4EE;--warmD:#B5513F;--coolD:#4F7896}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:"Zen Kaku Gothic New",sans-serif;color:var(--slate);font-variant-numeric:lining-nums}
+.el{position:absolute;display:none}
+.ch{display:inline-block}
+/* 通常モード：ジャンプ率のある字幕 */
+.jp{left:80px;right:80px;top:150px;text-align:center;font-weight:900;color:#fff;line-height:1.08;
+ text-shadow:0 3px 0 rgba(40,28,22,.3),0 8px 26px rgba(40,28,22,.55)}
+.jp .ln{display:block;white-space:nowrap}
+.jp .s{font-size:76px}
+.jp .L{font-size:160px;letter-spacing:-.02em;margin:4px 0 2px}
+.jp .L i{font-style:normal;font-size:.66em}
+.jp.w .L{color:var(--warm)} .jp.c .L{color:var(--cool)} .jp.y .L{color:#FFE27A} .jp.p .L{color:#FFAA92}
+.jp.plain .s{font-size:80px}
+.jp.vt{left:auto;right:96px;top:150px;writing-mode:vertical-rl;text-align:start;line-height:1.12}
+.jp.vt .ln{display:block}
+.jp.vt .s{font-size:72px;margin:0 2px}
+.jp.vt .L{font-size:132px;margin:0 10px;letter-spacing:.02em}
+.jp.vt .tcy{text-combine-upright:all}
+/* 解説モード：小さめ・枠なし */
+.sm{left:40px;right:40px;top:736px;text-align:center;font-size:51px;font-weight:700;color:#4A4642;line-height:2.0;white-space:normal;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.sm em{font-style:normal;color:var(--warmD)} .sm.c em{color:var(--coolD)}
+.sm .bx{background:#fff;padding:6px 18px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 4px 12px rgba(60,40,30,.12)}
+/* 解説カード */
+.card{left:60px;top:110px;width:960px;min-height:580px;background:var(--ivory);border-radius:22px;padding:40px 56px 44px;box-shadow:0 14px 34px rgba(60,40,30,.22)}
+.card .lab{text-align:center;font-family:"Cormorant Garamond";letter-spacing:.3em;font-size:26px;color:#9A8A7A}
+.card .hd{font-family:"Shippori Mincho B1";font-weight:800;font-size:66px;text-align:center;margin:10px 0 24px;white-space:nowrap}
+.card .hd em{font-style:normal;color:var(--rose)}
+.row{display:flex;align-items:center;gap:18px;font-size:42px;font-weight:700;margin:16px 0}
+.mk{width:62px;height:62px;border-radius:50%;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;flex:none}
+.mk.c{background:#7E9BB3}
+.tag{flex:1;background:#fff;border:2px solid var(--line);border-radius:999px;padding:12px 28px 14px}
+.k{color:var(--warmD);background:linear-gradient(transparent 64%,rgba(243,178,140,.62) 64%,rgba(243,178,140,.62) 92%,transparent 92%)}
+.kc{color:var(--coolD);background:linear-gradient(transparent 64%,rgba(150,190,220,.55) 64%,rgba(150,190,220,.55) 92%,transparent 92%)}
+.note{text-align:center;font-size:36px;font-weight:700;color:var(--warmD);margin-top:18px}
+.note.c{color:var(--coolD)}
+.flow{display:flex;flex-direction:column;align-items:center;gap:4px}
+.flow .box{width:100%;text-align:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 10px 14px;font-size:40px;font-weight:700}
+.flow .box.hl{background:var(--rose);color:#fff;border-color:var(--rose)}
+.flow .ar{font-size:30px;color:var(--rose);line-height:1}
+.st{position:absolute;width:30px;height:30px;color:var(--rose)}
+.card img.full{display:block;width:100%;margin-top:14px;border-radius:10px;box-shadow:0 6px 16px rgba(60,40,30,.18)}
+.prof{position:relative;margin-top:6px}
+.prof img{display:block;width:100%}
+.prof .hl{position:absolute;left:-6px;right:-6px;bottom:-4px;height:20%;border:5px solid var(--rose);border-radius:14px;box-shadow:0 0 0 6px rgba(243,178,140,.45)}
+.prof .arrow{position:absolute;right:-8px;bottom:-70px;font-size:40px;font-weight:900;color:var(--rose)}
+</style></head><body><div id="root"></div>
+<script src="data.js"></script>
+<script>
+const T=window.DATA, root=document.getElementById('root'), items=[];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=p=>1-Math.pow(1-p,3);
+const back=p=>{const c=1.6;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const ST=(x,y)=>`<svg class="st" viewBox="-1 -1 2 2" style="left:${x-15}px;top:${y-15}px"><path fill="currentColor" d="M0,-1 C.08,-.08 .08,-.08 1,0 C.08,.08 .08,.08 0,1 C-.08,.08 -.08,.08 -1,0 C-.08,-.08 -.08,-.08 0,-1Z"/></svg>`;
+function add(t0,t1,cls,html){const d=document.createElement('div');d.className='el '+cls;d.innerHTML=html;root.appendChild(d);const it={t0,t1,d};items.push(it);return it}
+function split(el){const out=[];const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();for(const ch of c.textContent){if(!ch.trim()){f.appendChild(document.createTextNode(ch));continue}const s=document.createElement('span');s.className='ch';s.textContent=ch;f.appendChild(s);out.push(s)}c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)}};walk(el);return out}
+// 通常モードの字幕 [開始,終了,前,大,後,トーン]
+for(const [a,b,pre,big,post,tone] of T.jcaps){
+  const plain=!big;
+  const html=plain?`${pre?`<span class="ln s">${pre}</span>`:''}${post?`<span class="ln s">${post}</span>`:''}`
+    :`${pre?`<span class="ln s">${pre}</span>`:''}<span class="ln L">${big}</span>${post?`<span class="ln s">${post}</span>`:''}`;
+  const it=add(a,b,'jp '+(tone||'n')+(plain?' plain':''),html); it.kind='jp';
+  it.L=it.d.querySelector('.L'); it.S=[...it.d.querySelectorAll('.s')]; it.vt=it.d.classList.contains('vt'); if(it.vt&&it.L) it.C=split(it.L);
+}
+// 解説モードの字幕 [開始,終了,文,トーン]
+for(const [a,b,txt,tone] of T.scaps){const it=add(a,b,'sm '+(tone||''),txt.split('<br>').map(l=>`<span class="bx">${l}</span>`).join('<br>'));it.kind='sm'}
+// 解説カード [開始,終了,中身HTML]
+for(const [a,b,html] of T.cards){
+  const it=add(a,b,'card',html+ST(0,0)+ST(960,0)+ST(0,'100%')+ST(960,'100%'));it.kind='card';
+  it.steps=[...it.d.querySelectorAll('[data-t]')].map(e=>({e,t:+e.dataset.t}));
+  it.d.querySelectorAll('.st').forEach((s,i)=>{s.style.left=(i%2?945:-15)+'px';s.style.top=(i<2?-15:null);if(i>=2){s.style.top='auto';s.style.bottom='-15px'}});
+}
+let measured=false;
+function fit(){for(const it of items){if(it.kind!=='jp')continue;it.d.style.display='block';
+  if(it.d.classList.contains('vt')){for(const ln of it.d.querySelectorAll('.ln')){let fs=parseFloat(getComputedStyle(ln).fontSize);while(ln.scrollHeight>1280&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}it.d.style.display='none';continue}
+  if(it.L&&it.L.querySelector('br'))it.L.style.fontSize='124px';
+  for(const ln of it.d.querySelectorAll('.ln')){let fs=parseFloat(getComputedStyle(ln).fontSize);while(ln.scrollWidth>920&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}
+  it.d.style.display='none'}measured=true}
+window.seek=t=>{
+  if(!measured)fit();
+  for(const it of items){
+    const on=t>=it.t0-1/30&&t<it.t1-1/60; it.d.style.display=on?'block':'none'; if(!on)continue;
+    const u=t-it.t0;
+    if(it.kind==='jp'){
+      it.S.forEach((s,i)=>{const p=ease(clamp((u-i*0.08)/0.25));s.style.opacity=p;s.style.transform=`translateY(${(1-p)*16}px)`});
+      if(it.vt&&it.C){it.C.forEach((c,i)=>{const p=clamp((u-0.08-i*0.06)/0.28);c.style.opacity=clamp(p*2);c.style.transform=`translateY(${(1-back(p))*-60}px)`})}
+      else if(it.L){const p=clamp((u-0.04)/0.32);it.L.style.opacity=clamp(p*3);it.L.style.transform=`scale(${0.72+0.28*back(p)})`}
+    }else if(it.kind==='sm'){const p=ease(clamp(u/0.25));it.d.style.opacity=p;it.d.style.transform=`translateY(${(1-p)*10}px)`}
+    else{
+      const p=clamp(u/0.35),o=ease(clamp((t-(it.t1-0.25))/0.25));
+      it.d.style.opacity=clamp(p*2)*(1-o);it.d.style.transform=`scale(${0.92+0.08*back(p)})`;
+      for(const {e,t:st} of it.steps){const q=clamp((t-st)/0.35);e.style.opacity=q;e.style.transform=`translateY(${(1-ease(q))*16}px) scale(${0.92+0.08*back(q)})`}
+    }
+  }
+};
+document.fonts.ready.then(()=>{measured=false;seek(0)});
+</script></body></html>

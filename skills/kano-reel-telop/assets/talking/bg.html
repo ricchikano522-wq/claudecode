@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative}
+.grid{position:absolute;inset:0;background-color:#F6F0E7;background-image:linear-gradient(rgba(186,104,92,.13) 2px,transparent 2px),linear-gradient(90deg,rgba(186,104,92,.13) 2px,transparent 2px);background-size:60px 60px;background-position:-2px -2px}
+.n{position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .22  0 0 0 0 .19  0 0 0 0 .17  0 0 0 1.4 -.55'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>")}
+.st{position:absolute;width:30px;height:30px;color:#BA685C}
+</style></head><body><div class="grid"></div><div class="n"></div><div id="x"></div></body><script>
+const q=new URLSearchParams(location.search).get('m');
+const ST=(x,y)=>`<svg class="st" viewBox="-1 -1 2 2" style="left:${x-15}px;top:${y-15}px"><path fill="currentColor" d="M0,-1 C.08,-.08 .08,-.08 1,0 C.08,.08 .08,.08 0,1 C-.08,.08 -.08,.08 -1,0 C-.08,-.08 -.08,-.08 0,-1Z"/></svg>`;
+if(q==='n') document.getElementById('x').innerHTML=`<div style="position:absolute;left:40px;top:70px;width:1000px;height:1746px;border:1.5px solid rgba(130,90,75,.38);border-radius:56px"></div>`+ST(40,70)+ST(1040,70)+ST(40,1816)+ST(1040,1816);
+</script></html>

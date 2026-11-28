@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""顔出しの撮りっぱなし動画から、言い直し・無音を詰めた素材 raw.mov を作る。
+
+使い方: python3 cut.py <cut.json> <作業フォルダ>
+
+cut.json の例は examples/talking_shusei/cut.json。
+  src      : 元動画（1080x1920・30fps 前提）
+  ranges   : 使う区間 [[開始秒, 終了秒], ...]（元動画の秒）。言い直し・噛み・カット指示の部分はここから外す
+             3つ目に [開始, 終了, "A"] / "B" / "AB" を書くと、その端は無音で詰めずに指定秒のまま使う
+             （語頭の小さい子音や、語の途中で切りたい時）
+  seg_fix  : 自動で切った後の細かい直し [{"seg": 直したい区間の開始秒(segs.json の値), "start"/"end": 新しい秒}]
+             噛み（「しゃ写真」）や言葉の切れ端（「だからこそ」の「そ」）を音量の波形で探して切る時に使う
+
+やっていること（本人の指摘から決まった値。references/feedback-log.md 参照）:
+  - 16kHz の音量(dB)を 25ms ごとに測り、-50dB 未満を無音とみなす
+  - 区間の頭と尻は、声の始まり/終わりから EDGE=0.08 秒の余白を残す（語尾が切れない）
+  - 区間の中の 0.16 秒より長い無音は、前後 PAD=0.06 秒ずつ残して詰める（≒ 0.12 秒の間になる）
+  - 切れ目はすべて 1/30 秒（1コマ）にそろえる
+  - 映像は「映像だけ」をコマ数ぴったりで書き出し、音声は PCM のままサンプル数ぴったりでつなぐ
+    （AAC で区間ごとに書き出すと、つなぐたびに少しずつ口と声がずれる）
+  - 各区間の音声の頭 12ms・尻 30ms に短いフェードをかけ、プツッという音を防ぐ
+出力: segs.json（使った区間）, act.json（区間ごとの長さ）, parts/, audio.wav, raw.mov
+"""
+import json, os, subprocess, sys, wave
+import numpy as np
+
+TH, PAD, EDGE, MAXSIL, HOP, F = -50, 0.06, 0.08, 0.16, 0.025, 1 / 30
+
+cfg = json.load(open(sys.argv[1]))
+W = sys.argv[2]
+os.makedirs(W + '/parts', exist_ok=True)
+base = os.path.dirname(os.path.abspath(sys.argv[1]))
+src = cfg['src'] if os.path.isabs(cfg['src']) else os.path.join(base, cfg['src'])
+
+def sh(*a):
+    subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', *a], check=True)
+
+# 解析用 16kHz モノラルと、書き出し用の元の音声
+if not os.path.exists(W + '/a16.wav'):
+    sh('-i', src, '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', W + '/a16.wav')
+if not os.path.exists(W + '/src.wav'):
+    sh('-i', src, '-vn', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', W + '/src.wav')
+
+w = wave.open(W + '/a16.wav')
+x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+n = int(len(x) // (16000 * HOP)); k = int(16000 * HOP)
+db = np.array([20 * np.log10(np.sqrt(np.mean(x[i * k:(i + 1) * k] ** 2)) + 1e-9) for i in range(n)])
+
+segs = []
+for r in cfg['ranges']:
+    a, b = r[0], r[1]; fix = r[2] if len(r) > 2 else ''
+    v = db[int(round(a / HOP)):int(round(b / HOP))]; loud = np.where(v >= TH)[0]
+    if len(loud) == 0: continue
+    a2 = a if 'A' in fix else a + max(0, loud[0] * HOP - EDGE)
+    b2 = b if 'B' in fix else min(b, a + (loud[-1] + 1) * HOP + EDGE)
+    q = db[int(round(a2 / HOP)):int(round(b2 / HOP))] < TH; cur = a2; j = 0
+    while j < len(q):
+        if q[j]:
+            e = j
+            while e < len(q) and q[e]: e += 1
+            s0, e0 = a2 + j * HOP, a2 + e * HOP
+            if e0 - s0 > MAXSIL and j > 0 and e < len(q):
+                segs.append([cur, s0 + PAD]); cur = e0 - PAD
+            j = e
+        else:
+            j += 1
+    segs.append([cur, b2])
+
+segs = [[round(a / F) * F, round(b / F) * F] for a, b in segs if round(b / F) > round(a / F)]
+for fx in cfg.get('seg_fix', []):
+    for sg in segs:
+        if abs(sg[0] - fx['seg']) < 0.02:
+            if 'start' in fx: sg[0] = round(fx['start'] / F) * F
+            if 'end' in fx: sg[1] = round(fx['end'] / F) * F
+json.dump(segs, open(W + '/segs.json', 'w'))
+
+w = wave.open(W + '/src.wav'); sr = w.getframerate()
+A = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).astype(np.float32)
+L, aud = [], []
+for i, (a, b) in enumerate(segs):
+    nf = round((b - a) * 30); o = f'{W}/parts/v{i:03d}.mp4'
+    sh('-ss', f'{a:.4f}', '-i', src, '-an', '-frames:v', str(nf), '-vf', 'fps=30,scale=1080:1920',
+       '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-threads', '2', o)
+    L.append(f"file '{o}'")
+    s0 = round(a * sr); ns = round(nf / 30 * sr); seg = A[s0:s0 + ns].copy()
+    f1, f2 = int(0.012 * sr), int(0.03 * sr)
+    seg[:f1] *= np.linspace(0, 1, f1)[:, None]; seg[-f2:] *= np.linspace(1, 0, f2)[:, None]; aud.append(seg)
+open(W + '/parts/list.txt', 'w').write('\n'.join(L))
+out = wave.open(W + '/audio.wav', 'wb'); out.setnchannels(2); out.setsampwidth(2); out.setframerate(sr)
+out.writeframes(np.concatenate(aud).astype(np.int16).tobytes()); out.close()
+json.dump([round((b - a) * 30) / 30 for a, b in segs], open(W + '/act.json', 'w'))
+sh('-f', 'concat', '-safe', '0', '-i', W + '/parts/list.txt', '-i', W + '/audio.wav',
+   '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'pcm_s16le', W + '/raw.mov')
+print('区間', len(segs), '長さ', round(sum(round((b - a) * 30) / 30 for a, b in segs), 2), '秒 →', W + '/raw.mov')
