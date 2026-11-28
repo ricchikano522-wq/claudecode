@@ -19,6 +19,16 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
           from/to は「その字幕が出る元の秒」をそのまま書く（字幕の切り替わりとぴったり合う）
   ZOOM  = [{'from': 元の秒, 'to': 元の秒, 'scale': 1.15}]
   LAG   = 0.1（字幕を声より少し遅らせる。早いと言われたら増やす）
+  SFX_EXTRA = [(元の秒, '音の名前'), ...]  効果音を足す（名前は assets/talking/se.json）
+  SFX_SKIP  = [元の秒, ...]                その秒（±0.3秒）に自動で付く効果音を外す
+  SFX = False                              効果音を付けない
+  SPEED_FROM = [(元の秒, 倍速), ...]       その秒から先の倍速を変える（例：特典案内だけ速く）。切れ目はカットの境目（無音）にそろう
+
+効果音の自動ルール（sfx.json に書き出す。compose.py が声に重ねる）
+  - 通常字幕の大きいキーワード → pop（黄 y・ピンク p は kiran）
+  - 図解カードが出る → scene ／ 図解の項目が1行ずつ出る → pi
+  - 特典画像（img.full）→ kiran ／ プロフィールの強調枠（.hl）→ pikon
+  - 0.35秒以内に続く音は後ろを省く（鳴りすぎない）
 """
 import json, sys, runpy
 
@@ -60,6 +70,36 @@ for z in story.get('ZOOM', []):
     ins['zoom'].append({'start': t(z['from']), 'end': t(z['to']), 'scale': z.get('scale', 1.15)})
 json.dump(ins, open(W + '/inserts.json', 'w'), ensure_ascii=False, indent=1)
 
+import re
+sfx = []
+if story.get('SFX', True):
+    for a, b, pre, big, post, tone in jc:
+        if big: sfx.append([a, 'kiran' if tone.split()[0] in ('y', 'p') else 'pop'])
+    for a, b, html in cards:
+        if 'img class="full"' in html: sfx.append([a, 'kiran']); continue
+        sfx.append([a, 'scene'])
+        for m in re.finditer(r'class="(row|note|prof|hl)"[^>]*data-t="([0-9.]+)"', html):
+            k, tt = m.group(1), float(m.group(2))
+            if k == 'hl': sfx.append([tt, 'pikon'])
+            elif k != 'prof' and tt - a > 0.3: sfx.append([tt, 'pi'])
+    skip = [o(s) + LAG for s in story.get('SFX_SKIP', [])]
+    sfx = [e for e in sfx if not any(abs(e[0] - k) < 0.3 for k in skip)]
+    sfx += [[t(s), n] for s, n in story.get('SFX_EXTRA', [])]
+    sfx.sort(); out = []
+    for e in sfx:
+        if out and e[0] - out[-1][0] < 0.35: continue
+        out.append([round(e[0], 3), e[1]])
+    sfx = out
+json.dump(sfx, open(W + '/sfx.json', 'w'), ensure_ascii=False)
+sp = []
+for s0, v in story.get('SPEED_FROM', []):
+    tt = o(s0)
+    for j, (a, b) in enumerate(segs):  # 区間の頭（声の前の無音）で切り替える＝音が変にならない
+        if a - 1e-3 <= s0 <= b + 1e-3: tt = round(ns[j], 3)
+    sp.append([tt, v])
+json.dump(sp, open(W + '/speed.json', 'w'))
+if sp: print('倍速の切り替え', sp)
+print('効果音', len(sfx), '個')
 print('長さ', DUR, '秒 / 解説モード', mg)
 for c in sc:
     if not any(a - 0.05 <= c[0] and c[1] <= b + 0.05 for a, b in mg): print('注意: 図解の外に解説字幕', c)

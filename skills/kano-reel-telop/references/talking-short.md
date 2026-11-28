@@ -27,7 +27,7 @@
  ├ story.py    … 字幕・図解・イメージ動画・拡大を「元動画の秒」で書く
  ├ timeline.py → data.js / enable.txt / inserts.json（カット後の秒に自動で直す）
  ├ preview.py  → 静止画で確認（数秒）
- └ compose.py  → 完成 mp4（イメージ動画→2モードの配置→テロップ→1.08倍）
+ └ compose.py  → 完成 mp4（イメージ動画→2モードの配置→テロップ→効果音→倍速 1.12／告知 1.2）
 ```
 
 秒はすべて**元動画の秒**で書く。カットをやり直しても、story.py は書き直さなくてよい。
@@ -106,8 +106,11 @@ python3 scripts/talking/preview.py <作業フォルダ> 1.5,9,12.5,31,42.3,70,77
 ## 7. 書き出す（compose.py）
 
 ```bash
-python3 scripts/talking/compose.py <作業フォルダ> <出力.mp4> 1.08
+python3 scripts/talking/compose.py <作業フォルダ> <出力.mp4> 1.12
 ```
+
+- 倍速：本編 1.12倍。特典案内（公式LINE〜）は story.py の `SPEED_FROM = [(元の秒, 1.2)]` で 1.2倍
+- 効果音：timeline.py が自動で sfx.json を作り、compose.py が声に重ねる。素材は Drive「効果音」フォルダ（`assets/talking/se.json`、初回に作業フォルダの se/ へ自動で落とす）。足す・外すは story.py の `SFX_EXTRA` / `SFX_SKIP`、全部外すなら `--no-sfx`
 
 - 80秒で15〜20分。裏で走らせて待つ
 - テロップや倍速だけ直す時：`template.html` / `data.js` を直したら全部やり直し。倍速だけなら `--skip-render` で数分

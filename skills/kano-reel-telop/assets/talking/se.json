@@ -1,0 +1,13 @@
+{
+  "_memo": "かのさんの YouTube 編集用効果音（Drive「効果音」フォルダ 1B1-URtBaldOWrQB65ybAFIa7IgXkHZ9y）。音声ファイルはリポジトリに入れず、compose.py が作業フォルダの se/ に落とす。gain は声より小さく聞こえる量（dB）",
+  "folder": "1B1-URtBaldOWrQB65ybAFIa7IgXkHZ9y",
+  "sounds": {
+    "pop":    {"id": "1WM6mVewor3NpjTIVZcTPWTr2XIDyVLvm", "file": "ポピッ.mp3", "gain": -9, "use": "通常字幕の大きいキーワードが出る瞬間"},
+    "kiran":  {"id": "12x64On2uMYcJoxKEGIk5rIbgSzrseSnZ", "file": "キラン.mp3", "gain": -9, "use": "いちばん大事な一言（黄・ピンクのキーワード）、特典画像"},
+    "scene":  {"id": "1WnGGe_E07zA2EG3WaAad5adcfdAvKj6r", "file": "シーン切り替え1（楽器音）.mp3", "gain": -10, "use": "図解カードが出る（解説モードに切り替わる）瞬間"},
+    "pi":     {"id": "1Uvx9SgNBV00VY69k4Pgrv22_rs4tEpXx", "file": "ピッ（電子音）.mp3", "gain": -12, "use": "図解の項目・まとめが1行ずつ出る瞬間"},
+    "pikon":  {"id": "1sIjrhH5NRgYChltM9CEy274Z12TNE4kh", "file": "ピコン（ボタン音）.mp3", "gain": -10, "use": "プロフィールのリンク（URL行）を枠で強調する瞬間"},
+    "pinpon": {"id": "11tjzdx1UmoafDnCnqrIJ2AdjivFrLcG-", "file": "ピンポン.mp3", "gain": -10, "use": "正解・OKの場面（今回は未使用）"},
+    "timer":  {"id": "1IR80zscvT5xvFs6eUFP5bBQGl84w6PsO", "file": "時間制限（一定音）.mp3", "gain": -14, "use": "締切・急かす場面（今回は未使用）"}
+  }
+}

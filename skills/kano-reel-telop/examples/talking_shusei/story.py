@@ -64,3 +64,5 @@ BROLL = [
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 6, 'from': 28.7, 'to': 35.05},   # 時給100円以下 → 口元に手（6秒目から）
 ]
 ZOOM = [{'from': 20.5, 'to': 23.6, 'scale': 1.15}]  # 「実はそれ 契約の前 に防げます」だけ少し拡大
+
+SPEED_FROM = [(205.6, 1.2)]  # 「公式LINEでは…」の特典案内だけ 1.2倍（全体は compose.py の引数 1.12）

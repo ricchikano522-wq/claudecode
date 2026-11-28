@@ -3,13 +3,14 @@
 
 使い方: python3 compose.py <作業フォルダ> <出力.mp4> [倍速=1.08] [--skip-render]
   作業フォルダ: raw.mov, data.js, enable.txt, inserts.json, template.html（＋図解で使う画像）
-  --skip-render: テロップ層の書き出しを飛ばし、final_1x.mov から倍速だけやり直す
+  --skip-render: テロップ層の書き出しを飛ばし、final_1x.mov から効果音・倍速だけやり直す（数分）
+  --no-sfx     : 効果音を付けない
 
 手順
   1. raw_b.mov  : 拡大（ZOOM）→ イメージ動画（BROLL・縦長だけ・黒フィルター60%）を重ねる
   2. base.mov   : 通常モード（方眼背景＋角丸の動画カード）と、解説モード（上に図解・下に動画の窓）を enable.txt で切り替える
   3. final_1x.mov: scripts/build.sh でテロップ層（template.html）を4並列で書き出して重ねる（60秒あたり10〜15分）
-  4. 出力.mp4   : 全体を同じ倍速に（声の高さは保つ）。本人の決定は 1.08倍
+  4. 出力.mp4   : sfx.json の効果音を声に重ね、全体を同じ倍速に（声の高さは保つ）。本人の決定は 1.08倍
 """
 import json, os, subprocess, sys
 
@@ -61,7 +62,36 @@ if not SKIP:
     subprocess.run(['bash', SK + '/scripts/build.sh', W + '/base.mov', W, W + '/final_1x.mov'], check=True)
     subprocess.run(['rm', '-rf', W + '/frames'])
 
-ff('-i', W + '/final_1x.mov', '-filter_complex', f'[0:v]setpts=PTS/{SPEED},fps=30,format=yuv420p[v];[0:a]atempo={SPEED}[a]',
+# 効果音（sfx.json があれば声に重ねる。素材は Drive から作業フォルダの se/ に落とす）
+SE = json.load(open(A + '/se.json'))['sounds']
+sfx = json.load(open(W + '/sfx.json')) if os.path.exists(W + '/sfx.json') and '--no-sfx' not in sys.argv else []
+inputs = ['-i', W + '/final_1x.mov']; amix = []
+os.makedirs(W + '/se', exist_ok=True)
+for k, (tt, name) in enumerate(sfx):
+    f = f"{W}/se/{name}.mp3"
+    if not os.path.exists(f):
+        subprocess.run(['curl', '-sL', '-o', f, f"https://drive.usercontent.google.com/download?id={SE[name]['id']}&export=download&confirm=t"], check=True)
+    inputs += ['-i', f]
+    ms = int(round(tt * 1000))
+    amix.append(f"[{k + 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume={SE[name]['gain']}dB,adelay={ms}|{ms}[s{k}]")
+if amix:
+    af = ';'.join(amix) + ';[0:a]' + ''.join(f'[s{k}]' for k in range(len(amix))) + \
+         f'amix=inputs={len(amix) + 1}:duration=first:normalize=0,alimiter=limit=0.95[mx]'
+else:
+    af = '[0:a]anull[mx]'
+# 倍速：全体 SPEED。speed.json に [出力の秒, 倍速] があれば、そこから先だけ変える
+SP = json.load(open(W + '/speed.json')) if os.path.exists(W + '/speed.json') else []
+cuts = [[0, SPEED]] + [x for x in SP if x[0] > 0]
+n = len(cuts)
+vf = f'[0:v]split={n}' + ''.join(f'[vi{i}]' for i in range(n)) + ';' if n > 1 else '[0:v]null[vi0];'
+af += f';[mx]asplit={n}' + ''.join(f'[ai{i}]' for i in range(n)) if n > 1 else ';[mx]anull[ai0]'
+for i, (a, v) in enumerate(cuts):
+    b = f':{cuts[i + 1][0]}' if i + 1 < n else ''
+    vf += f'[vi{i}]trim={a}{b},setpts=PTS-STARTPTS,setpts=PTS/{v}[vo{i}];'
+    af += f';[ai{i}]atrim={a}{b},asetpts=PTS-STARTPTS,atempo={v}[ao{i}]'
+vf += ''.join(f'[vo{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=0,fps=30,format=yuv420p[v]'
+af += ';' + ''.join(f'[ao{i}]' for i in range(n)) + f'concat=n={n}:v=0:a=1[a]'
+ff(*inputs, '-filter_complex', vf + ';' + af,
    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-threads', '3',
    '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT)
 d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', OUT], capture_output=True, text=True).stdout.strip()
