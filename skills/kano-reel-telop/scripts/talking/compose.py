@@ -5,6 +5,7 @@
   作業フォルダ: raw.mov, data.js, enable.txt, inserts.json, template.html（＋図解で使う画像）
   --skip-render: テロップ層の書き出しを飛ばし、final_1x.mov から効果音・倍速だけやり直す（数分）
   --no-sfx     : 効果音を付けない
+  --prep       : イメージ動画・拡大を入れた raw_b.mov だけ作って終わる（静止画の確認用・数分）
   --end <秒>   : カット後の秒（倍速前）でそこまでにする。YouTube 版は特典案内（公式LINE〜）を落とす＝speed.json の切り替え秒を使う
 
 手順
@@ -55,6 +56,8 @@ if not SKIP:
     ff(*inputs, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '0:a',
        '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-threads', '3', '-c:a', 'pcm_s16le', W + '/raw_b.mov')
 
+    if '--prep' in sys.argv:  # イメージ動画・拡大を入れた raw_b.mov だけ作る（preview.py で確かめる用）
+        print('raw_b.mov を作りました'); sys.exit(0)
     E = open(W + '/enable.txt').read().strip()
     ff('-i', W + '/raw_b.mov', '-loop', '1', '-framerate', '30', '-i', A + '/over_n.png', '-loop', '1', '-framerate', '30', '-i', A + '/over_e.png',
        '-filter_complex',
