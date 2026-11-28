@@ -24,8 +24,8 @@ CAPS = [
 (91.81,'s',"どんな想いで制作していて<br><em>強み</em>は何なのかまで伝わるんです",""),
 (95.81,'s',"さらにSNSを育てておけば<br>応募しなくても",""),
 (98.89,'s',"<em>お問い合わせが届く</em>ようになります",""),
-(100.63,'j',"実際に受講生の中には","看護師","のお仕事を続けながら","w"),
-(104.95,'j',"本業中に","案件を受注","された方もいるんです","w"),
+(100.63,'s',"実際に受講生の中には<br><em>看護師のお仕事</em>を続けながら",""),
+(104.95,'s',"本業中に<em>案件を受注</em>された方も<br>いるんです",""),
 (108.97,'j',"公式LINEでは","案件で失敗<br>しないための","「案件単価表」を含む","n"),
 (113.41,'s',"「<em>デザイン×SNS集客×AI</em><br>完全スターターパック」",""),
 (117.13,'s',"<em>16大特典</em>をプレゼントしています",""),
@@ -42,18 +42,17 @@ def CARDS(t, nextj, lab, DUR):
      +f'<div class="row" data-t="{t(74.4)}"><div class="mk c">1</div><div class="tag">自分で「できます」と伝える</div></div>'
      +f'<div class="row" data-t="{t(76.43)}"><div class="mk">2</div><div class="tag"><span class="k">第三者の声・口コミ</span></div></div>'
      +f'<div class="note" data-t="{t(78.4)}">→ 第三者の言葉のほうが説得力がある</div>'],
-    [t(84.57),nextj(84.57),lab('POINT 03')+'<div class="hd">装備③ <em>自分のSNS</em></div>'
+    [t(84.57),t(100.63),lab('POINT 03')+'<div class="hd">装備③ <em>自分のSNS</em></div>'
      +f'<div class="row" data-t="{t(84.6)}"><div class="mk c">1</div><div class="tag">ポートフォリオ＝作品だけで判断</div></div>'
      +f'<div class="row" data-t="{t(88.71)}"><div class="mk">2</div><div class="tag">発信で <span class="k">人柄・想い・強み</span> まで</div></div>'
      +f'<div class="note" data-t="{t(99.04)}">応募しなくても <span class="k">お問い合わせ</span> が届く</div>'],
+    [t(100.63),nextj(100.63),'<div style="margin:-12px -26px -16px">'+lab('VOICE')+f'<img class="full" src="review.jpg" data-t="{t(100.63)}"></div>'],   # 看護師の受講生の実績画像
     [t(113.41),t(119.09),'<div style="margin:-12px -26px -16px">'+lab('PRESENT')+f'<img class="full" src="bonus.jpg" data-t="{t(113.41)}"></div>'],
     [t(119.09),DUR,'<div class="lab">—— ✦ HOW TO GET ✦ ——</div><div class="hd">プロフィールの<em>リンク</em>から</div>'
      +f'<div class="prof" data-t="{t(119.09)}"><img src="prof_top.jpg" style="border-radius:12px 12px 0 0"><img src="prof_bot.jpg" style="border-radius:0 0 12px 12px"><div class="hl" data-t="{t(121.35)}"></div></div>'],
     ]
 BROLL = [
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 8.82, 'to': 18.16},    # 実績がないと見えない → 口元に手・考え込む
-    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 100.63, 'to': 104.95}, # 看護師を続けながら → 紅茶を飲みながらPC
-    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': 104.95, 'to': 108.97}, # 本業中に受注 → ソファでPC
 ]
 BUBBLES = [   # 相手（クライアント）の心の声
     (11.1, 18.16, 'どんなものを<br>納品してくれるの？', 70, 520, 'l'),
