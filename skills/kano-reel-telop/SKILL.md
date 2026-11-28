@@ -150,7 +150,8 @@ bash scripts/build.sh <動画> <作業フォルダ> <出力.mp4> [再生速度]
 python3 scripts/talking/cut.py      <作業>/cut.json <作業>     # 言い直しを外し、無音を詰め、口と声をぴったり合わせる → raw.mov
 python3 scripts/talking/timeline.py <作業>/story.py <作業>     # 字幕・図解・イメージ動画（元動画の秒で書く）→ data.js など
 python3 scripts/talking/preview.py  <作業> 1.5,9,42.3          # 静止画で確認
-python3 scripts/talking/compose.py  <作業> <出力.mp4> 1.14     # イメージ動画→2モード配置→テロップ→効果音→倍速
+python3 scripts/talking/compose.py  <作業> <出力.mp4> 1.14     # イメージ動画→2モード配置→テロップ→効果音→倍速→音量
+python3 scripts/talking/compose.py  <作業> <YouTube版.mp4> 1.14 --skip-render --end 66.6   # YouTube 版＝特典案内を落とすだけ
 ```
 
 - レイアウトは2モード：通常（方眼背景＋角丸の動画カード＋ジャンプ率のある白い字幕）と、解説（上に図解カード・下に動画の窓・1行ずつ白枠の字幕）

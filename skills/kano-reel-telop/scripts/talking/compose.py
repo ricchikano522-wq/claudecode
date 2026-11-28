@@ -5,6 +5,7 @@
   作業フォルダ: raw.mov, data.js, enable.txt, inserts.json, template.html（＋図解で使う画像）
   --skip-render: テロップ層の書き出しを飛ばし、final_1x.mov から効果音・倍速だけやり直す（数分）
   --no-sfx     : 効果音を付けない
+  --end <秒>   : カット後の秒（倍速前）でそこまでにする。YouTube 版は特典案内（公式LINE〜）を落とす＝speed.json の切り替え秒を使う
 
 手順
   1. raw_b.mov  : 拡大（ZOOM）→ イメージ動画（BROLL・縦長だけ・黒フィルター60%）を重ねる
@@ -19,8 +20,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SK = os.path.dirname(os.path.dirname(HERE))
 A = SK + '/assets/talking'
 W, OUT = sys.argv[1], sys.argv[2]
+END = None
+if '--end' in sys.argv:  # --end <秒>：カット後の秒（倍速前）でそこまでにする。YouTube 版で特典案内を落とす時など
+    k = sys.argv.index('--end'); END = float(sys.argv[k + 1]); del sys.argv[k:k + 2]
 args = [a for a in sys.argv[3:] if not a.startswith('--')]
-SPEED = float(args[0]) if args else 1.08
+SPEED = float(args[0]) if args else 1.14
 SKIP = '--skip-render' in sys.argv
 
 def ff(*a):
@@ -66,6 +70,7 @@ if not SKIP:
 # 効果音（sfx.json があれば声に重ねる。素材は Drive から作業フォルダの se/ に落とす）
 SE = json.load(open(A + '/se.json'))['sounds']
 sfx = json.load(open(W + '/sfx.json')) if os.path.exists(W + '/sfx.json') and '--no-sfx' not in sys.argv else []
+if END: sfx = [e for e in sfx if e[0] < END - 0.3]
 inputs = ['-i', W + '/final_1x.mov']; amix = []
 os.makedirs(W + '/se', exist_ok=True)
 for k, (tt, name) in enumerate(sfx):
@@ -82,12 +87,12 @@ else:
     af = '[0:a]anull[mx]'
 # 倍速：全体 SPEED。speed.json に [出力の秒, 倍速] があれば、そこから先だけ変える
 SP = json.load(open(W + '/speed.json')) if os.path.exists(W + '/speed.json') else []
-cuts = [[0, SPEED]] + [x for x in SP if x[0] > 0]
+cuts = [[0, SPEED]] + [x for x in SP if x[0] > 0 and (END is None or x[0] < END)]
 n = len(cuts)
 vf = f'[0:v]split={n}' + ''.join(f'[vi{i}]' for i in range(n)) + ';' if n > 1 else '[0:v]null[vi0];'
 af += f';[mx]asplit={n}' + ''.join(f'[ai{i}]' for i in range(n)) if n > 1 else ';[mx]anull[ai0]'
 for i, (a, v) in enumerate(cuts):
-    b = f':{cuts[i + 1][0]}' if i + 1 < n else ''
+    b = f':{cuts[i + 1][0]}' if i + 1 < n else (f':{END}' if END else '')
     vf += f'[vi{i}]trim={a}{b},setpts=PTS-STARTPTS,setpts=PTS/{v}[vo{i}];'
     af += f';[ai{i}]atrim={a}{b},asetpts=PTS-STARTPTS,atempo={v}[ao{i}]'
 vf += ''.join(f'[vo{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=0,fps=30,format=yuv420p[v]'

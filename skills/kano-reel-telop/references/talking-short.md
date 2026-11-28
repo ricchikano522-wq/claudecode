@@ -116,7 +116,8 @@ python3 scripts/talking/compose.py <作業フォルダ> <出力.mp4> 1.14
 
 - 80秒で15〜20分。裏で走らせて待つ
 - テロップや倍速だけ直す時：`template.html` / `data.js` を直したら全部やり直し。倍速だけなら `--skip-render` で数分
-- 出力は `/home/user/claudecode/reel-sample/kano_short_<名前>_v<番号>.mp4`（`.gitignore` 済み）。版ごとに番号を上げて、前の版と見比べられるようにする
+- **YouTube ショート版**：リール版の後に `--skip-render --end <特典案内の開始秒>` で書き出す（数分）。特典案内（公式LINE〜）を落とすだけで、ほかはリール版と同じ。秒は `speed.json` の切り替え秒（今回 66.6）
+- 出力は `/home/user/claudecode/reel-sample/kano_short_<名前>_v<番号>.mp4`（YouTube 版は `_youtube_v<番号>`）（`.gitignore` 済み）。版ごとに番号を上げて、前の版と見比べられるようにする
 
 ## 8. デザインの数値（template.html）
 
