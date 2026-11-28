@@ -25,7 +25,8 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
   SPEED_FROM = [(元の秒, 倍速), ...]       その秒から先の倍速を変える（例：特典案内だけ速く）。切れ目はカットの境目（無音）にそろう
 
 効果音の自動ルール（sfx.json に書き出す。compose.py が声に重ねる）
-  - 通常字幕の大きいキーワード → pop（黄 y・ピンク p は kiran）
+  - 黄 y・ピンク p の決め言葉 → kiran（どこでも）
+  - 通常字幕の大きいキーワード → pop。ただし最初の図解より前（冒頭のつかみ）は鳴らさない（うるさいと言われた）
   - 図解カードが出る → scene ／ 図解の項目が1行ずつ出る → pi
   - 特典画像（img.full）→ kiran ／ プロフィールの強調枠（.hl）→ pikon
   - 0.35秒以内に続く音は後ろを省く（鳴りすぎない）
@@ -73,8 +74,14 @@ json.dump(ins, open(W + '/inserts.json', 'w'), ensure_ascii=False, indent=1)
 import re
 sfx = []
 if story.get('SFX', True):
+    # 本人の指示「うるさい。強調したい時と図解を出す時だけ」：
+    #   冒頭（最初の図解より前）の通常字幕には鳴らさない。黄・ピンクの決め言葉（kiran）だけ鳴らす
+    #   最初の図解から後は、区切りの字幕（2つ目は…など）にも pop を鳴らす
+    first = min([c[0] for c in cards] + [DUR])
     for a, b, pre, big, post, tone in jc:
-        if big: sfx.append([a, 'kiran' if tone.split()[0] in ('y', 'p') else 'pop'])
+        if not big: continue
+        if tone.split()[0] in ('y', 'p'): sfx.append([a, 'kiran'])
+        elif a >= first - 0.05: sfx.append([a, 'pop'])
     for a, b, html in cards:
         if 'img class="full"' in html: sfx.append([a, 'kiran']); continue
         sfx.append([a, 'scene'])
