@@ -26,7 +26,8 @@ CAPS = [
 (98.89,'s',"<em>お問い合わせが届く</em>ようになります",""),
 (100.63,'s',"実際に受講生の中には<br><em>看護師のお仕事</em>を続けながら",""),
 (104.95,'s',"本業中に<em>案件を受注</em>された方も<br>いるんです",""),
-(108.97,'j',"公式LINEでは","案件で失敗<br>しないための","「案件単価表」を含む","n"),
+(108.97,'s',"公式LINEでは<br>案件で失敗しないための",""),
+(111.83,'s',"「<em>案件単価表</em>」を含む",""),
 (113.41,'s',"「<em>デザイン×SNS集客×AI</em><br>完全スターターパック」",""),
 (117.13,'s',"<em>16大特典</em>をプレゼントしています",""),
 (119.09,'s',"配布が終わる前に今のうちに",""),
@@ -47,6 +48,7 @@ def CARDS(t, nextj, lab, DUR):
      +f'<div class="row" data-t="{t(88.71)}"><div class="mk">2</div><div class="tag">発信で <span class="k">人柄・想い・強み</span> まで</div></div>'
      +f'<div class="note" data-t="{t(99.04)}">応募しなくても <span class="k">お問い合わせ</span> が届く</div>'],
     [t(100.63),nextj(100.63),'<div style="margin:-12px -26px -16px">'+lab('VOICE')+f'<img class="full" src="review.jpg" data-t="{t(100.63)}"></div>'],   # 看護師の受講生の実績画像
+    [t(108.97),t(113.41),'<div style="margin:-12px -26px -16px">'+lab('PRESENT')+f'<img class="full" src="tanka.jpg" data-t="{t(108.97)}"></div>'],   # 案件単価表（特典の1つ）の画像
     [t(113.41),t(119.09),'<div style="margin:-12px -26px -16px">'+lab('PRESENT')+f'<img class="full" src="bonus.jpg" data-t="{t(113.41)}"></div>'],
     [t(119.09),DUR,'<div class="lab">—— ✦ HOW TO GET ✦ ——</div><div class="hd">プロフィールの<em>リンク</em>から</div>'
      +f'<div class="prof" data-t="{t(119.09)}"><img src="prof_top.jpg" style="border-radius:12px 12px 0 0"><img src="prof_bot.jpg" style="border-radius:0 0 12px 12px"><div class="hl" data-t="{t(121.35)}"></div></div>'],
