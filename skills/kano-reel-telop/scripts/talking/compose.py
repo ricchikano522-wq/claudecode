@@ -10,7 +10,8 @@
   1. raw_b.mov  : 拡大（ZOOM）→ イメージ動画（BROLL・縦長だけ・黒フィルター60%）を重ねる
   2. base.mov   : 通常モード（方眼背景＋角丸の動画カード）と、解説モード（上に図解・下に動画の窓）を enable.txt で切り替える
   3. final_1x.mov: scripts/build.sh でテロップ層（template.html）を4並列で書き出して重ねる（60秒あたり10〜15分）
-  4. 出力.mp4   : sfx.json の効果音を声に重ね、全体を同じ倍速に（声の高さは保つ）。本人の決定は 1.08倍
+  4. 出力.mp4   : sfx.json の効果音を声に重ね、倍速に（声の高さは保つ）
+  5. 音量       : -14 LUFS・ピーク -1dB 以下にそろえる（SNSで小さく聞こえない）
 """
 import json, os, subprocess, sys
 
@@ -94,5 +95,19 @@ af += ';' + ''.join(f'[ao{i}]' for i in range(n)) + f'concat=n={n}:v=0:a=1[a]'
 ff(*inputs, '-filter_complex', vf + ';' + af,
    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-threads', '3',
    '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT)
+
+# 音量をSNSの目安にそろえる（-14 LUFS・ピーク -1dB 以下）。2回測って一定の量だけ上げ下げする＝声の抑揚はそのまま
+# 元の音量（-20 LUFS 前後）のままだと、他のリールより小さく聞こえる
+import re as _re
+tmp = OUT + '.tmp.mp4'; os.replace(OUT, tmp)
+m = subprocess.run(['ffmpeg', '-nostdin', '-i', tmp, '-vn', '-af', 'loudnorm=I=-14:TP=-2:LRA=11:print_format=json', '-f', 'null', '-'],
+                   capture_output=True, text=True).stderr
+J = json.loads(_re.search(r'\{[^{}]*"input_i"[^{}]*\}', m).group(0))
+ln = (f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={J['input_i']}:measured_TP={J['input_tp']}:measured_LRA={J['input_lra']}"
+      f":measured_thresh={J['input_thresh']}:offset={J['target_offset']}:linear=true,aresample=48000")
+ff('-i', tmp, '-c:v', 'copy', '-af', ln, '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT)
+os.remove(tmp)
+r = subprocess.run(['ffmpeg', '-nostdin', '-i', OUT, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+I = _re.findall(r'I:\s+(-?[0-9.]+) LUFS', r)[-1]; P = _re.findall(r'Peak:\s+(-?[0-9.]+) dBFS', r)[-1]
 d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', OUT], capture_output=True, text=True).stdout.strip()
-print('完成:', OUT, d, '秒')
+print('完成:', OUT, d, '秒 / 音量', I, 'LUFS・ピーク', P, 'dB')
