@@ -112,7 +112,7 @@ m = subprocess.run(['ffmpeg', '-nostdin', '-i', tmp, '-vn', '-af', 'loudnorm=I=-
                    capture_output=True, text=True).stderr
 J = json.loads(_re.search(r'\{[^{}]*"input_i"[^{}]*\}', m).group(0))
 ln = (f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={J['input_i']}:measured_TP={J['input_tp']}:measured_LRA={J['input_lra']}"
-      f":measured_thresh={J['input_thresh']}:offset={J['target_offset']}:linear=true,aresample=48000,alimiter=limit=0.82:level=false")  # 最後にピークを -1.7dB で頭打ち
+      f":measured_thresh={J['input_thresh']}:offset={J['target_offset']}:linear=true,aresample=48000,alimiter=limit=0.78:level=false")  # 最後にピークを -2.2dB で頭打ち（AAC で少し上がるため余裕を持たせる）
 ff('-i', tmp, '-c:v', 'copy', '-af', ln, '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT)
 os.remove(tmp)
 r = subprocess.run(['ffmpeg', '-nostdin', '-i', OUT, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
