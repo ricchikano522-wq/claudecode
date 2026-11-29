@@ -116,3 +116,7 @@ for c in sc:
     if not any(a - 0.05 <= c[0] and c[1] <= b + 0.05 for a, b in mg): print('注意: 図解の外に解説字幕', c)
 for c in jc:
     if any(a + 0.05 < c[0] < b - 0.05 for a, b in mg): print('注意: 図解の中に通常字幕', c)
+# 図解カード同士が重なると、後ろのカードが切り替わりの瞬間に透けて二重に見える（本人に指摘された）
+cs = sorted(cards)
+for x, y in zip(cs, cs[1:]):
+    if y[0] < x[1] - 0.05: print('エラー: 図解カードが重なっています', round(x[0], 2), '-', round(x[1], 2), 'と', round(y[0], 2), '-', round(y[1], 2), '→ 前のカードの終わりを次のカードの開始にする')

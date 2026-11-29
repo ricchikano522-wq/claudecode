@@ -48,7 +48,7 @@ def CARDS(t, nextj, lab, DUR):
      +f'<div class="row" data-t="{t(84.6)}"><div class="mk c">1</div><div class="tag">ポートフォリオ＝作品だけで判断</div></div>'
      +f'<div class="row" data-t="{t(88.71)}"><div class="mk">2</div><div class="tag">発信で <span class="k">人柄・想い・強み</span> まで</div></div>'
      +f'<div class="note" data-t="{t(99.04)}">応募しなくても <span class="k">お問い合わせ</span> が届く</div>'],
-    [t(100.63),nextj(100.63),'<div style="margin:-12px -26px -16px">'+lab('VOICE')+f'<img class="full" src="review.jpg" data-t="{t(100.63)}"></div>'],   # 看護師の受講生の実績画像
+    [t(100.63),t(108.97),'<div style="margin:-12px -26px -16px">'+lab('VOICE')+f'<img class="full" src="review.jpg" data-t="{t(100.63)}"></div>'],   # 看護師の受講生の実績画像
     [t(108.97),t(113.41),'<div style="margin:-12px -26px -16px">'+lab('PRESENT')+f'<img class="full" src="tanka.jpg" data-t="{t(108.97)}"></div>'],   # 案件単価表（特典の1つ）の画像
     [t(113.41),t(119.09),'<div style="margin:-12px -26px -16px">'+lab('PRESENT')+f'<img class="full" src="bonus.jpg" data-t="{t(113.41)}"></div>'],
     [t(119.09),DUR,'<div class="lab">—— ✦ HOW TO GET ✦ ——</div><div class="hd">プロフィールの<em>リンク</em>から</div>'
