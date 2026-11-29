@@ -7,8 +7,8 @@ CAPS = [
 (14.34,'j',"でも","ちょっと待って","ください","y"),
 (17.32,'j',"SNSをやめる前に","試してほしいこと","が3つあります","p",23.12),   # 言い直しの後の「試して」で出す
 (28.51,'j',"私も最初の1か月は","閲覧数100未満","でした","c"),
-(35.44,'j',"今回ご紹介する","やり方","を変えたことで","n"),
-(41.28,'j',"フォロワーは","1万<i>人以上</i>","を実現できたんです","w"),
+(33.87,'j',"そこで伸びている人に","アドバイス","をもらって","n"),
+(38.23,'j',"やり方を変えたことで","1万<i>人以上</i>","のフォロワーを実現できたんです","w",41.28),   # 「1万人」と言う瞬間に大きく
 (46.50,'j',"もし私が今 ゼロから始めるなら","この3つ","を先に決めます","p"),
 (51.86,'s',"まず1つ目は<br><em>誰のどんな悩みを解決するか</em>です",""),
 (64.72,'s',"例えば電車の脱毛広告",""),
@@ -70,9 +70,9 @@ def CARDS(t, nextj, lab, DUR):
      +f'<div class="prof" data-t="{t(205.30)}"><img src="prof_top.jpg" style="border-radius:12px 12px 0 0"><img src="prof_bot.jpg" style="border-radius:0 0 12px 12px"><div class="hl" data-t="{t(207.04)}"></div></div>'],
     ]
 BROLL = [
-    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 2, 'from': 28.51, 'to': 35.44},    # 最初の1か月はいいね数件 → 考え込む
-    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 1, 'from': 35.44, 'to': 41.28},    # 今回ご紹介するやり方 → ノートに書き込む
-    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 41.28, 'to': 46.50},    # フォロワー1万人 → 紅茶とPC（ひと息）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 2, 'from': 28.51, 'to': 33.87},    # 最初の1か月はいいね数件 → 考え込む
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 1, 'from': 33.87, 'to': 38.23},    # アドバイスをもらって → ノートに書き込む
+    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 38.23, 'to': 46.50},    # フォロワー1万人 → 紅茶とPC（ひと息）
 ]
 ZOOM = [{'from': 14.34, 'to': 17.32, 'scale': 1.15}]   # 「でもちょっと待ってください」
 SPEED_FROM = [(195.1, 1.16)]   # 特典案内（公式LINE〜）は 1.16倍。この動画は本編も 1.16倍（本人指定。compose.py の引数 1.16）
