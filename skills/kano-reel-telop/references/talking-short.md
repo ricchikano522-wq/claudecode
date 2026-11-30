@@ -47,7 +47,7 @@
     | ソファでPC＋紅茶を飲む（ひと息） | `1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS` | 4.5秒 |
     | ソファで本を読む（学ぶ） | `1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM` | 4.6秒 |
     | メガネでノートに書き込む（勉強・計画） | `1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq` | 10.8秒 |
-    | ベランダの椅子でくつろぐ（自由・休む） | `1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1` | 5.5秒 |
+    | ベランダの椅子で遠くを見つめる（自由・休む／疲れて考え込む にも使える） | `1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1` | 5.5秒 |
     | 紅茶を注ぐ（手元） | `1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK` | 6.8秒 |
     | キッチンで飲み物を用意（後ろ姿） | `1YxKpli69wrJ437uYjTA8Vc9cJ-X-zfMz` | 10.7秒 |
     | キッチンの手元（カップ） | `1f46ciET-3H9caN9rwD5E9mABpF7HMet8` | 9.0秒 |
