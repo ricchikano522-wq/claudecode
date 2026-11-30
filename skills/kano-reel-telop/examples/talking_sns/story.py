@@ -10,7 +10,7 @@ CAPS = [
 (33.87,'j',"そこで伸びている人に","アドバイス","をもらって","n"),
 (38.23,'j',"やり方を変えたことで","1万<i>人以上</i>","のフォロワーを実現できたんです","w",41.28),   # 「1万人」と言う瞬間に大きく
 (46.50,'j',"もし私が今 ゼロから始めるなら","この3つ","を先に決めます","p"),
-(51.86,'s',"まず1つ目は<br><em>誰のどんな悩みを解決するか</em>です",""),
+(51.86,'s',"まず1つ目は<br><em>誰のどんな悩みを解決するか</em>",""),
 (64.72,'s',"例えば電車の脱毛広告",""),
 (71.86,'s',"車内にはいろんな客層の方が<br>乗り合わせるので",""),
 (74.48,'s',"「18歳以下限定」のように",""),
@@ -39,8 +39,6 @@ CAPS = [
 (171.80,'s',"プロフィールに<em>予約状況</em>を<br>書いておくといったように",""),
 (175.12,'s',"すべての行動が<br>そのゴールに結びつくように",""),
 (178.20,'s',"設計することが大事です",""),
-(189.32,'s',"このようにどうしたら<br>お問い合わせしやすくなるのかを",""),
-(192.62,'s',"<em>いつも考えて発信していく</em>ことが<br>大切です",""),
 (195.24,'j',"公式LINEでは","インスタ集客<br>完全攻略ガイド","を含む","n"),
 (199.54,'s',"「<em>デザイン×SNS集客×AI</em><br>完全スターターパック」",""),
 (203.4,'s',"<em>16大特典</em>をプレゼントしています",""),
@@ -61,15 +59,40 @@ def CARDS(t, nextj, lab, DUR):
      +f'<div class="row" data-t="{t(112.42)}"><div class="mk">1</div><div class="tag">前職：看護師 → <span class="k">医療系</span></div></div>'
      +f'<div class="row" data-t="{t(119.26)}"><div class="mk">2</div><div class="tag">掛け合わせ：<span class="k">デザイン×SNS</span></div></div>'
      +f'<div class="note" data-t="{t(128.96)}">まだなければ「特化したいこと」を決める</div>'],
-    [t(148.90),t(195.24),lab('POINT 03')+'<div class="hd"><em>ゴール</em>から設計する</div>'
+    [t(148.90),t(153.62),lab('POINT 03')+'<div class="hd"><em>ゴール</em>から設計する</div>'
      +f'<div class="row" data-t="{t(148.90)}"><div class="mk c">1</div><div class="tag">伸びる投稿 ≠ 売れる投稿</div></div>'
-     +f'<div class="row" data-t="{t(156.28)}"><div class="mk">2</div><div class="tag">ゴール：<span class="k">DMでお問い合わせ</span></div></div>'
-     +f'<div class="note" data-t="{t(167.32)}">投稿もプロフィールも、ゴールにつなげる</div>'],
+     +f'<div class="note" data-t="{t(151.32)}">→ 先にゴールを決めて、そこから逆算</div>'],
+    # 例①：ゴール（DMでお問い合わせ→案件依頼）までの流れ
+    [t(153.62),t(167.32),lab('EXAMPLE')+'<div class="hd">ゴールの<em>例</em></div><div class="flow">'
+     +f'<div class="box" data-t="{t(153.9)}">インスタの投稿を見る</div><div class="ar" data-t="{t(154.9)}">▼</div>'
+     +f'<div class="box" data-t="{t(155.0)}">DMでお問い合わせ</div><div class="ar" data-t="{t(156.2)}">▼</div>'
+     +f'<div class="box hl" data-t="{t(156.28)}">案件を依頼してもらう ＝ ゴール</div></div>'],
+    # 例②：投稿の最後のページでご案内
+    [t(167.32),t(171.80),lab('EXAMPLE')+'<div class="hd">投稿の<em>最後のページ</em>で</div>'
+     +'<div style="display:flex;gap:14px;justify-content:center;align-items:flex-end;margin-top:8px">'
+     +''.join(f'<div data-t="{{t({167.4+k*0.25:.2f})}}" style="width:150px;height:190px;border-radius:14px;background:#EDE6DD;border:2px solid #CFC4B8;display:flex;align-items:center;justify-content:center;font-size:30px;color:#9A8A7A;font-weight:700">{k+1}</div>' for k in range(3))
+     +f'<div data-t="{t(168.4)}" style="width:320px;height:250px;border-radius:18px;background:#fff;border:4px solid #BA685C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 20px rgba(60,40,30,.15)"><div style="font-size:30px;font-weight:900;color:#BA685C">デザインの<br>ご案内</div><div data-t="{t(169.88)}" style="background:#BA685C;color:#fff;border-radius:999px;padding:6px 20px;font-size:26px;font-weight:700;white-space:nowrap">お問い合わせはDMへ</div></div>'
+     +'</div>'],
+    # 例③：プロフィールに予約状況
+    [t(171.80),t(175.12),lab('EXAMPLE')+'<div class="hd">プロフィールに<em>予約状況</em></div>'
+     +'<div style="background:#fff;border:2px solid #CFC4B8;border-radius:22px;padding:22px 28px;margin-top:6px">'
+     +'<div style="display:flex;align-items:center;gap:22px"><div style="width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#F3B892,#BA685C)"></div><div style="flex:1"><div style="height:22px;width:60%;border-radius:11px;background:#E3DBD1"></div><div style="height:18px;width:85%;border-radius:9px;background:#EDE6DD;margin-top:12px"></div></div></div>'
+     +f'<div data-t="{t(172.4)}" style="margin-top:18px;font-size:36px;font-weight:900"><span class="k">✦ 12月のご予約：残り2枠</span></div>'
+     +'</div>'],
+    # 例④：すべての行動をゴールへ
+    [t(175.12),t(195.24),lab('EXAMPLE')+'<div class="hd">すべてを<em>ゴール</em>へ</div>'
+     +'<div style="display:flex;gap:14px;justify-content:center;margin-top:4px">'
+     +''.join(f'<div class="box" data-t="{{t({tt})}}" style="background:#fff;border:2px solid #CFC4B8;border-radius:16px;padding:12px 22px;font-size:34px;font-weight:700">{nm}</div>' for tt,nm in [(175.3,'投稿'),(175.9,'プロフィール'),(176.5,'ストーリー')])
+     +'</div>'
+     +f'<div data-t="{t(177.2)}" style="text-align:center;font-size:34px;color:#BA685C;line-height:1.2;margin:6px 0">▼</div>'
+     +f'<div data-t="{t(177.4)}" style="margin:0 auto;width:70%;text-align:center;background:#BA685C;color:#fff;border-radius:16px;padding:12px;font-size:38px;font-weight:700">DMでお問い合わせ</div>'],
     [t(199.54),t(205.30),'<div style="margin:-12px -26px -16px">'+lab('PRESENT')+f'<img class="full" src="bonus.jpg" data-t="{t(199.54)}"></div>'],
     [t(205.30),DUR,'<div class="lab">—— ✦ HOW TO GET ✦ ——</div><div class="hd">プロフィールの<em>リンク</em>から</div>'
      +f'<div class="prof" data-t="{t(205.30)}"><img src="prof_top.jpg" style="border-radius:12px 12px 0 0"><img src="prof_bot.jpg" style="border-radius:0 0 12px 12px"><div class="hl" data-t="{t(207.04)}"></div></div>'],
     ]
 BROLL = [
+    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': 5.79, 'to': 9.01},     # SNSを始めたのにいいねが数件 → ソファでPC（かのの素材）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 6, 'from': 9.01, 'to': 14.34},     # もうやめようかな → 口元に手・考え込む
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 2, 'from': 28.51, 'to': 33.87},    # 最初の1か月はいいね数件 → 考え込む
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 1, 'from': 33.87, 'to': 38.23},    # アドバイスをもらって → ノートに書き込む
     {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 38.23, 'to': 46.50},    # フォロワー1万人 → 紅茶とPC（ひと息）
