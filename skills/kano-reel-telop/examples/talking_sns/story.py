@@ -22,7 +22,6 @@ CAPS = [
 (95.40,'s',"さらにどんな悩みを解決するかまで<br>明確にすると",""),
 (98.76,'s',"発信で届ける<em>価値が伝わりやすく</em><br>なります",""),
 (102.86,'j',"2つ目は","強み","を明確にすること","n"),
-(110.10,'s',"強みとして生かせるのは<br>この2つです",""),
 (112.42,'s',"1つ目は<em>前職</em>",""),
 (114.02,'s',"看護師なら<em>医療系のデザイン</em>",""),
 (116.34,'s',"保育士なら<em>子ども向けのデザイン</em>に<br>生かせます",""),
@@ -39,8 +38,8 @@ CAPS = [
 (171.80,'s',"プロフィールに<em>予約状況</em>を<br>書いておくといったように",""),
 (175.12,'s',"すべての行動が<br>そのゴールに結びつくように",""),
 (178.20,'s',"設計することが大事です",""),
-(195.24,'j',"公式LINEでは","インスタ集客<br>完全攻略ガイド","を含む","n"),
-(199.54,'s',"「<em>デザイン×SNS集客×AI</em><br>完全スターターパック」",""),
+(195.24,'s',"公式LINEでは",""),
+(199.6,'s',"「<em>デザイン×SNS集客×AI</em><br>完全スターターパック」",""),
 (203.4,'s',"<em>16大特典</em>をプレゼントしています",""),
 (205.30,'s',"配布が終わる前に<br>プロフィールのリンクから",""),
 (208.28,'s',"今のうちに受け取ってください",""),
@@ -55,7 +54,7 @@ def CARDS(t, nextj, lab, DUR):
      +f'<div class="row" data-t="{t(87.22)}"><div class="mk">1</div><div class="tag">SNSも <span class="k">届ける相手</span> を決める</div></div>'
      +f'<div class="row" data-t="{t(95.40)}"><div class="mk">2</div><div class="tag"><span class="k">どんな悩み</span>を解決するかまで</div></div>'
      +f'<div class="note" data-t="{t(98.76)}">→ 届ける価値が伝わりやすくなる</div>'],
-    [t(110.10),t(135.30),lab('POINT 02')+'<div class="hd">強みを<em>明確に</em></div>'
+    [t(112.42),t(135.30),lab('POINT 02')+'<div class="hd">強みを<em>明確に</em></div>'
      +f'<div class="row" data-t="{t(112.42)}"><div class="mk">1</div><div class="tag">前職：看護師 → <span class="k">医療系</span></div></div>'
      +f'<div class="row" data-t="{t(119.26)}"><div class="mk">2</div><div class="tag">掛け合わせ：<span class="k">デザイン×SNS</span></div></div>'
      +f'<div class="note" data-t="{t(128.96)}">まだなければ「特化したいこと」を決める</div>'],
@@ -86,14 +85,13 @@ def CARDS(t, nextj, lab, DUR):
      +'</div>'
      +f'<div data-t="{t(177.2)}" style="text-align:center;font-size:34px;color:#BA685C;line-height:1.2;margin:6px 0">▼</div>'
      +f'<div data-t="{t(177.4)}" style="margin:0 auto;width:70%;text-align:center;background:#BA685C;color:#fff;border-radius:16px;padding:12px;font-size:38px;font-weight:700">DMでお問い合わせ</div>'],
-    [t(199.54),t(205.30),'<div style="margin:-12px -26px -16px">'+lab('PRESENT')+f'<img class="full" src="bonus.jpg" data-t="{t(199.54)}"></div>'],
+    [t(195.24),t(205.30),'<div style="margin:-12px -26px -16px">'+lab('PRESENT')+f'<img class="full" src="bonus.jpg" data-t="{t(195.24)}"></div>'],
     [t(205.30),DUR,'<div class="lab">—— ✦ HOW TO GET ✦ ——</div><div class="hd">プロフィールの<em>リンク</em>から</div>'
      +f'<div class="prof" data-t="{t(205.30)}"><img src="prof_top.jpg" style="border-radius:12px 12px 0 0"><img src="prof_bot.jpg" style="border-radius:0 0 12px 12px"><div class="hl" data-t="{t(207.04)}"></div></div>'],
     ]
 BROLL = [
-    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': 5.79, 'to': 9.01},     # SNSを始めたのにいいねが数件 → ソファでPC（かのの素材）
-    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 6, 'from': 9.01, 'to': 14.34},     # もうやめようかな → 口元に手・考え込む
-    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 2, 'from': 28.51, 'to': 33.87},    # 最初の1か月はいいね数件 → 考え込む
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': None, 'to': 14.34, 'dark': 0.65},   # 冒頭：いいねが数件・やめようかな → 口元に手を当てて悩む（1コマ目から）
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0.5, 'from': 28.51, 'to': 33.87},  # 最初の1か月は閲覧数100未満 → 机でPC作業
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 1, 'from': 33.87, 'to': 38.23},    # アドバイスをもらって → ノートに書き込む
     {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 38.23, 'to': 46.50},    # フォロワー1万人 → 紅茶とPC（ひと息）
 ]

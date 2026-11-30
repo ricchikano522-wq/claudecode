@@ -42,7 +42,7 @@
     | 内容 | ID | 長さ |
     |---|---|---|
     | ノートPCで作業（机・正面） | `1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw` | 6.5秒 |
-    | PCの前で口元に手・考え込む／悩む | `1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF` | 13.3秒 |
+    | PCの前で口元に手・考え込む／悩む（**マイナスの気持ちを出せる唯一の縦長素材**。フックの悩みに使う） | `1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF` | 13.3秒 |
     | ソファでノートPC | `1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y` | 4.8秒 |
     | ソファでPC＋紅茶を飲む（ひと息） | `1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS` | 4.5秒 |
     | ソファで本を読む（学ぶ） | `1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM` | 4.6秒 |
