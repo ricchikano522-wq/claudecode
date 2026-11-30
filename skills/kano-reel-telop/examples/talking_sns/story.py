@@ -3,7 +3,7 @@ B = 'broll'
 LAG = 0.1
 CAPS = [
 (5.79,'j',"SNSを始めたのに","いいねが数件","しかつかない","c"),
-(9.01,'j',"もう","やめようかな","って思っていませんか？","c"),
+(9.01,'j',"もう","やめようかな","って思っていませんか？","c vt"),   # 縦書きでマイナスを強調
 (14.34,'j',"でも","ちょっと待って","ください","y"),
 (17.32,'j',"SNSをやめる前に","試してほしいこと","が3つあります","p",23.12),   # 言い直しの後の「試して」で出す
 (28.51,'j',"私も最初の1か月は","閲覧数100未満","でした","c"),
@@ -95,7 +95,7 @@ def CARDS(t, nextj, lab, DUR):
     ]
 BROLL = [
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': None, 'to': 9.01, 'dark': 0.65},    # 冒頭：いいねが数件 → 口元に手を当てて悩む（1コマ目から）
-    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 9.01, 'to': 14.34, 'dark': 0.65},   # もうやめようかな → ベランダで遠くを見つめる
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 9.01, 'to': 14.34, 'dark': 1.0, 'heavy': True},   # もうやめようかな → ベランダで遠くを見つめる（黒フィルター濃いめ＋縦書き）
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0.5, 'from': 28.51, 'to': 33.87},  # 最初の1か月は閲覧数100未満 → 机でPC作業
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 1, 'from': 33.87, 'to': 38.23},    # アドバイスをもらって → ノートに書き込む
 ]

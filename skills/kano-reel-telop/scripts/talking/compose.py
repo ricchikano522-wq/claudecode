@@ -46,9 +46,12 @@ if not SKIP:
         inputs += ['-ss', str(b['ss']), '-i', clip]
         d = b['end'] - b['start']
         if any(abs(o['start'] - b['end']) < 0.02 for o in br): d += 0.05  # 次のイメージ動画と1コマ重ねて、元の映像がチラッと見えるのを防ぐ
+        # 黒フィルター：dk で暗くした映像を、dark の割合（0.6＝60%）で元の映像に重ねる
         dk = 'eq=saturation=0.65,colorlevels=romax=0.5:gomax=0.5:bomax=0.56,vignette=PI/4'
+        if b.get('heavy'):  # マイナスを強調する場面：もっと暗く・色を抜く（明るい素材でも沈んで見える）
+            dk = 'eq=saturation=0.35:brightness=-0.06,colorlevels=romax=0.34:gomax=0.34:bomax=0.40,vignette=PI/3.2'
         fc.append(f"[{n}:v]fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,format=yuv420p,split[bo{n}][bk{n}];"
-                  f"[bk{n}]{dk}[bd{n}];[bo{n}][bd{n}]blend=all_mode=normal:all_opacity={b['dark']},"
+                  f"[bk{n}]{dk}[bd{n}];[bd{n}][bo{n}]blend=all_mode=normal:all_opacity={b['dark']},"
                   f"tpad=stop_mode=clone:stop_duration=3,trim=duration={d:.3f},setpts=PTS-STARTPTS+{b['start']}/TB[bx{n}];"
                   f"[{cur}][bx{n}]overlay=eof_action=pass[bv{n}]")
         cur = f'bv{n}'

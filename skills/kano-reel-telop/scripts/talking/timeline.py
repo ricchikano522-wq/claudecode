@@ -18,6 +18,7 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
           lab(文字): 「—— ✦ POINT 01 ✦ ——」のラベル
   BROLL = [{'clip': 動画のパス, 'from': 元の秒, 'to': 元の秒, 'ss': 素材の開始秒}, ...]
           from/to は「その字幕が出る元の秒」をそのまま書く（字幕の切り替わりとぴったり合う）
+          'heavy': True でもっと暗く・色を抜く（マイナスを強調する場面。'dark': 1.0 と一緒に）
           冒頭から入れる時は 'from': None（字幕より先に1コマ目から出す。元の映像が一瞬映ると言われた）
   ZOOM  = [{'from': 元の秒, 'to': 元の秒, 'scale': 1.15}]
   BUBBLES = [(元の秒から, 元の秒まで, '文', x, y, 'l' or 'r'), ...]  吹き出し（相手の心の声など）。右下のリールのボタン（x 940〜・y 1000〜）を避ける
@@ -71,7 +72,7 @@ open(W + '/enable.txt', 'w').write('+'.join(f'between(t,{a},{b + 0.03})' for a, 
 ins = {'broll': [], 'zoom': []}
 for b in story.get('BROLL', []):
     ins['broll'].append({'clip': b['clip'], 'ss': b.get('ss', 0), 'start': 0 if b['from'] is None else t(b['from']),  # None＝動画の1コマ目から（冒頭に元の映像が一瞬映らない）
-                          'end': t(b['to']), 'dark': b.get('dark', 0.6)})
+                          'end': t(b['to']), 'dark': b.get('dark', 0.6), 'heavy': b.get('heavy', False)})
 for z in story.get('ZOOM', []):
     ins['zoom'].append({'start': t(z['from']), 'end': t(z['to']), 'scale': z.get('scale', 1.15)})
 json.dump(ins, open(W + '/inserts.json', 'w'), ensure_ascii=False, indent=1)
