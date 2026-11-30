@@ -98,7 +98,7 @@ BROLL = [
     {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 9.01, 'to': 14.34, 'dark': 1.0, 'heavy': True},   # もうやめようかな → ベランダで遠くを見つめる（黒フィルター濃いめ＋縦書き）
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0.5, 'from': 28.51, 'to': 33.87},  # 最初の1か月は閲覧数100未満 → 机でPC作業
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 1, 'from': 33.87, 'to': 35.44},    # そこで伸びている人に → ノートに書き込む
-    {'clip': B + '/1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM.MOV', 'ss': 0, 'from': 35.44, 'to': 38.23},    # 今回ご紹介するアドバイスをもらって → 本を読む
+    {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0.5, 'from': 35.44, 'to': 38.23},    # 今回ご紹介するアドバイスをもらって → 本人から受け取った素材（ソファでノートに書き込む）
 ]
 ZOOM = [{'from': 14.34, 'to': 17.32, 'scale': 1.15}]   # 「でもちょっと待ってください」
 SPEED_FROM = [(195.1, 1.16)]   # 特典案内（公式LINE〜）は 1.16倍。この動画は本編も 1.16倍（本人指定。compose.py の引数 1.16）
