@@ -3,7 +3,6 @@ B = 'broll'
 LAG = 0.1
 CAPS = [
 (5.79,'j',"SNSを始めたのに","いいねが数件","しかつかない","c"),
-(9.01,'j',"もう","やめようかな","って思っていませんか？","c vt"),   # 縦書きでマイナスを強調
 (14.34,'j',"でも","ちょっと待って","ください","y"),
 (17.32,'j',"SNSをやめる前に","試してほしいこと","が3つあります","p",23.12),   # 言い直しの後の「試して」で出す
 (28.51,'j',"私も最初の1か月は","閲覧数100未満","でした","c"),
@@ -48,7 +47,7 @@ CAPS = [
 def CARDS(t, nextj, lab, DUR):
     return [
     # フォロワー1万人以上：最後に案内するプロフィール画面と同じ画像で、フォロワー数を丸枠で強調
-    [t(38.23),t(46.50),lab('FOLLOWER')+'<div class="hd">フォロワー<em>1万人以上</em></div>'
+    [t(38.23),t(44.19),lab('FOLLOWER')+'<div class="hd">フォロワー<em>1万人以上</em></div>'
      +f'<div class="prof" data-t="{t(38.23)}" style="margin-top:10px"><img src="prof_top.jpg" style="border-radius:12px"><div class="hl" data-t="{t(41.28)}" style="left:44%;top:40%;width:23%;height:50%;right:auto;bottom:auto;border-radius:50%;border:6px solid #BA685C"></div></div>'],
     [t(51.86),t(64.72),lab('POINT 01')+'<div class="hd"><em>誰の悩み</em>を解決するか</div>'
      +f'<div class="row" data-t="{t(52.9)}"><div class="mk">1</div><div class="tag">誰に届けるか</div></div>'
@@ -94,8 +93,7 @@ def CARDS(t, nextj, lab, DUR):
      +f'<div class="prof" data-t="{t(205.30)}"><img src="prof_top.jpg" style="border-radius:12px 12px 0 0"><img src="prof_bot.jpg" style="border-radius:0 0 12px 12px"><div class="hl" data-t="{t(207.04)}"></div></div>'],
     ]
 BROLL = [
-    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': None, 'to': 9.01, 'dark': 0.65},    # 冒頭：いいねが数件 → 口元に手を当てて悩む（1コマ目から）
-    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 9.01, 'to': 14.34, 'dark': 1.0, 'heavy': True},   # もうやめようかな → ベランダで遠くを見つめる（黒フィルター濃いめ＋縦書き）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 5.79, 'to': 9.06, 'dark': 0.65},    # いいねが数件しかつかない → 口元に手を当てて悩む
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0.5, 'from': 28.51, 'to': 33.87},  # 最初の1か月は閲覧数100未満 → 机でPC作業
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 1, 'from': 33.87, 'to': 35.44},    # そこで伸びている人に → ノートに書き込む
     {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0.5, 'from': 35.44, 'to': 38.23},    # 今回ご紹介するアドバイスをもらって → 本人から受け取った素材（ソファでノートに書き込む）

@@ -35,7 +35,7 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
   - 特典画像（img.full）→ kiran ／ プロフィールの強調枠（.hl）→ pikon
   - 0.35秒以内に続く音は後ろを省く（鳴りすぎない）
 """
-import json, sys, runpy
+import json, sys, runpy, re
 
 story = runpy.run_path(sys.argv[1]); W = sys.argv[2]
 segs = json.load(open(W + '/segs.json')); act = json.load(open(W + '/act.json'))
@@ -68,6 +68,8 @@ t = lambda s: round(min(DUR, o(s) + LAG), 3)
 nextj = lambda s: min([c[0] for c in jc if c[0] > o(s)] + [DUR])
 lab = lambda n: f'<div class="lab">—— ✦ {n} ✦ ——</div>'
 cards = story['CARDS'](t, nextj, lab, DUR) if 'CARDS' in story else []
+for c in cards:
+    if c[1] - c[0] <= 0.1: print('注意: 長さのない図解カードを外しました（順番を入れ替えた時は終わりの秒を見直す）', round(c[0], 2), re.sub('<[^>]+>', '', c[2])[:30])
 cards = [c for c in cards if c[1] - c[0] > 0.1]  # カットで長さがなくなったカードは出さない（1コマだけ解説画面になるのを防ぐ）
 bubbles = [[t(b[0]), t(b[1]), b[2], b[3], b[4], b[5] if len(b) > 5 else 'l'] for b in story.get('BUBBLES', [])]
 open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards, 'bubbles': bubbles}, ensure_ascii=False) + ';\n')
