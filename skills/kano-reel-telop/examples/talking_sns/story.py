@@ -49,7 +49,7 @@ def CARDS(t, nextj, lab, DUR):
     return [
     # フォロワー1万人以上：最後に案内するプロフィール画面と同じ画像で、フォロワー数を丸枠で強調
     [t(38.23),t(46.50),lab('FOLLOWER')+'<div class="hd">フォロワー<em>1万人以上</em></div>'
-     +f'<div class="prof" data-t="{t(38.23)}" style="margin-top:10px"><img src="prof_top.jpg" style="border-radius:12px"><div class="hl" data-t="{t(41.28)}" style="left:42%;top:36%;width:27%;height:56%;right:auto;bottom:auto;border-radius:50%;border:6px solid #BA685C"></div></div>'],
+     +f'<div class="prof" data-t="{t(38.23)}" style="margin-top:10px"><img src="prof_top.jpg" style="border-radius:12px"><div class="hl" data-t="{t(41.28)}" style="left:44%;top:40%;width:23%;height:50%;right:auto;bottom:auto;border-radius:50%;border:6px solid #BA685C"></div></div>'],
     [t(51.86),t(64.72),lab('POINT 01')+'<div class="hd"><em>誰の悩み</em>を解決するか</div>'
      +f'<div class="row" data-t="{t(52.9)}"><div class="mk">1</div><div class="tag">誰に届けるか</div></div>'
      +f'<div class="row" data-t="{t(53.3)}"><div class="mk">2</div><div class="tag">どんな悩みを解決するか</div></div>'],
