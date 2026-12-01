@@ -44,12 +44,20 @@ for d in act: ns.append(ns[-1] + d)
 DUR = round(ns[-1], 3); LAG = story.get('LAG', 0.1)
 
 def o(s):
+    # 元の秒 → 出力の秒。話の順番を入れ替えた時（区間が時刻順でない時）も、その秒を含む区間を探す
     for j, (a, b) in enumerate(segs):
         if a - 1e-3 <= s <= b + 1e-3: return round(ns[j] + (s - a), 3)
-        if s < a: return round(ns[j], 3)
-    return DUR
+    for j, (a, b) in enumerate(segs):  # 区間の頭の直前（無音を詰めた所）→ その区間の頭
+        if a - 0.5 <= s < a: return round(ns[j], 3)
+    # カットした所の秒 → 元の時刻ですぐ前にある区間の終わり（なければすぐ後ろの区間の頭）
+    prv = [(b, j) for j, (a, b) in enumerate(segs) if b <= s]
+    if prv:
+        b, j = max(prv); return round(ns[j] + (segs[j][1] - segs[j][0]), 3)
+    nxt = [(a, j) for j, (a, b) in enumerate(segs) if a > s]
+    return round(ns[min(nxt)[1]], 3) if nxt else DUR
 
-C = story['CAPS']
+C = sorted(story['CAPS'], key=lambda c: (o(c[0]), c[0]))  # 出力の順に並べる（順番の入れ替えに対応）
+C = [c for c in C if any(a - 0.3 <= c[0] <= b + 0.3 for a, b in segs)]  # カットした所の字幕は出さない
 st = [min(DUR, o(c[0]) + LAG) for c in C]; st[0] = 0.05
 jc, sc = [], []
 for i, c in enumerate(C):
@@ -60,6 +68,7 @@ t = lambda s: round(min(DUR, o(s) + LAG), 3)
 nextj = lambda s: min([c[0] for c in jc if c[0] > o(s)] + [DUR])
 lab = lambda n: f'<div class="lab">—— ✦ {n} ✦ ——</div>'
 cards = story['CARDS'](t, nextj, lab, DUR) if 'CARDS' in story else []
+cards = [c for c in cards if c[1] - c[0] > 0.1]  # カットで長さがなくなったカードは出さない（1コマだけ解説画面になるのを防ぐ）
 bubbles = [[t(b[0]), t(b[1]), b[2], b[3], b[4], b[5] if len(b) > 5 else 'l'] for b in story.get('BUBBLES', [])]
 open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards, 'bubbles': bubbles}, ensure_ascii=False) + ';\n')
 
