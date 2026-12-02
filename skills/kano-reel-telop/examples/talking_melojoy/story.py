@@ -48,7 +48,7 @@ def CARDS(t, nextj, lab, DUR):
     # 例：デザインでも「体験」を設計（名刺・スライドはイメージ素材で見せる）
     [t(98.15)-0.1,t(111.26),lab('EXAMPLE')+'<div class="hd">デザインでも<em>体験</em>を設計</div><div class="tiles">'
      +f'<div class="tile" data-t="{t(99.6)}"><div class="pic" style="background:radial-gradient(circle at 30% 20%,#FBE3EA,#F2C3D1)">'
-     +'<div style="position:absolute;left:64px;top:24px;width:290px;height:170px;border-radius:10px;transform:rotate(-7deg);background:#FBF7F1;'
+     +'<div style="position:absolute;left:42px;top:22px;width:262px;height:156px;border-radius:10px;transform:rotate(-7deg);background:#FBF7F1;'
      +'background-image:repeating-linear-gradient(35deg,rgba(150,120,100,.05) 0 2px,transparent 2px 5px),repeating-linear-gradient(-55deg,rgba(150,120,100,.04) 0 1px,transparent 1px 4px);'
      +'box-shadow:0 14px 26px rgba(120,40,70,.28),0 2px 0 #fff inset">'
      +'<div style="position:absolute;left:26px;top:30px;font-family:Shippori Mincho B1;font-size:30px;font-weight:800;color:#E8336F;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(120,30,60,.35)">Coco Design</div>'
@@ -60,7 +60,7 @@ def CARDS(t, nextj, lab, DUR):
      +f'<div class="tile" data-t="{t(102.7)}"><div class="pic" style="background:#2B2D33">'
      +'<div style="position:absolute;left:26px;top:16px;right:26px;height:176px;border-radius:8px;background:#fff;overflow:hidden">'
      +'<div style="height:40px;background:#E8336F;color:#fff;font-size:20px;font-weight:800;line-height:40px;padding-left:16px">SERVICE</div>'
-     +''.join(f'<div data-t="{t(103.2)+0.35*k}" style="position:absolute;left:20px;bottom:24px;margin-left:{k*62}px;width:44px;height:{50+k*32}px;border-radius:6px 6px 0 0;background:{c}"></div>' for k,c in enumerate(['#F6C2D3','#F08BAE','#E8336F','#C2185B']))
+     +''.join(f'<div data-t="{t(103.2)+0.35*k}" style="position:absolute;left:24px;bottom:22px;margin-left:{k*58}px;width:44px;height:{36+k*24}px;border-radius:6px 6px 0 0;background:{c}"></div>' for k,c in enumerate(['#F6C2D3','#F08BAE','#E8336F','#C2185B']))
      +f'<div data-t="{t(104.4)}" style="position:absolute;right:18px;top:62px;font-size:44px;color:#E8336F">✦</div>'
      +f'<div data-t="{t(104.6)}" style="position:absolute;right:22px;bottom:30px;width:130px;height:12px;border-radius:6px;background:#EDE3DB"></div></div>'
      +'<div style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:20px;color:#fff;opacity:.8">▶ 動きで引き付ける</div></div>'
@@ -81,9 +81,7 @@ BROLL = [
     {'clip': B + '/mellojoy_official_1.mp4', 'ss': 0, 'from': 4.70, 'to': 9.92, 'dark': 0.3},     # 実はこのメロジョイのスクイーズ 毎日入荷 → 商品が並ぶ公式動画
     {'clip': B + '/mellojoy_official_4.mp4', 'ss': 30, 'from': 9.92, 'to': 12.24, 'dark': 0.3},   # なかなか買えないほど人気 → 棚に並ぶスクイーズ
     {'clip': B + '/mellojoy_official_1.mp4', 'ss': 7.5, 'from': 85.92, 'to': 91.24, 'dark': 0.3}, # 触っている動画が流れてくるだけで → スクイーズを握る手
-    {'clip': B + '/mellojoy_official_3.mp4', 'ss': 18, 'from': 91.24, 'to': 96.7, 'dark': 0.3},   # 物があふれている今だからこそ どう体験 → 公式のアニメーション
     {'clip': B + '/mellojoy_official_2.mp4', 'ss': 10, 'from': 115.30, 'to': 122.52, 'dark': 0.3}, # 1つずつ手作業で仕上げている → 職人のキャラクターが手作業
-    {'clip': B + '/mellojoy_official_4.mp4', 'ss': 30, 'from': 122.52, 'to': 125.42, 'dark': 0.3}, # 需要に生産が追いついていない → 棚
 ]
 CAP_SCALE = 1.15  # v6：テロップを一回り大きく
 ACCENT = '#E8336F'  # メロジョイのイメージカラー（このリールだけ）

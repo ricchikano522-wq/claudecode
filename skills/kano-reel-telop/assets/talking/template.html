@@ -107,7 +107,7 @@ for(const [a,b,txt,x,y,side] of (T.bubbles||[])){const it=add(a,b,'bub '+(side||
 for(const [a,b,txt,tone] of T.scaps){const it=add(a,b,'sm '+(tone||''),txt.split('<br>').map(l=>`<span class="bx">${l}</span>`).join('<br>'));it.kind='sm'}
 // 丸枠のスポット [開始,終了,x,y,半径]：丸の中だけ見せ、ほかは淡いピンクで隠す
 for(const [a,b,x,y,r] of (T.spots||[])){const it=add(a,b,'spot',`<div class="ring" style="left:${x-60-r}px;top:${y-90-r}px;width:${2*r}px;height:${2*r}px"></div>`);it.kind='spot';
-  it.d.style.background=`radial-gradient(circle ${r}px at ${x-60}px ${y-90}px, transparent ${r-1}px, rgba(252,206,222,.86) ${r}px)`;root.insertBefore(it.d,root.firstChild)}
+  it.d.style.background=`radial-gradient(circle ${r}px at ${x-60}px ${y-90}px, transparent ${r-1}px, var(--spotbg,rgba(208,52,108,.66)) ${r}px)`;root.insertBefore(it.d,root.firstChild)}
 // 解説カード [開始,終了,中身HTML]
 for(const [a,b,html] of T.cards){
   const it=add(a,b,'card',html+ST(0,0)+ST(960,0)+ST(0,'100%')+ST(960,'100%'));it.kind='card';
