@@ -43,10 +43,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .jp.bx .L{color:#fff!important;background:#E8577D}
 .jp.bx.w .L{background:#F27A3C} .jp.bx.c .L{background:#2F86D6} .jp.bx.y .L{background:#E3A000} .jp.bx.p .L{background:#E8336F}
 /* 見出し（トーンに head）：動画の上に透ける濃いピンク＋中央に文字 */
+.jp.bk .L{color:#fff!important;background:var(--acc,#E8336F);border-radius:14px;padding:18px 4px;margin:0 8px;text-shadow:none;box-shadow:0 6px 18px rgba(40,28,22,.25)}  /* 枠なし：強調語だけ強調色の箱＋白文字 */
 .jp.head{left:60px;right:auto;top:90px;width:960px;height:1707px;border-radius:44px;background:rgba(201,38,98,.62);text-shadow:0 3px 14px rgba(80,0,30,.45)}
 .jp.head .hwrap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
-.jp.head .L{color:#fff!important;font-size:150px}
+.jp.head .L{color:#fff!important;font-size:80px}
 .jp.head .s{font-size:70px}
+.jp.head .s.num{display:inline-block;width:150px;height:150px;box-sizing:border-box;border:6px solid #fff;border-radius:50%;line-height:136px;font-size:72px;margin-bottom:34px;font-family:'Shippori Mincho',serif}  /* 丸枠の中に 01 */
 /* 解説カード */
 .card{left:60px;top:110px;width:960px;min-height:580px;background:var(--ivory);border-radius:22px;padding:40px 56px 44px;box-shadow:0 14px 34px rgba(60,40,30,.22)}
 .card .lab{text-align:center;font-family:"Cormorant Garamond";letter-spacing:.3em;font-size:26px;color:#9A8A7A}
@@ -56,7 +58,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .mk{width:62px;height:62px;border-radius:50%;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;flex:none}
 .mk.c{background:#7E9BB3}
 .tag{flex:1;background:#fff;border:2px solid var(--line);border-radius:999px;padding:12px 28px 14px}
-.k{color:var(--warmD);background:linear-gradient(transparent 64%,rgba(243,178,140,.62) 64%,rgba(243,178,140,.62) 92%,transparent 92%)}
+.k{color:var(--warmD);background:linear-gradient(transparent 64%,var(--hl,rgba(243,178,140,.62)) 64%,var(--hl,rgba(243,178,140,.62)) 92%,transparent 92%)}
 .kc{color:var(--coolD);background:linear-gradient(transparent 64%,rgba(150,190,220,.55) 64%,rgba(150,190,220,.55) 92%,transparent 92%)}
 .note{text-align:center;font-size:36px;font-weight:700;color:var(--warmD);margin-top:18px}
 .note.c{color:var(--coolD)}
@@ -74,6 +76,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 <script src="data.js"></script>
 <script>
 const T=window.DATA, root=document.getElementById('root'), items=[];
+if(T.accent){const R=document.documentElement.style;R.setProperty('--acc',T.accent);R.setProperty('--warmD',T.accent);R.setProperty('--rose',T.accent);R.setProperty('--hl',T.accent+'33')}  // 動画ごとの強調色（メロジョイはブランドのピンク）
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=p=>1-Math.pow(1-p,3);
 const back=p=>{const c=1.6;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
 const ST=(x,y)=>`<svg class="st" viewBox="-1 -1 2 2" style="left:${x-15}px;top:${y-15}px"><path fill="currentColor" d="M0,-1 C.08,-.08 .08,-.08 1,0 C.08,.08 .08,.08 0,1 C-.08,.08 -.08,.08 -1,0 C-.08,-.08 -.08,-.08 0,-1Z"/></svg>`;
@@ -86,7 +89,7 @@ for(const [a,b,pre,big,post,tone,bigAt] of T.jcaps){
     :`${pre?`<span class="ln s">${pre}</span>`:''}<span class="ln L">${big}</span>${post?`<span class="ln s">${post}</span>`:''}`;
   let h=html; const tn=tone||'n';
   if(/\bvt\b/.test(tn)) h=h.replace(/(<[^>]+>)|([0-9]{1,2})(?![0-9])/g,(m,tag,d)=>tag?tag:`<span class="tcy">${d}</span>`).replace(/<span class="tcy"><span class="tcy">([0-9]+)<\/span><\/span>/g,'<span class="tcy">$1</span>');  // 縦書きの数字は縦中横
-  if(/\bhead\b/.test(tn)) h=`<div class="hwrap">${h}</div>`;
+  if(/\bhead\b/.test(tn)) h=`<div class="hwrap">${/^[0-9]{1,2}$/.test(pre)?h.replace('<span class="ln s">','<span class="ln s num">'):h}</div>`;
   const it=add(a,b,'jp '+tn+(plain?' plain':''),h); it.kind='jp';
   it.L=it.d.querySelector('.L'); it.S=[...it.d.querySelectorAll('.s')]; it.vt=it.d.classList.contains('vt'); if(it.vt&&it.L) it.C=split(it.L); it.bigAt=bigAt||a;
 }
@@ -105,10 +108,10 @@ function fit(){for(const it of items){if(it.kind!=='jp')continue;it.d.style.disp
   if(it.d.classList.contains('vt')){const vtr=it.d.classList.contains('vtr'),mx=vtr?740:1280;
     const len=el=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().height};
     for(const ln of it.d.querySelectorAll('.ln')){if(vtr&&ln.classList.contains('s'))continue;let fs=parseFloat(getComputedStyle(ln).fontSize);
-      if(vtr){const n=[...ln.textContent.replace(/\s/g,'')].length; const lim=Math.floor(mx/(n*1.06)); if(lim<fs){fs=lim;ln.style.fontSize=fs+'px'}continue}  // 文字数で決める（フォント読み込み前の測り間違いを防ぐ）
+      if(vtr){const n=[...ln.textContent.replace(/\s/g,'')].length; const lim=Math.floor((mx-40)/(n*1.06)); if(lim<fs){fs=lim;ln.style.fontSize=fs+'px'}continue}  // 文字数で決める（フォント読み込み前の測り間違いを防ぐ）
       while(len(ln)>mx&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}
     it.d.style.display='none';continue}
-  if(it.d.classList.contains('head')){for(const ln of it.d.querySelectorAll('.ln')){const fs=parseFloat(getComputedStyle(ln).fontSize),n=[...ln.textContent.replace(/\s/g,'')].length,lim=Math.floor(880/n);if(lim<fs)ln.style.fontSize=lim+'px'}it.d.style.display='none';continue}  // 見出し：文字数で決める（中央寄せの箱では幅が測れない）
+  if(it.d.classList.contains('head')){for(const ln of it.d.querySelectorAll('.ln:not(.num)')){const fs=parseFloat(getComputedStyle(ln).fontSize),n=[...ln.textContent.replace(/\s/g,'')].length,lim=Math.floor(880/n);if(lim<fs)ln.style.fontSize=lim+'px'}it.d.style.display='none';continue}  // 見出し：文字数で決める（中央寄せの箱では幅が測れない）
   if(it.L&&it.L.querySelector('br'))it.L.style.fontSize='124px';
   for(const ln of it.d.querySelectorAll('.ln')){let fs=parseFloat(getComputedStyle(ln).fontSize);while(ln.scrollWidth>920&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}
   it.d.style.display='none'}measured=true}

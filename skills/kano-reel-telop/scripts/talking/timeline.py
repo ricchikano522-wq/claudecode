@@ -10,8 +10,8 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
           'j' 通常モードの字幕 : (秒, 'j', 前の小さい文字, 大きい文字, 後の小さい文字, トーン[, 大きい文字だけ遅れて出す元の秒])
                トーンに box を足すと大きい文字が黄色の箱＋白文字になる（例 'y box'）
                トーン: n=白 / w=暖色(プラス) / c=寒色(マイナス) / y=黄 / p=ピンク。縦書きは 'c vt' のように vt を足す
-               縦書きを右上に置く（顔にかからない）: 'p vt vtr bx'（bx＝行ごとの白い枠＋強調語は濃い色の箱。数字は自動で縦向き）
-               項目の見出し（1つ目は〜）: 'n head'（動画全体に透けた濃いピンク＋中央に文字）
+               縦書きを右上に置く（顔にかからない）: 'n vt vtr bk'（bk＝枠なし・強調語だけ強調色の箱＋白文字。bx は行ごとに白い枠＝メロジョイ v3 で外すよう言われた。数字は自動で縦向き）
+               項目の見出し（1つ目は〜）: 'n head'（動画全体に透けた濃いピンク＋中央に文字。前の文字を '01' にすると丸枠の番号）
           's' 解説モードの字幕 : (秒, 's', 文（<br>で改行・<em>で強調）, '' or 'c')
           字幕は次の字幕が出るまで出し続ける
   def CARDS(t, nextj, lab, DUR): [[開始, 終了, 中身HTML], ...] を返す
@@ -22,7 +22,8 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
           from/to は「その字幕が出る元の秒」をそのまま書く（字幕の切り替わりとぴったり合う）
           'heavy': True でもっと暗く・色を抜く（マイナスを強調する場面。'dark': 1.0 と一緒に）
           冒頭から入れる時は 'from': None（字幕より先に1コマ目から出す。元の映像が一瞬映ると言われた）
-  ZOOM  = [{'from': 元の秒, 'to': 元の秒, 'scale': 1.15}]
+  ZOOM  = [{'from': 元の秒, 'to': 元の秒, 'scale': 1.15, 'y': 0.3}]  y＝切り抜く高さ（0＝上・1＝下。手元の紙などは 0.8）
+  ACCENT = '#E8336F'  その動画だけの強調色（強調語の箱・図解の強調）。商品のイメージカラーに合わせる時に
   BUBBLES = [(元の秒から, 元の秒まで, '文', x, y, 'l' or 'r'), ...]  吹き出し（相手の心の声など）。右下のリールのボタン（x 940〜・y 1000〜）を避ける
   LAG   = 0.1（字幕を声より少し遅らせる。早いと言われたら増やす）
   SFX_EXTRA = [(元の秒, '音の名前'), ...]  効果音を足す（名前は assets/talking/se.json）
@@ -74,7 +75,7 @@ for c in cards:
     if c[1] - c[0] <= 0.1: print('注意: 長さのない図解カードを外しました（順番を入れ替えた時は終わりの秒を見直す）', round(c[0], 2), re.sub('<[^>]+>', '', c[2])[:30])
 cards = [c for c in cards if c[1] - c[0] > 0.1]  # カットで長さがなくなったカードは出さない（1コマだけ解説画面になるのを防ぐ）
 bubbles = [[t(b[0]), t(b[1]), b[2], b[3], b[4], b[5] if len(b) > 5 else 'l'] for b in story.get('BUBBLES', [])]
-open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards, 'bubbles': bubbles}, ensure_ascii=False) + ';\n')
+open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards, 'bubbles': bubbles, 'accent': story.get('ACCENT')}, ensure_ascii=False) + ';\n')
 
 mg = []
 for a, b, _ in sorted(cards):
@@ -87,7 +88,7 @@ for b in story.get('BROLL', []):
     ins['broll'].append({'clip': b['clip'], 'ss': b.get('ss', 0), 'start': 0 if b['from'] is None else t(b['from']),  # None＝動画の1コマ目から（冒頭に元の映像が一瞬映らない）
                           'end': t(b['to']), 'dark': b.get('dark', 0.6), 'heavy': b.get('heavy', False)})
 for z in story.get('ZOOM', []):
-    ins['zoom'].append({'start': t(z['from']), 'end': t(z['to']), 'scale': z.get('scale', 1.15)})
+    ins['zoom'].append({'start': t(z['from']), 'end': t(z['to']), 'scale': z.get('scale', 1.15), 'y': z.get('y', 0.3)})
 json.dump(ins, open(W + '/inserts.json', 'w'), ensure_ascii=False, indent=1)
 
 import re

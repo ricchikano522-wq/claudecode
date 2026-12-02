@@ -36,7 +36,7 @@ if not SKIP:
     inputs = ['-i', W + '/raw.mov']; fc = []; cur = '0:v'
     for k, z in enumerate(ins['zoom']):
         s = z['scale']
-        fc.append(f"[{cur}]split[zr{k}][zs{k}];[zs{k}]crop=iw/{s}:ih/{s}:(iw-ow)/2:(ih-oh)*0.3,scale=1080:1920,setsar=1[zz{k}];"
+        fc.append(f"[{cur}]split[zr{k}][zs{k}];[zs{k}]crop=iw/{s}:ih/{s}:(iw-ow)/2:(ih-oh)*{z.get('y', 0.3)},scale=1080:1920,setsar=1[zz{k}];"
                   f"[zr{k}][zz{k}]overlay=enable='between(t,{z['start']},{z['end']})'[zo{k}]")
         cur = f'zo{k}'
     br = ins['broll']
