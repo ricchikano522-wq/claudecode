@@ -31,6 +31,22 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .bub{background:#fff;color:#3B3F42;font-weight:900;font-size:48px;line-height:1.3;padding:22px 36px 26px;border-radius:44px;box-shadow:0 12px 30px rgba(40,28,22,.35);white-space:nowrap}
 .bub::after{content:"";position:absolute;bottom:-30px;width:0;height:0;border:22px solid transparent;border-top:34px solid #fff}
 .bub.l::after{left:70px} .bub.r::after{right:70px}
+/* 縦書きを右上に（トーンに vtr）：顔にかからないよう右上。リールのボタン（y 1000〜）より上に収める */
+.jp.vt.vtr{left:auto;right:70px;top:210px;height:770px}
+.jp.vt.vtr .ln{display:inline-block;vertical-align:top;max-height:770px}
+.jp.vt.vtr .s{white-space:normal}  /* 長い小さい文字は2列に折り返す */
+/* 枠の上に文字（トーンに bx）：小さい文字は白い枠、強調は彩度の高い色の枠に白文字 */
+.jp.bx{text-shadow:none}
+.jp.bx .ln{background:rgba(255,255,255,.94);color:#3B3F42;border-radius:12px;box-shadow:0 6px 18px rgba(40,28,22,.22)}
+.jp.bx:not(.vt) .ln{display:table;margin:8px auto;padding:2px 22px 8px}
+.jp.bx.vt .ln{padding:16px 6px;margin:0 6px}
+.jp.bx .L{color:#fff!important;background:#E8577D}
+.jp.bx.w .L{background:#F27A3C} .jp.bx.c .L{background:#2F86D6} .jp.bx.y .L{background:#E3A000} .jp.bx.p .L{background:#E8336F}
+/* 見出し（トーンに head）：動画の上に透ける濃いピンク＋中央に文字 */
+.jp.head{left:60px;right:auto;top:90px;width:960px;height:1707px;border-radius:44px;background:rgba(201,38,98,.62);text-shadow:0 3px 14px rgba(80,0,30,.45)}
+.jp.head .hwrap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.jp.head .L{color:#fff!important;font-size:150px}
+.jp.head .s{font-size:70px}
 /* 解説カード */
 .card{left:60px;top:110px;width:960px;min-height:580px;background:var(--ivory);border-radius:22px;padding:40px 56px 44px;box-shadow:0 14px 34px rgba(60,40,30,.22)}
 .card .lab{text-align:center;font-family:"Cormorant Garamond";letter-spacing:.3em;font-size:26px;color:#9A8A7A}
@@ -68,7 +84,10 @@ for(const [a,b,pre,big,post,tone,bigAt] of T.jcaps){
   const plain=!big;
   const html=plain?`${pre?`<span class="ln s">${pre}</span>`:''}${post?`<span class="ln s">${post}</span>`:''}`
     :`${pre?`<span class="ln s">${pre}</span>`:''}<span class="ln L">${big}</span>${post?`<span class="ln s">${post}</span>`:''}`;
-  const it=add(a,b,'jp '+(tone||'n')+(plain?' plain':''),html); it.kind='jp';
+  let h=html; const tn=tone||'n';
+  if(/\bvt\b/.test(tn)) h=h.replace(/(<[^>]+>)|([0-9]{1,2})(?![0-9])/g,(m,tag,d)=>tag?tag:`<span class="tcy">${d}</span>`).replace(/<span class="tcy"><span class="tcy">([0-9]+)<\/span><\/span>/g,'<span class="tcy">$1</span>');  // 縦書きの数字は縦中横
+  if(/\bhead\b/.test(tn)) h=`<div class="hwrap">${h}</div>`;
+  const it=add(a,b,'jp '+tn+(plain?' plain':''),h); it.kind='jp';
   it.L=it.d.querySelector('.L'); it.S=[...it.d.querySelectorAll('.s')]; it.vt=it.d.classList.contains('vt'); if(it.vt&&it.L) it.C=split(it.L); it.bigAt=bigAt||a;
 }
 // 吹き出し [開始,終了,文,x,y,向き]
@@ -83,7 +102,13 @@ for(const [a,b,html] of T.cards){
 }
 let measured=false;
 function fit(){for(const it of items){if(it.kind!=='jp')continue;it.d.style.display='block';
-  if(it.d.classList.contains('vt')){for(const ln of it.d.querySelectorAll('.ln')){let fs=parseFloat(getComputedStyle(ln).fontSize);while(ln.scrollHeight>1280&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}it.d.style.display='none';continue}
+  if(it.d.classList.contains('vt')){const vtr=it.d.classList.contains('vtr'),mx=vtr?740:1280;
+    const len=el=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().height};
+    for(const ln of it.d.querySelectorAll('.ln')){if(vtr&&ln.classList.contains('s'))continue;let fs=parseFloat(getComputedStyle(ln).fontSize);
+      if(vtr){const n=[...ln.textContent.replace(/\s/g,'')].length; const lim=Math.floor(mx/(n*1.06)); if(lim<fs){fs=lim;ln.style.fontSize=fs+'px'}continue}  // 文字数で決める（フォント読み込み前の測り間違いを防ぐ）
+      while(len(ln)>mx&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}
+    it.d.style.display='none';continue}
+  if(it.d.classList.contains('head')){for(const ln of it.d.querySelectorAll('.ln')){const fs=parseFloat(getComputedStyle(ln).fontSize),n=[...ln.textContent.replace(/\s/g,'')].length,lim=Math.floor(880/n);if(lim<fs)ln.style.fontSize=lim+'px'}it.d.style.display='none';continue}  // 見出し：文字数で決める（中央寄せの箱では幅が測れない）
   if(it.L&&it.L.querySelector('br'))it.L.style.fontSize='124px';
   for(const ln of it.d.querySelectorAll('.ln')){let fs=parseFloat(getComputedStyle(ln).fontSize);while(ln.scrollWidth>920&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}
   it.d.style.display='none'}measured=true}
