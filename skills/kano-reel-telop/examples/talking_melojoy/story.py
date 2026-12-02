@@ -23,7 +23,7 @@ CAPS = [
 (68.20,'j',"街中にあふれるスクイーズ","","",'n vt vtr'),
 (70.96,'j',"中身が同じでも","","",'n vt vtr'),
 (71.98,'j',"","見た目","で手に取るかが変わる",'n vt vtr bk'),
-(74.10,'j',"パッケージは","商品の第一印象","",'p vt vtr bk'),
+(74.10,'s',"パッケージは<em>商品の第一印象</em>",""),
 (82.22,'j',"02","触りたくなる体験設計","","n head"),
 (85.92,'j',"触る動画を見るだけで","","",'n vt vtr'),
 (88.98,'j',"思わず","触りたくなる","",'n vt vtr bk'),
@@ -66,6 +66,11 @@ def CARDS(t, nextj, lab, DUR):
      +'<div style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:20px;color:#fff;opacity:.8">▶ 動きで引き付ける</div></div>'
      +'<div class="cap">アニメーション付きの<span class="k">スライド</span></div></div></div>'
      +f'<div class="note" data-t="{t(107.9)}">→ 見た目だけでなく、体験までデザインする</div>'],
+    # パッケージは商品の第一印象 → メロジョイのパッケージを一覧（公式動画・本人の映像から切り出し）
+    [t(74.10)-0.1,t(82.22),lab('PACKAGE')+'<div class="hd">メロジョイの<em>パッケージ</em></div>'
+     +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">'
+     +''.join(f'<div data-t="{t(74.10)+0.12*k}" style="aspect-ratio:1;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(120,30,60,.22);border:3px solid #fff"><img src="pk_{n}.png" style="width:100%;height:100%;object-fit:cover;display:block"></div>' for k,n in enumerate(['own','donut','pink','blue','pastel','disp']))
+     +'</div>'],
     # 例：プロフィールで受ける枠を伝える（模型）
     [t(128.42),t(137.84),lab('EXAMPLE')+'<div class="hd">プロフィールで<em>枠</em>を伝える</div>'
      +'<div style="background:#fff;border:2px solid #CFC4B8;border-radius:22px;padding:20px 28px;margin-top:4px">'
