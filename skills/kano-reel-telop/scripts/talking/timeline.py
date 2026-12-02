@@ -22,7 +22,8 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
           from/to は「その字幕が出る元の秒」をそのまま書く（字幕の切り替わりとぴったり合う）
           'heavy': True でもっと暗く・色を抜く（マイナスを強調する場面。'dark': 1.0 と一緒に）
           冒頭から入れる時は 'from': None（字幕より先に1コマ目から出す。元の映像が一瞬映ると言われた）
-  ZOOM  = [{'from': 元の秒, 'to': 元の秒, 'scale': 1.15, 'y': 0.3}]  y＝切り抜く高さ（0＝上・1＝下。手元の紙などは 0.8）
+  ZOOM  = [{'from': 元の秒, 'to': 元の秒, 'scale': 1.15, 'y': 0.3}]  y＝切り抜く高さ（0＝上・1＝下。手元の紙などは 0.8）・x＝横（0＝左）。顔を真ん中に大きく見せる時にも使う
+  SPOTS = [(元の秒から, 元の秒まで, x, y, 半径)]  丸枠で物を見せ、ほかは淡いピンクで隠す（x,y,半径は通常モードの画面上の px）
   ACCENT = '#E8336F'  その動画だけの強調色（強調語の箱・図解の強調）。商品のイメージカラーに合わせる時に
   BUBBLES = [(元の秒から, 元の秒まで, '文', x, y, 'l' or 'r'), ...]  吹き出し（相手の心の声など）。右下のリールのボタン（x 940〜・y 1000〜）を避ける
   LAG   = 0.1（字幕を声より少し遅らせる。早いと言われたら増やす）
@@ -75,7 +76,7 @@ for c in cards:
     if c[1] - c[0] <= 0.1: print('注意: 長さのない図解カードを外しました（順番を入れ替えた時は終わりの秒を見直す）', round(c[0], 2), re.sub('<[^>]+>', '', c[2])[:30])
 cards = [c for c in cards if c[1] - c[0] > 0.1]  # カットで長さがなくなったカードは出さない（1コマだけ解説画面になるのを防ぐ）
 bubbles = [[t(b[0]), t(b[1]), b[2], b[3], b[4], b[5] if len(b) > 5 else 'l'] for b in story.get('BUBBLES', [])]
-open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards, 'bubbles': bubbles, 'accent': story.get('ACCENT')}, ensure_ascii=False) + ';\n')
+open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards, 'bubbles': bubbles, 'spots': [[t(a), t(b), x, y, r] for a, b, x, y, r in story.get('SPOTS', [])], 'accent': story.get('ACCENT')}, ensure_ascii=False) + ';\n')
 
 mg = []
 for a, b, _ in sorted(cards):
@@ -88,7 +89,7 @@ for b in story.get('BROLL', []):
     ins['broll'].append({'clip': b['clip'], 'ss': b.get('ss', 0), 'start': 0 if b['from'] is None else t(b['from']),  # None＝動画の1コマ目から（冒頭に元の映像が一瞬映らない）
                           'end': t(b['to']), 'dark': b.get('dark', 0.6), 'heavy': b.get('heavy', False)})
 for z in story.get('ZOOM', []):
-    ins['zoom'].append({'start': t(z['from']), 'end': t(z['to']), 'scale': z.get('scale', 1.15), 'y': z.get('y', 0.3)})
+    ins['zoom'].append({'start': t(z['from']), 'end': t(z['to']), 'scale': z.get('scale', 1.15), 'y': z.get('y', 0.3), 'x': z.get('x', 0.5)})
 json.dump(ins, open(W + '/inserts.json', 'w'), ensure_ascii=False, indent=1)
 
 import re

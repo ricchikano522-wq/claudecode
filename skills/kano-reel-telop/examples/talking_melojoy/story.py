@@ -30,7 +30,7 @@ CAPS = [
 (91.24,'j',"物があふれる今だからこそ","","",'n vt vtr'),
 (94.36,'j',"","どう体験してもらうか","が大事",'p vt vtr bk'),
 (98.15,'s',"デザインでも<br><em>心地いい質感の名刺</em>",""),
-(102.18,'s',"<em>アニメ付きのスライド</em>など",""),
+(102.18,'s',"<em>アニメーション付きのスライド</em>など",""),
 (107.9,'s',"<em>体験まで</em>デザインできる",""),
 (111.26,'j',"03","手に入らない希少性","","n head"),
 (115.30,'j',"毎日12時に入荷","","",'n vt vtr'),
@@ -45,10 +45,26 @@ CAPS = [
 ]
 def CARDS(t, nextj, lab, DUR):
     return [
-    # 例：デザインでも「体験」を設計
-    [t(98.15)-0.1,t(111.26),lab('EXAMPLE')+'<div class="hd">デザインでも<em>体験</em>を設計</div>'
-     +f'<div class="row" data-t="{t(99.6)}"><div class="mk">1</div><div class="tag">心地いい質感の <span class="k">名刺</span></div></div>'
-     +f'<div class="row" data-t="{t(102.7)}"><div class="mk">2</div><div class="tag">アニメーション付きの <span class="k">スライド</span></div></div>'
+    # 例：デザインでも「体験」を設計（名刺・スライドはイメージ素材で見せる）
+    [t(98.15)-0.1,t(111.26),lab('EXAMPLE')+'<div class="hd">デザインでも<em>体験</em>を設計</div><div class="tiles">'
+     +f'<div class="tile" data-t="{t(99.6)}"><div class="pic" style="background:radial-gradient(circle at 30% 20%,#FBE3EA,#F2C3D1)">'
+     +'<div style="position:absolute;left:64px;top:24px;width:290px;height:170px;border-radius:10px;transform:rotate(-7deg);background:#FBF7F1;'
+     +'background-image:repeating-linear-gradient(35deg,rgba(150,120,100,.05) 0 2px,transparent 2px 5px),repeating-linear-gradient(-55deg,rgba(150,120,100,.04) 0 1px,transparent 1px 4px);'
+     +'box-shadow:0 14px 26px rgba(120,40,70,.28),0 2px 0 #fff inset">'
+     +'<div style="position:absolute;left:26px;top:30px;font-family:Shippori Mincho B1;font-size:30px;font-weight:800;color:#E8336F;text-shadow:0 1px 0 #fff,0 -1px 0 rgba(120,30,60,.35)">Coco Design</div>'
+     +'<div style="position:absolute;left:26px;top:80px;width:120px;height:8px;border-radius:4px;background:rgba(232,51,111,.35)"></div>'
+     +'<div style="position:absolute;left:26px;top:100px;width:170px;height:8px;border-radius:4px;background:rgba(120,100,90,.25)"></div>'
+     +'<div style="position:absolute;right:22px;bottom:20px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F6C2D3 45%,#E8336F)"></div></div>'
+     +'<div style="position:absolute;right:20px;bottom:10px;font-size:22px;font-weight:700;color:#C2386A">✦ 箔押し・厚紙</div></div>'
+     +'<div class="cap">心地いい質感の<span class="k">名刺</span></div></div>'
+     +f'<div class="tile" data-t="{t(102.7)}"><div class="pic" style="background:#2B2D33">'
+     +'<div style="position:absolute;left:26px;top:16px;right:26px;height:176px;border-radius:8px;background:#fff;overflow:hidden">'
+     +'<div style="height:40px;background:#E8336F;color:#fff;font-size:20px;font-weight:800;line-height:40px;padding-left:16px">SERVICE</div>'
+     +''.join(f'<div data-t="{t(103.2)+0.35*k}" style="position:absolute;left:20px;bottom:24px;margin-left:{k*62}px;width:44px;height:{50+k*32}px;border-radius:6px 6px 0 0;background:{c}"></div>' for k,c in enumerate(['#F6C2D3','#F08BAE','#E8336F','#C2185B']))
+     +f'<div data-t="{t(104.4)}" style="position:absolute;right:18px;top:62px;font-size:44px;color:#E8336F">✦</div>'
+     +f'<div data-t="{t(104.6)}" style="position:absolute;right:22px;bottom:30px;width:130px;height:12px;border-radius:6px;background:#EDE3DB"></div></div>'
+     +'<div style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:20px;color:#fff;opacity:.8">▶ 動きで引き付ける</div></div>'
+     +'<div class="cap">アニメーション付きの<span class="k">スライド</span></div></div></div>'
      +f'<div class="note" data-t="{t(107.9)}">→ 見た目だけでなく、体験までデザインする</div>'],
     # 例：プロフィールで受ける枠を伝える（模型）
     [t(128.42),t(137.84),lab('EXAMPLE')+'<div class="hd">プロフィールで<em>枠</em>を伝える</div>'
@@ -70,6 +86,10 @@ BROLL = [
     {'clip': B + '/mellojoy_official_4.mp4', 'ss': 30, 'from': 122.52, 'to': 125.42, 'dark': 0.3}, # 需要に生産が追いついていない → 棚
 ]
 ACCENT = '#E8336F'  # メロジョイのイメージカラー（このリールだけ）
-ZOOM = [{'from': 38.54, 'to': 43.9, 'scale': 1.3, 'y': 0.8},   # 注意書きの紙を見せている所 → 手元を拡大
+SPOTS = [(38.54, 43.9, 480, 1240, 400),   # 注意書きの紙：丸枠で紙を見せ、ほかは淡いピンクで隠す
+         (49.80, 56.9, 470, 1230, 400)]
+ZOOM = [{'from': 0.30, 'to': 4.70, 'scale': 1.35, 'x': 0.11, 'y': 0.04},   # 冒頭：引きに見える → 顔を真ん中に大きく
+        {'from': 12.24, 'to': 15.7, 'scale': 1.35, 'x': 0.11, 'y': 0.04},  # 今日はその人気の理由を…
+        {'from': 38.54, 'to': 43.9, 'scale': 1.3, 'y': 0.8},   # 注意書きの紙を見せている所 → 手元を拡大
         {'from': 49.80, 'to': 56.9, 'scale': 1.3, 'y': 0.8},{'from': 74.10, 'to': 76.95, 'scale': 1.15},   # 「パッケージは 商品の第一印象 なんです」
         ]
