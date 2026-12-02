@@ -5,7 +5,7 @@ CAPS = [
 (5.79,'j',"SNSを始めたのに","いいねが数件","しかつかない","c"),
 (14.34,'j',"でも","ちょっと待って","ください","y"),
 (17.32,'j',"SNSをやめる前に","試してほしいこと","が3つあります","p",23.12),   # 言い直しの後の「試して」で出す
-(29.03,'j',"SNSを始めた最初の1か月は","閲覧数100未満","でした","c"),
+(29.24,'j',"発信を始めた最初の1か月は","閲覧数100未満","でした","c"),
 (33.87,'j',"そこで伸びている人に","アドバイス","をもらって","n"),
 (38.23,'s',"やり方を変えたことで",""),
 (41.28,'s',"フォロワーは<em>1万人以上</em>を<br>実現できたんです",""),
@@ -93,8 +93,9 @@ def CARDS(t, nextj, lab, DUR):
      +f'<div class="prof" data-t="{t(205.30)}"><img src="prof_top.jpg" style="border-radius:12px 12px 0 0"><img src="prof_bot.jpg" style="border-radius:0 0 12px 12px"><div class="hl" data-t="{t(207.04)}"></div></div>'],
     ]
 BROLL = [
-    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 5.79, 'to': 9.06, 'dark': 0.65},    # いいねが数件しかつかない → 口元に手を当てて悩む
-    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0.5, 'from': 29.03, 'to': 33.87},  # 最初の1か月は閲覧数100未満 → 机でPC作業
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 5.79, 'to': 7.42, 'dark': 0.65},    # SNSを始めたのに → 口元に手を当てて悩む
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 7.42, 'to': 9.06, 'dark': 1.0, 'heavy': True},   # いいねが数件しかつかない → ベランダで遠くを見つめる（暗く）
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0.5, 'from': 29.24, 'to': 33.87},  # 最初の1か月は閲覧数100未満 → 机でPC作業
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 1, 'from': 33.87, 'to': 35.44},    # そこで伸びている人に → ノートに書き込む
     {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0.5, 'from': 35.44, 'to': 38.23},    # 今回ご紹介するアドバイスをもらって → 本人から受け取った素材（ソファでノートに書き込む）
 ]
