@@ -36,6 +36,23 @@
 
 ## 2. 素材を受け取る
 
+**元動画の場所**（Drive フォルダ `1lGygPIgkXggIl_qxLAMr5xJjKD3AKm70`。ファイル名は番号なので中身で見分ける）
+| 内容 | Drive ID | 長さ |
+|---|---|---|
+| 修正地獄を防ぐ契約前の3つの約束 | `11cOGo5ZYVEdJLc2nNogA3CFSzET-uvys` | 220.6秒 |
+| SNS発信を始める前に決める3つ | `1YfviSENpo8cnrjgZgfI-FLtr49vdp-hj` | 211.4秒 |
+| 学んでも仕事が来ない人の順番の直し方 | `1FZ0LHqwhSblOlpfeHv9zTAV0pk2GGf3K` | 194.7秒 |
+| メロジョイが人気の理由（スクイーズ） | `1kmROI_76w9TjShhrkC14Xz7GQ0bhkSmi` | 144.9秒 |
+| ポートフォリオを作り込む前にやること | `1Jbmc8AUrf7uy97xyI-WGvGhVFnHKo86Q` | 142.3秒 |
+| 値下げしてしまう人が単価を上げる3つ | `16KebMvBFq7zrkQCXcy5YrqZ1MsCIzq10` | 136.1秒 |
+| 副業を探す前に決める3つの基準 | `1ErG8uFF6zGj1Wys2LcuZfEKyro6Qbyc2` | 129.5秒 |
+| 初期装備の3つ | `1KhYxHqKqNPG12g_UCIOzouDUq_tN3tC3` | 128.3秒 |
+| ちいかわが愛される理由 | `18UjZhRYcx7EqjLTwwBF1AJvfHBZRwRuA` | 96.3秒 |
+
+作業環境はしばらくすると消える（クラウドのコンテナが入れ替わる）。消えたら上の ID と se.json・素材一覧の ID から落とし直す。チャットで受け取った画像・動画（特典画像・プロフィールのスクショ・本人の素材）も消えるので、受け取った時に用途と見た目を記録しておく
+- 商品を手に持って見せる動画（メロジョイなど）は、通常モード中心で顔と商品を大きく見せる。図解カードはデザインに活かす例の所だけ。次の商品を取る無言の間は切る
+
+
 - 元動画・台本・特典画像などは Google Drive で受け取ることが多い。Drive MCP で探し、`drive.usercontent.google.com` から落とす（環境のネットワーク許可が要る）
 - **イメージ動画の素材**：Drive フォルダ `1II8e4vcQfGtkH5bR62EyoiBX1HNsbI5C`（48本）。**縦長（1080×1920 など）だけ使う**。横長は使わない
   - 縦長素材の中身（Drive の ID・長さ）。言葉に合うものを選ぶ
