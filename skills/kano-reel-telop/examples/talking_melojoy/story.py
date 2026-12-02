@@ -16,7 +16,6 @@ CAPS = [
 (30.14,'j',"つい全部","集めたくなる","",'n vt vtr bk'),
 (38.54,'j',"注意書きの紙まで","","",'n vt vtr'),
 (41.02,'j',"","デザインや質感","にこだわり",'n vt vtr bk'),
-(43.12,'j',"めちゃくちゃ可愛い","","",'n vt vtr'),
 (49.80,'j',"注意書きの紙は","ラメ入り","",'n vt vtr bk'),
 (54.02,'j',"思わず","保存したくなる","",'n vt vtr bk'),
 (55.96,'j',"色紙になってます","","",'n vt vtr'),
@@ -36,7 +35,6 @@ CAPS = [
 (115.30,'j',"毎日12時に入荷","","",'n vt vtr'),
 (118.42,'j',"","1つずつ手作業","で仕上げるため",'n vt vtr bk'),
 (120.38,'j',"入荷は少しずつ","","",'n vt vtr'),
-(122.52,'j',"需要に生産が","追いついていない","",'n vt vtr bk'),
 (125.42,'j',"この希少性は","デザインの仕事","にも活かせる",'p vt vtr bk'),
 (128.42,'s',"例えばプロフィールで",""),
 (130.12,'s',"「12月 残り1枠」と<br>伝えるだけで",""),
@@ -66,10 +64,10 @@ def CARDS(t, nextj, lab, DUR):
      +'<div style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:20px;color:#fff;opacity:.8">▶ 動きで引き付ける</div></div>'
      +'<div class="cap">アニメーション付きの<span class="k">スライド</span></div></div></div>'
      +f'<div class="note" data-t="{t(107.9)}">→ 見た目だけでなく、体験までデザインする</div>'],
-    # パッケージは商品の第一印象 → メロジョイのパッケージを一覧（公式動画・本人の映像から切り出し）
+    # パッケージは商品の第一印象 → メロジョイのパッケージを一覧（公式サイトが公開しているパッケージ画像）
     [t(74.10)-0.1,t(82.22),lab('PACKAGE')+'<div class="hd">メロジョイの<em>パッケージ</em></div>'
      +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">'
-     +''.join(f'<div data-t="{t(74.10)+0.12*k}" style="aspect-ratio:1;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(120,30,60,.22);border:3px solid #fff"><img src="pk_{n}.png" style="width:100%;height:100%;object-fit:cover;display:block"></div>' for k,n in enumerate(['own','donut','pink','blue','pastel','disp']))
+     +''.join(f'<div data-t="{t(74.10)+0.12*k}" style="aspect-ratio:1;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 16px rgba(120,30,60,.18)"><img src="pko_{n}.png" style="width:100%;height:100%;object-fit:contain;display:block"></div>' for k,n in enumerate([1,2,3,4,5,6]))
      +'</div>'],
     # 例：プロフィールで受ける枠を伝える（模型）
     [t(128.42),t(137.84),lab('EXAMPLE')+'<div class="hd">プロフィールで<em>枠</em>を伝える</div>'
@@ -90,6 +88,6 @@ BROLL = [
 ]
 CAP_SCALE = 1.15  # v6：テロップを一回り大きく
 ACCENT = '#E8336F'  # メロジョイのイメージカラー（このリールだけ）
-SPOTS = [(38.54, 43.9, 463, 1300, 480),   # 注意書きの紙：丸枠で紙を見せ、ほかは淡いピンクで隠す
+SPOTS = [(38.54, 42.9, 463, 1300, 480),   # 注意書きの紙：丸枠で紙を見せ、ほかは淡いピンクで隠す
          (49.80, 56.9, 430, 1270, 470)]
 ZOOM = []  # 拡大はしない（v6：肝心のスクイーズや紙が見切れると言われた）
