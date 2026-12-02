@@ -57,7 +57,7 @@ def o(s):
     return round(ns[min(nxt)[1]], 3) if nxt else DUR
 
 C = sorted(story['CAPS'], key=lambda c: (o(c[0]), c[0]))  # 出力の順に並べる（順番の入れ替えに対応）
-C = [c for c in C if any(a - 0.3 <= c[0] <= b + 0.3 for a, b in segs)]  # カットした所の字幕は出さない
+C = [c for c in C if any(a - 0.6 <= c[0] <= b + 0.3 for a, b in segs)]  # カットした所の字幕は出さない（区間の頭の無音を詰めた分は残す。0.3では冒頭の字幕が消えた）
 st = [min(DUR, o(c[0]) + LAG) for c in C]; st[0] = 0.05
 jc, sc = [], []
 for i, c in enumerate(C):
