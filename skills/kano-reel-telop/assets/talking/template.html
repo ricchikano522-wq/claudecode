@@ -110,6 +110,8 @@ for(const [a,b,txt,tone] of T.scaps){const it=add(a,b,'sm '+(tone||''),txt.split
 // 丸枠のスポット [開始,終了,x,y,半径]：丸の中だけ見せ、ほかは淡いピンクで隠す
 for(const [a,b,x,y,r] of (T.spots||[])){const it=add(a,b,'spot',`<div class="ring" style="left:${x-60-r}px;top:${y-90-r}px;width:${2*r}px;height:${2*r}px"></div>`);it.kind='spot';
   it.d.style.background=`radial-gradient(circle ${r}px at ${x-60}px ${y-90}px, transparent ${r-1}px, var(--spotbg,rgba(208,52,108,.66)) ${r}px)`;root.insertBefore(it.d,root.firstChild)}
+// 画像を重ねる [開始,終了,画像,x中心,y中心,幅]（ロゴなど。白い縁取りで背景から浮かせる）
+for(const [a,b,src,x,y,w] of (T.images||[])){const it=add(a,b,'ovimg',`<img src="${src}" style="width:${w}px;display:block;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 6px 14px rgba(120,20,60,.35))">`);it.kind='ovimg';it.d.style.left=(x-w/2)+'px';it.d.style.top=y+'px';it.d.style.transform='translateY(-50%)'}
 // 解説カード [開始,終了,中身HTML]
 for(const [a,b,html] of T.cards){
   const it=add(a,b,'card',html+ST(0,0)+ST(960,0)+ST(0,'100%')+ST(960,'100%'));it.kind='card';
@@ -135,6 +137,7 @@ window.seek=t=>{
   for(const it of items){
     const on=t>=it.t0-1/30&&t<it.t1-1/60; it.d.style.display=on?'block':'none'; if(!on)continue;
     const u=t-it.t0;
+    if(it.kind==='ovimg'){const q=clamp(u/0.3),z=back(q);it.d.style.opacity=clamp(q*1.5)*clamp((it.t1-t)/0.2);it.d.style.transform=`translateY(-50%) scale(${0.7+0.3*z})`;continue}
     if(it.kind==='spot'){const q=ease(clamp(u/0.3)*clamp((it.t1-t)/0.2));it.d.style.opacity=q;continue}
     if(it.kind==='jp'){
       it.S.forEach((s,i)=>{const p=ease(clamp((u-i*0.08)/0.25));s.style.opacity=p;s.style.transform=`translateY(${(1-p)*16}px)`});
