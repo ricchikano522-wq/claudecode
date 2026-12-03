@@ -25,7 +25,8 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
   ZOOM  = [{'from': 元の秒, 'to': 元の秒, 'scale': 1.15, 'y': 0.3}]  y＝切り抜く高さ（0＝上・1＝下。手元の紙などは 0.8）・x＝横（0＝左）。顔を真ん中に大きく見せる時にも使う
   SPOTS = [(元の秒から, 元の秒まで, x, y, 半径)]  丸枠で物を見せ、ほかは淡いピンクで隠す（x,y,半径は通常モードの画面上の px）
   CAP_SCALE = 1.15  字幕（縦書き右上・解説字幕）を一回り大きく
-  VT_SCALE = 1.35   縦書き右上だけさらに大きく（人物とテロップの間の余白を埋める）。長い言葉は '<br>' で2列に分ける
+  VT_SCALE = 1.35   縦書き右上だけさらに大きく（人物とテロップの間の余白を埋める）。小さい文字の長い文は '<br>' で2列に分ける（強調文字は1行のまま＝箱の中で2列にしない）
+  VT_L_ADJ = -3     縦書き右上の強調文字だけ px で大きさを調整
   ACCENT = '#E8336F'  その動画だけの強調色（強調語の箱・図解の強調）。商品のイメージカラーに合わせる時に
   BUBBLES = [(元の秒から, 元の秒まで, '文', x, y, 'l' or 'r'), ...]  吹き出し（相手の心の声など）。右下のリールのボタン（x 940〜・y 1000〜）を避ける
   LAG   = 0.1（字幕を声より少し遅らせる。早いと言われたら増やす）
@@ -78,7 +79,7 @@ for c in cards:
     if c[1] - c[0] <= 0.1: print('注意: 長さのない図解カードを外しました（順番を入れ替えた時は終わりの秒を見直す）', round(c[0], 2), re.sub('<[^>]+>', '', c[2])[:30])
 cards = [c for c in cards if c[1] - c[0] > 0.1]  # カットで長さがなくなったカードは出さない（1コマだけ解説画面になるのを防ぐ）
 bubbles = [[t(b[0]), t(b[1]), b[2], b[3], b[4], b[5] if len(b) > 5 else 'l'] for b in story.get('BUBBLES', [])]
-open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards, 'bubbles': bubbles, 'spots': [[t(a), t(b), x, y, r] for a, b, x, y, r in story.get('SPOTS', [])], 'accent': story.get('ACCENT'), 'capscale': story.get('CAP_SCALE'), 'vtscale': story.get('VT_SCALE')}, ensure_ascii=False) + ';\n')
+open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards, 'bubbles': bubbles, 'spots': [[t(a), t(b), x, y, r] for a, b, x, y, r in story.get('SPOTS', [])], 'accent': story.get('ACCENT'), 'capscale': story.get('CAP_SCALE'), 'vtscale': story.get('VT_SCALE'), 'vtladj': story.get('VT_L_ADJ', 0)}, ensure_ascii=False) + ';\n')
 
 mg = []
 for a, b, _ in sorted(cards):

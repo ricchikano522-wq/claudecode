@@ -35,7 +35,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .jp.vt.vtr{left:auto;right:70px;top:210px;height:770px}
 .jp.vt.vtr .ln{display:inline-block;vertical-align:top;max-height:770px}
 .jp.vt.vtr .s{white-space:normal;font-size:calc(72px*var(--vs,var(--cs,1)))}
-.jp.vt.vtr .L{font-size:calc(132px*var(--vs,var(--cs,1)))}  /* 長い小さい文字は2列に折り返す */
+.jp.vt.vtr .L{font-size:calc(132px*var(--vs,var(--cs,1)) + var(--la,0px))}  /* 長い小さい文字は2列に折り返す */
 /* 枠の上に文字（トーンに bx）：小さい文字は白い枠、強調は彩度の高い色の枠に白文字 */
 .jp.bx{text-shadow:none}
 .jp.bx .ln{background:rgba(255,255,255,.94);color:#3B3F42;border-radius:12px;box-shadow:0 6px 18px rgba(40,28,22,.22)}
@@ -84,6 +84,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 <script>
 const T=window.DATA, root=document.getElementById('root'), items=[];
 if(T.capscale)document.documentElement.style.setProperty('--cs',T.capscale);
+if(T.vtladj)document.documentElement.style.setProperty('--la',T.vtladj+'px');
 if(T.vtscale)document.documentElement.style.setProperty('--vs',T.vtscale);  // 縦書き右上だけ大きく（story.py の VT_SCALE）  // 字幕を一回り大きく（story.py の CAP_SCALE）
 if(T.accent){const R=document.documentElement.style;R.setProperty('--acc',T.accent);R.setProperty('--warmD',T.accent);R.setProperty('--rose',T.accent);R.setProperty('--hl',T.accent+'33')}  // 動画ごとの強調色（メロジョイはブランドのピンク）
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=p=>1-Math.pow(1-p,3);
@@ -122,7 +123,7 @@ function fit(){for(const it of items){if(it.kind!=='jp')continue;it.d.style.disp
     for(const ln of it.d.querySelectorAll('.ln')){if(vtr&&ln.classList.contains('s')){const n=Math.max(...ln.innerHTML.split(/<br\s*\/?>/).map(x=>[...x.replace(/<[^>]+>/g,'').replace(/\s/g,'')].length));const f0=parseFloat(getComputedStyle(ln).fontSize);if(n<=14&&n*f0*1.02>mx)ln.style.fontSize=Math.floor(mx/(n*1.02))+'px';continue}  // 14字までは1行に（不自然な改行を防ぐ）
       let fs=parseFloat(getComputedStyle(ln).fontSize);
       if(vtr){const n=Math.max(...ln.innerHTML.split(/<br\s*\/?>/).map(x=>[...x.replace(/<[^>]+>/g,'').replace(/\s/g,'')].length));  // <br> で2列に分けた時は長い方の列で決める
-         const lim=Math.floor((mx-40)/(n*1.06)); if(lim<fs){fs=lim;ln.style.fontSize=fs+'px'}continue}  // 文字数で決める（フォント読み込み前の測り間違いを防ぐ）
+         const lim=Math.floor((mx-40)/(n*1.06))+(T.vtladj||0); if(lim<fs){fs=lim;ln.style.fontSize=fs+'px'}continue}  // 文字数で決める（フォント読み込み前の測り間違いを防ぐ）。T.vtladj＝強調文字だけの大きさ調整
       while(len(ln)>mx&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}
     it.d.style.display='none';continue}
   if(it.d.classList.contains('head')){for(const ln of it.d.querySelectorAll('.ln:not(.num)')){const fs=parseFloat(getComputedStyle(ln).fontSize),n=[...ln.textContent.replace(/\s/g,'')].length,lim=Math.floor(880/n);if(lim<fs)ln.style.fontSize=lim+'px'}it.d.style.display='none';continue}  // 見出し：文字数で決める（中央寄せの箱では幅が測れない）
