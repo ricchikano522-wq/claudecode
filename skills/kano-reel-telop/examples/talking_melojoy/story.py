@@ -77,6 +77,7 @@ def CARDS(t, nextj, lab, DUR):
     ]
 # 公式サイト（mellojoyjapan.com）の動画をイメージ動画に。横長は中央を縦に切り抜く
 BROLL = [
+    {'clip': 'head_still.mp4', 'ss': 0, 'from': None, 'to': 0.85, 'dark': 0},  # v17：冒頭の最初の2コマが二重あごに見える → 6コマ目の静止画で隠す（声はそのまま）
     {'clip': B + '/mellojoy_official_1.mp4', 'ss': 3.0, 'from': 70.96, 'to': 71.98, 'dark': 0.3},   # 中身が同じでも → 同じドーナツが2つ
     {'clip': B + '/mellojoy_official_1.mp4', 'ss': 5.8, 'from': 71.98, 'to': 74.10, 'dark': 0.3},   # 見た目で手に取るかが変わる → 見た目の可愛いスクイーズ
     {'clip': B + '/mellojoy_official_4.mp4', 'ss': 33.0, 'from': 91.24, 'to': 94.36, 'dark': 0.3},  # 物があふれる今だからこそ → 商品がぎっしり並ぶ売り場
