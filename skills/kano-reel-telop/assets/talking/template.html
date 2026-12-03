@@ -123,7 +123,7 @@ function fit(){for(const it of items){if(it.kind!=='jp')continue;it.d.style.disp
     for(const ln of it.d.querySelectorAll('.ln')){if(vtr&&ln.classList.contains('s')){const n=Math.max(...ln.innerHTML.split(/<br\s*\/?>/).map(x=>[...x.replace(/<[^>]+>/g,'').replace(/\s/g,'')].length));const f0=parseFloat(getComputedStyle(ln).fontSize);if(n<=14&&n*f0*1.02>mx)ln.style.fontSize=Math.floor(mx/(n*1.02))+'px';continue}  // 14字までは1行に（不自然な改行を防ぐ）
       let fs=parseFloat(getComputedStyle(ln).fontSize);
       if(vtr){const n=Math.max(...ln.innerHTML.split(/<br\s*\/?>/).map(x=>[...x.replace(/<[^>]+>/g,'').replace(/\s/g,'')].length));  // <br> で2列に分けた時は長い方の列で決める
-         const lim=Math.floor((mx-40)/(n*1.06))+(T.vtladj||0); if(lim<fs){fs=lim;ln.style.fontSize=fs+'px'}continue}  // 文字数で決める（フォント読み込み前の測り間違いを防ぐ）。T.vtladj＝強調文字だけの大きさ調整
+         const lim=Math.floor((mx-40)/(n*1.06))+(T.vtladj||0); if(T.vtlmax&&fs>T.vtlmax+(T.vtladj||0)){fs=T.vtlmax+(T.vtladj||0);ln.style.fontSize=fs+'px'} if(lim<fs){fs=lim;ln.style.fontSize=fs+'px'}continue}  // 文字数で決める（フォント読み込み前の測り間違いを防ぐ）。T.vtladj＝強調文字だけの大きさ調整
       while(len(ln)>mx&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}
     it.d.style.display='none';continue}
   if(it.d.classList.contains('head')){for(const ln of it.d.querySelectorAll('.ln:not(.num)')){const fs=parseFloat(getComputedStyle(ln).fontSize),n=[...ln.textContent.replace(/\s/g,'')].length,lim=Math.floor(880/n);if(lim<fs)ln.style.fontSize=lim+'px'}it.d.style.display='none';continue}  // 見出し：文字数で決める（中央寄せの箱では幅が測れない）
