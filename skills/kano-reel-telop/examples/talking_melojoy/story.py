@@ -84,8 +84,7 @@ BROLL = [
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 2.0, 'from': 125.42, 'to': 128.42},    # この希少性はデザインの仕事にも活かせる → パソコンで作業する本人
     {'clip': B + '/mellojoy_official_1.mp4', 'ss': 13.0, 'from': 25.54, 'to': 28.55, 'dark': 0.25},  # 商品ごとにパッケージが異なる → 公式動画のパッケージ
     {'clip': B + '/mellojoy_package_art.mp4', 'ss': 0, 'from': 28.55, 'to': 32.2, 'dark': 0.2},     # つい全部集めたくなる → 公式のパッケージ画像（ゆっくり拡大）
-    {'clip': B + '/mellojoy_official_1.mp4', 'ss': 0, 'from': None, 'to': 4.70, 'dark': 0.25},  # v14 冒頭 今話題のスクイーズブランド メロジョイ → ロゴとスクイーズが並ぶ公式動画（1コマ目から）
-    {'clip': B + '/mellojoy_official_4.mp4', 'ss': 24.5, 'from': 4.70, 'to': 9.92, 'dark': 0.3},     # 実はこのメロジョイのスクイーズ 毎日入荷 → 商品が並ぶ公式動画
+    {'clip': B + '/mellojoy_official_1.mp4', 'ss': 0, 'from': 4.70, 'to': 9.92, 'dark': 0.3},  # v15 冒頭は元の映像に戻した（v14 で公式動画にしたが本人の判断で戻す）     # 実はこのメロジョイのスクイーズ 毎日入荷 → 商品が並ぶ公式動画
     {'clip': B + '/mellojoy_official_4.mp4', 'ss': 30, 'from': 9.92, 'to': 12.24, 'dark': 0.3},   # なかなか買えないほど人気 → 棚に並ぶスクイーズ
     {'clip': B + '/mellojoy_official_1.mp4', 'ss': 7.5, 'from': 85.92, 'to': 91.24, 'dark': 0.3}, # 触っている動画が流れてくるだけで → スクイーズを握る手
     {'clip': B + '/mellojoy_official_2.mp4', 'ss': 10, 'from': 115.30, 'to': 122.52, 'dark': 0.3}, # 1つずつ手作業で仕上げている → 職人のキャラクターが手作業
