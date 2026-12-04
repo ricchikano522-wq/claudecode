@@ -7,7 +7,7 @@ CAPS = [
 (5.16,'j',"実は<br>作り込む前に<br><span class='kb'>これ</span>をやらないと","","","n vt vtr"),
 (8.24,'j',"","案件は<br>来ません","","n mid mc"),
 (9.80,'j',"多くの人が<span class='kb'>勘違い</span><br>しているのは","","","n vt vtr"),
-(11.86,'j',"ポートフォリオを<br>作り込めば","受注できる","ということ","n vt vtr bk"),
+(11.86,'j',"ポートフォリオを<br>作り込めば<br><span class='kb'>受注できる</span>ということ","","","n vt vtr"),
 (16.26,'j',"でも<span class='kb'>事業者</span>の方は","","","n vt vtr"),
 (18.20,'j',"デザインの<br><span class='kb'>良し悪し</span>が分からない<br>ことも多い","","","n vt vtr"),
 (21.00,'j',"作品の一覧を見ても<br><span class='kb'>誰がいいか</span><br>判断しにくい","","","n vt vtr"),
@@ -103,7 +103,7 @@ BROLL = [
     {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': None, 'to': 3.08},    # ポートフォリオを完璧に仕上げてから → ソファでPC（1コマ目から）
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 3.08, 'to': 5.16},      # お仕事を探そうと → パソコン作業
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 8.24, 'to': 9.80, 'dark': 0.6, 'heavy': True},  # 案件は来ません → 口元に手を当てて悩む（暗く）
-    {'clip': B + '/1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM.MOV', 'ss': 0, 'from': 21.00, 'to': 25.64},    # 作品の一覧を見ても判断しにくい → 資料を読む（フリー素材に差し替え予定）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 6.0, 'from': 21.00, 'to': 25.64},  # v7：作品の一覧を見ても判断しにくい → PCの前で考え込む（漫画を読む素材から変更）
     {'clip': B + '/illust_worry.mp4', 'ss': 0, 'from': 25.64, 'to': 30.5, 'dark': 0, 'plain': True},              # 本当に大丈夫？という不安 → 悩む女性のイラスト＋吹き出し
     {'clip': B + '/illust_worry.mp4', 'ss': 0, 'from': 89.40, 'to': 96.16, 'dark': 0, 'plain': True},             # どうやって実績を作るの？ → 悩む女性のイラスト＋吹き出し
 ]
@@ -117,3 +117,4 @@ VT_SCALE = 1.3   # v3：縦書き右上（頭上とテロップの間の余白�
 VT_L_MAX = 110   # v4：強調文字の大きさを「モニター募集」にそろえる
 VT_L_ADJ = -3
 SFX_GAIN = -5   # v6：効果音を5ほど小さく
+VT_MX = 1000   # v7：長い列も文字を縮めない（全体の大きさをそろえる）

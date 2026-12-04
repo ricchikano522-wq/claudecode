@@ -13,7 +13,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .jp .ln{display:block;white-space:nowrap}
 .jp .s{font-size:76px}
 .jp .L{font-size:160px;letter-spacing:-.02em;margin:4px 0 2px}
-.jp .kb{background:var(--acc,#E8336F);color:#fff;border-radius:12px;padding:10px 4px;margin:6px 0;text-shadow:none}  /* 小さい文字の中の強調語の箱（強調語を同じ列に入れて列を減らす） */
+.jp .kb{background:var(--acc,#E8336F);color:#fff;border-radius:12px;padding:10px 2px;margin:6px 0;text-shadow:none}  /* 小さい文字の中の強調語の箱（強調語を同じ列に入れて列を減らす） */
 .jp.mid.mc .L{font-family:'Shippori Mincho B1',serif;font-weight:800;color:#fff!important;letter-spacing:.06em}  /* 深刻さを伝える白い明朝 */
 .jp.mid{top:430px} .jp.mid .L{font-size:170px;line-height:1.12;letter-spacing:.02em}  /* 中央上に大きく（インパクトを出す一言） */
 .jp .L i{font-style:normal;font-size:.66em}
@@ -37,8 +37,9 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .bub.sq{background:#5E8AA8;color:#fff;font-family:"Zen Kaku Gothic New",sans-serif;font-size:72px;line-height:1.45;text-align:center;border-radius:22px;padding:44px 64px 48px;box-shadow:0 10px 26px rgba(40,50,60,.18)}
 .bub.sq::after{left:50%;margin-left:-44px;bottom:-84px;border-width:44px;border-top:64px solid #5E8AA8;border-bottom-width:20px}  /* しっぽは大きめ（小さいと吹き出しに見えない） */
 /* 縦書きを右上に（トーンに vtr）：顔にかからないよう右上。リールのボタン（y 1000〜）より上に収める */
-.jp.vt.vtr{left:auto;right:70px;top:210px;height:770px}
-.jp.vt.vtr .ln{display:inline-block;vertical-align:top;max-height:770px}
+.jp.vt.vtr{left:auto;right:100px;top:210px;height:var(--vmx,770px)}  /* 右端は100px空ける（強調の箱が動画の枠からはみ出さない） */
+.jp.vt.vtr .s{line-height:1.5}  /* 列の間を空ける（強調の箱が隣の列にかからない） */
+.jp.vt.vtr .ln{display:inline-block;vertical-align:top;max-height:var(--vmx,770px)}
 .jp.vt.vtr .s{white-space:normal;font-size:calc(72px*var(--vs,var(--cs,1)))}
 .jp.vt.vtr .L{font-size:calc(132px*var(--vs,var(--cs,1)) + var(--la,0px))}  /* 長い小さい文字は2列に折り返す */
 /* 枠の上に文字（トーンに bx）：小さい文字は白い枠、強調は彩度の高い色の枠に白文字 */
@@ -90,6 +91,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 const T=window.DATA, root=document.getElementById('root'), items=[];
 if(T.capscale)document.documentElement.style.setProperty('--cs',T.capscale);
 if(T.vtladj)document.documentElement.style.setProperty('--la',T.vtladj+'px');
+if(T.vtmx)document.documentElement.style.setProperty('--vmx',T.vtmx+'px');
 if(T.vtscale)document.documentElement.style.setProperty('--vs',T.vtscale);  // 縦書き右上だけ大きく（story.py の VT_SCALE）  // 字幕を一回り大きく（story.py の CAP_SCALE）
 if(T.accent){const R=document.documentElement.style;R.setProperty('--acc',T.accent);R.setProperty('--warmD',T.accent);R.setProperty('--rose',T.accent);R.setProperty('--hl',T.accent+'33')}  // 動画ごとの強調色（メロジョイはブランドのピンク）
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=p=>1-Math.pow(1-p,3);
@@ -125,9 +127,9 @@ for(const [a,b,html] of T.cards){
 }
 let measured=false;
 function fit(){for(const it of items){if(it.kind!=='jp')continue;it.d.style.display='block';
-  if(it.d.classList.contains('vt')){const vtr=it.d.classList.contains('vtr'),mx=vtr?740:1280;
+  if(it.d.classList.contains('vt')){const vtr=it.d.classList.contains('vtr'),mx=vtr?(T.vtmx?T.vtmx-30:740):1280;
     const len=el=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().height};
-    for(const ln of it.d.querySelectorAll('.ln')){if(vtr&&ln.classList.contains('s')){const n=Math.max(...ln.innerHTML.split(/<br\s*\/?>/).map(x=>[...x.replace(/<[^>]+>/g,'').replace(/\s/g,'')].length));const f0=parseFloat(getComputedStyle(ln).fontSize);if(n<=14&&n*f0*1.02>mx)ln.style.fontSize=Math.floor(mx/(n*1.02))+'px';continue}  // 14字までは1行に（不自然な改行を防ぐ）
+    for(const ln of it.d.querySelectorAll('.ln')){if(vtr&&ln.classList.contains('s')){const n=Math.max(...ln.innerHTML.split(/<br\s*\/?>/).map(x=>[...x.replace(/<[^>]+>/g,'').replace(/\s/g,'')].length+0.6*(x.match(/class=.kb/g)||[]).length));const f0=parseFloat(getComputedStyle(ln).fontSize);if(n<=14&&n*f0*1.02>mx)ln.style.fontSize=Math.floor(mx/(n*1.02))+'px';continue}  // 14字までは1行に（不自然な改行を防ぐ）
       let fs=parseFloat(getComputedStyle(ln).fontSize);
       if(vtr){const n=Math.max(...ln.innerHTML.split(/<br\s*\/?>/).map(x=>[...x.replace(/<[^>]+>/g,'').replace(/\s/g,'')].length));  // <br> で2列に分けた時は長い方の列で決める
          const lim=Math.floor((mx-40)/(n*1.06))+(T.vtladj||0); if(T.vtlmax&&fs>T.vtlmax+(T.vtladj||0)){fs=T.vtlmax+(T.vtladj||0);ln.style.fontSize=fs+'px'} if(lim<fs){fs=lim;ln.style.fontSize=fs+'px'}continue}  // 文字数で決める（フォント読み込み前の測り間違いを防ぐ）。T.vtladj＝強調文字だけの大きさ調整
