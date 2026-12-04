@@ -63,9 +63,14 @@ if not SKIP:
     if '--prep' in sys.argv:  # イメージ動画・拡大を入れた raw_b.mov だけ作る（preview.py で確かめる用）
         print('raw_b.mov を作りました'); sys.exit(0)
     E = open(W + '/enable.txt').read().strip()
+    # 'plain' のイメージ動画の間は、上の暗いグラデーションなしの枠（over_p.png）にする
+    P = '+'.join(f"between(t,{b['start']},{b['end']})" for b in json.load(open(W + '/inserts.json'))['broll'] if b.get('plain')) or '0'
     ff('-i', W + '/raw_b.mov', '-loop', '1', '-framerate', '30', '-i', A + '/over_n.png', '-loop', '1', '-framerate', '30', '-i', A + '/over_e.png',
+       '-loop', '1', '-framerate', '30', '-i', A + '/over_p.png',
        '-filter_complex',
-       "[0:v]split[a][b];[a]scale=960:1707,pad=1080:1920:60:90[pn];[pn][1:v]overlay=shortest=1[N];"
+       "[0:v]split=3[a][b][c];[a]scale=960:1707,pad=1080:1920:60:90[pn];[pn][1:v]overlay=shortest=1[N0];"
+       "[c]scale=960:1707,pad=1080:1920:60:90[pp];[pp][3:v]overlay=shortest=1[PP];"
+       f"[N0][PP]overlay=enable='{P}'[N];"
        "[b]scale=900:1600,crop=900:960:0:320,pad=1080:1920:90:960[pe];[pe][2:v]overlay=shortest=1[E];"
        f"[N][E]overlay=enable='{E}',format=yuv420p[v]",
        '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-crf', '17', '-preset', 'fast', '-threads', '3', '-c:a', 'pcm_s16le', W + '/base.tmp.mov')

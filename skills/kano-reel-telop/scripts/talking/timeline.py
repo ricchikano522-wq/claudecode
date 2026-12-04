@@ -21,6 +21,7 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
   BROLL = [{'clip': 動画のパス, 'from': 元の秒, 'to': 元の秒, 'ss': 素材の開始秒}, ...]
           from/to は「その字幕が出る元の秒」をそのまま書く（字幕の切り替わりとぴったり合う）
           'heavy': True でもっと暗く・色を抜く（マイナスを強調する場面。'dark': 1.0 と一緒に）
+          'plain': True でその間だけ上の暗いグラデーションを消す（イラストなど明るい静止画の場面）
           冒頭から入れる時は 'from': None（字幕より先に1コマ目から出す。元の映像が一瞬映ると言われた）
   ZOOM  = [{'from': 元の秒, 'to': 元の秒, 'scale': 1.15, 'y': 0.3}]  y＝切り抜く高さ（0＝上・1＝下。手元の紙などは 0.8）・x＝横（0＝左）。顔を真ん中に大きく見せる時にも使う
   IMAGES = [(元の秒から, 元の秒まで, '画像', x中心, y中心, 幅)]  ロゴなどを重ねる（例：顔の上にブランドのロゴ）
@@ -92,7 +93,7 @@ open(W + '/enable.txt', 'w').write('+'.join(f'between(t,{a},{b + 0.03})' for a, 
 ins = {'broll': [], 'zoom': []}
 for b in story.get('BROLL', []):
     ins['broll'].append({'clip': b['clip'], 'ss': b.get('ss', 0), 'start': 0 if b['from'] is None else t(b['from']),  # None＝動画の1コマ目から（冒頭に元の映像が一瞬映らない）
-                          'end': t(b['to']), 'dark': b.get('dark', 0.6), 'heavy': b.get('heavy', False)})
+                          'end': t(b['to']), 'dark': b.get('dark', 0.6), 'heavy': b.get('heavy', False), 'plain': b.get('plain', False)})
 for z in story.get('ZOOM', []):
     ins['zoom'].append({'start': t(z['from']), 'end': t(z['to']), 'scale': z.get('scale', 1.15), 'y': z.get('y', 0.3), 'x': z.get('x', 0.5)})
 json.dump(ins, open(W + '/inserts.json', 'w'), ensure_ascii=False, indent=1)
