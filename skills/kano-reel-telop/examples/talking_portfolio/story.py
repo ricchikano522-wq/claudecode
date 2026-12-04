@@ -100,19 +100,19 @@ def CARDS(t, nextj, lab, DUR):
     ]
 BROLL = [   # v8：同じ素材が1.5秒以上続かないように切り替える
     {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': None, 'to': 1.70},    # ポートフォリオを完璧に → ソファでPC（1コマ目から）
-    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0.5, 'from': 1.70, 'to': 3.08},     # 仕上げてから → ソファでPC＋紅茶
-    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 3.08, 'to': 4.20},      # お仕事を探そうと → パソコン作業
-    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 4.20, 'to': 5.16},    # していませんか？ → ノートに書き込む
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 1.70, 'to': 3.08},      # 仕上げてから → パソコン作業（v9：紅茶を飲む素材は優雅すぎるので外す）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 3.08, 'to': 4.20},    # お仕事を探そうと → ノートに書き込む
+    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 3.0, 'from': 4.20, 'to': 5.16},    # していませんか？ → ソファでPC（後半）
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 8.24, 'to': 9.80, 'dark': 0.6, 'heavy': True},  # 案件は来ません → 口元に手を当てて悩む（暗く）
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 6.0, 'from': 21.25, 'to': 22.90},  # 作品の一覧を見ても → PCの前で考え込む
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 3.0, 'from': 22.90, 'to': 24.30},  # 誰がいいか → パソコンを見る
-    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0.5, 'from': 24.30, 'to': 25.64},  # 判断しにくい → ベランダで考え込む
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 10.0, 'from': 24.30, 'to': 25.64}, # 判断しにくい → PCの前で口元に手を当てて悩む（v9：ベランダはくつろいで見えるので外す）
     {'clip': B + '/illust_worry.mp4', 'ss': 0, 'from': 25.64, 'to': 30.5, 'dark': 0, 'plain': True},              # 本当に大丈夫？という不安 → 悩む女性のイラスト＋吹き出し
-    {'clip': B + '/illust_worry.mp4', 'ss': 0, 'from': 89.40, 'to': 96.16, 'dark': 0, 'plain': True},             # どうやって実績を作るの？ → 悩む女性のイラスト＋吹き出し
+    {'clip': B + '/illust_worry.mp4', 'ss': 0, 'from': 89.3, 'to': 96.16, 'dark': 0, 'plain': True},             # どうやって実績を作るの？ → 悩む女性のイラスト＋吹き出し
 ]
 BUBBLES = [
     (25.64, 30.5, 'この人に頼んで<br>本当に大丈夫…？', 188, 230, 'sq'),
-    (89.40, 96.16, 'どうやって案件を<br>作ったらいいの…？', 152, 230, 'sq'),
+    (89.3, 96.16, 'どうやって案件を<br>作ったらいいの…？', 152, 230, 'sq'),
 ]
 ZOOM = [{'from': 5.16, 'to': 9.55, 'scale': 1.15}]   # 「実は作り込む前に これ をやらないと 案件は来ません」
 SPEED_FROM = [(126.70, 1.16)]   # 特典案内（公式LINE〜）は 1.16倍
@@ -121,3 +121,5 @@ VT_L_MAX = 110   # v4：強調文字の大きさを「モニター募集」に�
 VT_L_ADJ = -3
 SFX_GAIN = -5   # v6：効果音を5ほど小さく
 VT_MX = 1000   # v7：長い列も文字を縮めない（全体の大きさをそろえる）
+SFX_SKIP = [31.50, 43.84, 62.98]   # v9：美容サロン・お客さんが求めている のドゥルルン（scene）を外す／スクールの課題 は効果音なし
+SFX_EXTRA = [(31.50, 'pop'), (43.84, 'pop')]   # v9：代わりにポピッ
