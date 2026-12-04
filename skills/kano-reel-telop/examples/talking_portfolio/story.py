@@ -9,8 +9,7 @@ CAPS = [
 (9.80,'j',"多くの人が<span class='kb'>勘違い</span><br>しているのは","","","n vt vtr"),
 (11.86,'j',"ポートフォリオを<br>作り込めば<br><span class='kb'>受注できる</span>ということ","","","n vt vtr"),
 (16.26,'j',"でも<span class='kb'>事業者</span>の方は","","","n vt vtr"),
-(18.20,'j',"デザインの<br><span class='kb'>良し悪し</span>が分からない<br>ことも多い","","","n vt vtr"),
-(21.00,'j',"作品の一覧を見ても<br><span class='kb'>誰がいいか</span><br>判断しにくい","","","n vt vtr"),
+(21.25,'j',"作品の一覧を見ても<br><span class='kb'>誰がいいか</span><br>判断しにくい","","","n vt vtr"),
 (25.64,'j',"","","","n"),
 (31.50,'s',"実際に知り合いの<br><em>美容サロンのオーナー</em>も",""),
 (34.70,'s',"SNSでデザイナーを募集した時",""),
@@ -76,11 +75,11 @@ def CARDS(t, nextj, lab, DUR):
      +_side(t(49.16),'#BA685C','AFTER','○',_bt.format('自分の<span class="k">課題</span>を<br>解決してくれる人'))
      +'</div>'],
     # ビフォーアフター：クオリティだけ → 強み・実績
-    [t(53.86),t(62.98),lab('BEFORE / OK')+'<div class="hd">伝えるべきは<em>強み</em>と<em>実績</em></div>'
+    [t(53.86),t(62.98),lab('BEFORE / AFTER')+'<div class="hd">伝えるべきは<em>強み</em>と<em>実績</em></div>'
      +'<div style="display:flex;gap:16px">'
      +_side(t(56.14),'#9AA8B4','BEFORE ×','',_bt.format('デザインの<br>クオリティだけ').replace('padding:0 10px','padding:30px 10px 0'))
      +_ar.format(t(58.8))
-     +_side(t(58.96),'#BA685C','OK ○','',_bt.format('どんな<span class="k">強み</span>を<br>持っているか').replace('padding:0 10px','padding:16px 10px 0')
+     +_side(t(58.96),'#BA685C','AFTER ○','',_bt.format('どんな<span class="k">強み</span>を<br>持っているか').replace('padding:0 10px','padding:16px 10px 0')
             +f'<div data-t="{t(61.32)}" style="margin:12px 16px 0;border-top:2px dashed #E3D6CC;padding-top:10px">'+_bt.format('どんな<span class="k">実績</span>が<br>あるか')+'</div>')
      +'</div>'],
     # 比較：スクールの課題・サンプル × ／ 実際の案件の作品 ○（イラスト付き）
@@ -99,11 +98,15 @@ def CARDS(t, nextj, lab, DUR):
     [t(137.16),DUR,'<div class="lab">—— ✦ HOW TO GET ✦ ——</div><div class="hd">プロフィールの<em>リンク</em>から</div>'
      +f'<div class="prof" data-t="{t(137.16)}"><img src="prof_top.jpg" style="border-radius:12px 12px 0 0"><img src="prof_bot.jpg" style="border-radius:0 0 12px 12px"><div class="hl" data-t="{t(138.9)}"></div></div>'],
     ]
-BROLL = [
-    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': None, 'to': 3.08},    # ポートフォリオを完璧に仕上げてから → ソファでPC（1コマ目から）
-    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 3.08, 'to': 5.16},      # お仕事を探そうと → パソコン作業
+BROLL = [   # v8：同じ素材が1.5秒以上続かないように切り替える
+    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': None, 'to': 1.70},    # ポートフォリオを完璧に → ソファでPC（1コマ目から）
+    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0.5, 'from': 1.70, 'to': 3.08},     # 仕上げてから → ソファでPC＋紅茶
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 3.08, 'to': 4.20},      # お仕事を探そうと → パソコン作業
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 4.20, 'to': 5.16},    # していませんか？ → ノートに書き込む
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 8.24, 'to': 9.80, 'dark': 0.6, 'heavy': True},  # 案件は来ません → 口元に手を当てて悩む（暗く）
-    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 6.0, 'from': 21.00, 'to': 25.64},  # v7：作品の一覧を見ても判断しにくい → PCの前で考え込む（漫画を読む素材から変更）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 6.0, 'from': 21.25, 'to': 22.90},  # 作品の一覧を見ても → PCの前で考え込む
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 3.0, 'from': 22.90, 'to': 24.30},  # 誰がいいか → パソコンを見る
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0.5, 'from': 24.30, 'to': 25.64},  # 判断しにくい → ベランダで考え込む
     {'clip': B + '/illust_worry.mp4', 'ss': 0, 'from': 25.64, 'to': 30.5, 'dark': 0, 'plain': True},              # 本当に大丈夫？という不安 → 悩む女性のイラスト＋吹き出し
     {'clip': B + '/illust_worry.mp4', 'ss': 0, 'from': 89.40, 'to': 96.16, 'dark': 0, 'plain': True},             # どうやって実績を作るの？ → 悩む女性のイラスト＋吹き出し
 ]
