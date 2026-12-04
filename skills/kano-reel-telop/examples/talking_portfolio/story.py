@@ -100,9 +100,8 @@ def CARDS(t, nextj, lab, DUR):
     ]
 BROLL = [   # v8：同じ素材が1.5秒以上続かないように切り替える
     {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': None, 'to': 1.70},    # ポートフォリオを完璧に → ソファでPC（1コマ目から）
-    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 1.70, 'to': 3.08},      # 仕上げてから → パソコン作業（v9：紅茶を飲む素材は優雅すぎるので外す）
-    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 3.08, 'to': 4.20},    # お仕事を探そうと → ノートに書き込む
-    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 3.0, 'from': 4.20, 'to': 5.16},    # していませんか？ → ソファでPC（後半）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 1.70, 'to': 3.08},    # 仕上げてから → ノートに書き込む（v9：紅茶を飲む素材は優雅すぎるので外す）
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 3.08, 'to': 5.16},      # お仕事を探そうとしていませんか？ → パソコン作業（v10：1文は同じ動画でOK）
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 8.24, 'to': 9.80, 'dark': 0.6, 'heavy': True},  # 案件は来ません → 口元に手を当てて悩む（暗く）
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 6.0, 'from': 21.25, 'to': 22.90},  # 作品の一覧を見ても → PCの前で考え込む
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 3.0, 'from': 22.90, 'to': 24.30},  # 誰がいいか → パソコンを見る
@@ -115,7 +114,7 @@ BUBBLES = [
     (89.3, 96.16, 'どうやって案件を<br>作ったらいいの…？', 152, 230, 'sq'),
 ]
 ZOOM = [{'from': 5.16, 'to': 9.55, 'scale': 1.15}]   # 「実は作り込む前に これ をやらないと 案件は来ません」
-SPEED_FROM = [(126.70, 1.16)]   # 特典案内（公式LINE〜）は 1.16倍
+SPEED_FROM = [(126.70, 1.18)]   # 特典案内（公式LINE〜）は 1.18倍（本編は 1.16倍・v10）
 VT_SCALE = 1.3   # v3：縦書き右上（頭上とテロップの間の余白をなくす）
 VT_L_MAX = 110   # v4：強調文字の大きさを「モニター募集」にそろえる
 VT_L_ADJ = -3
