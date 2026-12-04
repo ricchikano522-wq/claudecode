@@ -13,6 +13,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .jp .ln{display:block;white-space:nowrap}
 .jp .s{font-size:76px}
 .jp .L{font-size:160px;letter-spacing:-.02em;margin:4px 0 2px}
+.jp .kb{background:var(--acc,#E8336F);color:#fff;border-radius:12px;padding:10px 4px;margin:6px 0;text-shadow:none}  /* 小さい文字の中の強調語の箱（強調語を同じ列に入れて列を減らす） */
+.jp.mid.mc .L{font-family:'Shippori Mincho B1',serif;font-weight:800;color:#fff!important;letter-spacing:.06em}  /* 深刻さを伝える白い明朝 */
 .jp.mid{top:430px} .jp.mid .L{font-size:170px;line-height:1.12;letter-spacing:.02em}  /* 中央上に大きく（インパクトを出す一言） */
 .jp .L i{font-style:normal;font-size:.66em}
 .jp.w .L{color:var(--warm)} .jp.c .L{color:var(--cool)} .jp.y .L{color:#FFE27A} .jp.p .L{color:#FFAA92}
@@ -33,7 +35,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .bub::after{content:"";position:absolute;bottom:-30px;width:0;height:0;border:22px solid transparent;border-top:34px solid #fff}
 .bub.l::after{left:70px} .bub.r::after{right:70px}
 .bub.sq{background:#5E8AA8;color:#fff;font-family:"Zen Kaku Gothic New",sans-serif;font-size:72px;line-height:1.45;text-align:center;border-radius:22px;padding:44px 64px 48px;box-shadow:0 10px 26px rgba(40,50,60,.18)}
-.bub.sq::after{left:50%;margin-left:-26px;bottom:-46px;border-width:26px;border-top:40px solid #5E8AA8}
+.bub.sq::after{left:50%;margin-left:-44px;bottom:-84px;border-width:44px;border-top:64px solid #5E8AA8;border-bottom-width:20px}  /* しっぽは大きめ（小さいと吹き出しに見えない） */
 /* 縦書きを右上に（トーンに vtr）：顔にかからないよう右上。リールのボタン（y 1000〜）より上に収める */
 .jp.vt.vtr{left:auto;right:70px;top:210px;height:770px}
 .jp.vt.vtr .ln{display:inline-block;vertical-align:top;max-height:770px}

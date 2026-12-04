@@ -86,13 +86,14 @@ sfx = json.load(open(W + '/sfx.json')) if os.path.exists(W + '/sfx.json') and '-
 if END: sfx = [e for e in sfx if e[0] < END - 0.3]
 inputs = ['-i', W + '/final_1x.mov']; amix = []
 os.makedirs(W + '/se', exist_ok=True)
+SG = float(open(W + '/sfx_gain.txt').read()) if os.path.exists(W + '/sfx_gain.txt') else 0  # 効果音全体の音量調整（dB）
 for k, (tt, name) in enumerate(sfx):
     f = f"{W}/se/{name}.mp3"
     if not os.path.exists(f):
         subprocess.run(['curl', '-sL', '-o', f, f"https://drive.usercontent.google.com/download?id={SE[name]['id']}&export=download&confirm=t"], check=True)
     inputs += ['-i', f]
     ms = int(round(tt * 1000))
-    amix.append(f"[{k + 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume={SE[name]['gain']}dB,adelay={ms}|{ms}[s{k}]")
+    amix.append(f"[{k + 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume={SE[name]['gain'] + SG}dB,adelay={ms}|{ms}[s{k}]")
 if amix:
     af = ';'.join(amix) + ';[0:a]' + ''.join(f'[s{k}]' for k in range(len(amix))) + \
          f'amix=inputs={len(amix) + 1}:duration=first:normalize=0,alimiter=limit=0.95[mx]'

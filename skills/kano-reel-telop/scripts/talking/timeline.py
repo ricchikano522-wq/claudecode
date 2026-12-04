@@ -11,6 +11,8 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
                トーンに box を足すと大きい文字が黄色の箱＋白文字になる（例 'y box'）
                トーン: n=白 / w=暖色(プラス) / c=寒色(マイナス) / y=黄 / p=ピンク。縦書きは 'c vt' のように vt を足す
                縦書きを右上に置く（顔にかからない）: 'n vt vtr bk'（bk＝枠なし・強調語だけ強調色の箱＋白文字。bx は行ごとに白い枠＝メロジョイ v3 で外すよう言われた。数字は自動で縦向き）
+               小さい文字の中の強調語の箱: <span class='kb'>完璧に</span>（列を減らす。2列を基本に）
+               中央上の深刻な一言（白い明朝）: 'n mid mc'
                項目の見出し（1つ目は〜）: 'n head'（動画全体に透けた濃いピンク＋中央に文字。前の文字を '01' にすると丸枠の番号）
           中央上に大きく（インパクトを出す一言）: 'c mid'（大きい文字は '案件は<br>来ません' のように2行に）
           's' 解説モードの字幕 : (秒, 's', 文（<br>で改行・<em>で強調）, '' or 'c')
@@ -37,6 +39,7 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
   SFX_EXTRA = [(元の秒, '音の名前'), ...]  効果音を足す（名前は assets/talking/se.json）
   SFX_SKIP  = [元の秒, ...]                その秒（±0.3秒）に自動で付く効果音を外す
   SFX = False                              効果音を付けない
+  SFX_GAIN = -5                            効果音全体の音量を dB で下げる（「効果音を5ほど小さく」）
   SPEED_FROM = [(元の秒, 倍速), ...]       その秒から先の倍速を変える（例：特典案内だけ速く）。切れ目はカットの境目（無音）にそろう
 
 効果音の自動ルール（sfx.json に書き出す。compose.py が声に重ねる）
@@ -127,6 +130,7 @@ if story.get('SFX', True):
         out.append([round(e[0], 3), e[1]])
     sfx = out
 json.dump(sfx, open(W + '/sfx.json', 'w'), ensure_ascii=False)
+open(W + '/sfx_gain.txt', 'w').write(str(story.get('SFX_GAIN', 0)))  # 効果音全体の音量（dB）
 sp = []
 for s0, v in story.get('SPEED_FROM', []):
     tt = o(s0)
