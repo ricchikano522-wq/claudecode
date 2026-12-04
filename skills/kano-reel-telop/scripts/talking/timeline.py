@@ -40,7 +40,7 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
   SFX_EXTRA = [(元の秒, '音の名前'), ...]  効果音を足す（名前は assets/talking/se.json）
   SFX_SKIP  = [元の秒, ...]                その秒（±0.3秒）に自動で付く効果音を外す
   SFX = False                              効果音を付けない
-  SFX_GAIN = -5                            効果音全体の音量を dB で下げる（「効果音を5ほど小さく」）
+  SFX_GAIN = -5                            効果音全体の音量（dB）。既定 -5（ポートフォリオ v6「効果音を5ほど小さく」）
   SPEED_FROM = [(元の秒, 倍速), ...]       その秒から先の倍速を変える（例：特典案内だけ速く）。切れ目はカットの境目（無音）にそろう
 
 効果音の自動ルール（sfx.json に書き出す。compose.py が声に重ねる）
@@ -131,7 +131,7 @@ if story.get('SFX', True):
         out.append([round(e[0], 3), e[1]])
     sfx = out
 json.dump(sfx, open(W + '/sfx.json', 'w'), ensure_ascii=False)
-open(W + '/sfx_gain.txt', 'w').write(str(story.get('SFX_GAIN', 0)))  # 効果音全体の音量（dB）
+open(W + '/sfx_gain.txt', 'w').write(str(story.get('SFX_GAIN', -5)))  # 効果音全体の音量（dB）
 sp = []
 for s0, v in story.get('SPEED_FROM', []):
     tt = o(s0)

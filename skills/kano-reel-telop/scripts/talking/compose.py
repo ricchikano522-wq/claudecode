@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """raw.mov にイメージ動画・拡大を入れ、2つのレイアウトに配置し、テロップを重ね、倍速にして書き出す。
 
-使い方: python3 compose.py <作業フォルダ> <出力.mp4> [倍速=1.08] [--skip-render]
+使い方: python3 compose.py <作業フォルダ> <出力.mp4> [倍速=1.16] [--skip-render]
   作業フォルダ: raw.mov, data.js, enable.txt, inserts.json, template.html（＋図解で使う画像）
   --skip-render: テロップ層の書き出しを飛ばし、final_1x.mov から効果音・倍速だけやり直す（数分）
   --no-sfx     : 効果音を付けない
@@ -25,7 +25,7 @@ END = None
 if '--end' in sys.argv:  # --end <秒>：カット後の秒（倍速前）でそこまでにする。YouTube 版で特典案内を落とす時など
     k = sys.argv.index('--end'); END = float(sys.argv[k + 1]); del sys.argv[k:k + 2]
 args = [a for a in sys.argv[3:] if not a.startswith('--')]
-SPEED = float(args[0]) if args else 1.14
+SPEED = float(args[0]) if args else 1.16
 SKIP = '--skip-render' in sys.argv
 
 def ff(*a):

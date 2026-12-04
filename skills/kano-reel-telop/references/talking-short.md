@@ -4,6 +4,20 @@
 新しい動画はこの手順と `examples/talking_shusei/` を出発点にする。
 **始める前に `references/feedback-log.md` の §1 と §2 を必ず読む。**
 
+**新しい動画の story.py の出発点（ポートフォリオ完成版から）**：`examples/talking_portfolio/story.py` をひな形にする。
+
+```python
+# 顔のアップで話す動画の既定
+VT_SCALE = 1.3; VT_L_MAX = 110; VT_L_ADJ = -3; VT_MX = 1000   # 縦書き右上・大きさは全シーン同じ
+# 字幕: (秒,'j',"小さい文字<br><span class='kb'>要点</span>続き","","","n vt vtr")  ← 2列が基本・毎シーン要点を箱で
+# フックの強い一言: (秒,'j',"","案件は<br>来ません","","n mid mc")            ← 中央上・白い明朝
+# 対比: BEFORE（灰青・×）／AFTER（強調色・○）の2列カード
+# 心の声: 悩む女性のイラスト（BROLL 'dark':0,'plain':True）＋ BUBBLES の 'sq'
+SPEED_FROM = [(特典案内の元の秒, 1.18)]   # compose.py の倍速は 1.16
+# SFX_GAIN は既定で -5。例え話の図解の出だしは SFX_SKIP＋SFX_EXTRA で pop に
+```
+
+
 ## 目次
 1. 全体の流れ
 2. 素材を受け取る
@@ -148,10 +162,10 @@ python3 scripts/talking/preview.py <作業フォルダ> 1.5,9,12.5,31,42.3,70,77
 ## 7. 書き出す（compose.py）
 
 ```bash
-python3 scripts/talking/compose.py <作業フォルダ> <出力.mp4> 1.14
+python3 scripts/talking/compose.py <作業フォルダ> <出力.mp4> 1.16
 ```
 
-- 倍速：本編 1.14倍。特典案内（公式LINE〜）は story.py の `SPEED_FROM = [(元の秒, 1.16)]` で 1.16倍
+- 倍速：本編 1.16倍。特典案内（公式LINE〜）は story.py の `SPEED_FROM = [(元の秒, 1.18)]` で 1.18倍
 - 効果音：timeline.py が自動で sfx.json を作り、compose.py が声に重ねる。素材は Drive「効果音」フォルダ（`assets/talking/se.json`、初回に作業フォルダの se/ へ自動で落とす）。足す・外すは story.py の `SFX_EXTRA` / `SFX_SKIP`、全部外すなら `--no-sfx`
 
 - 80秒で15〜20分。裏で走らせて待つ
