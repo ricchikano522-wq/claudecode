@@ -13,6 +13,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .jp .ln{display:block;white-space:nowrap}
 .jp .s{font-size:76px}
 .jp .L{font-size:160px;letter-spacing:-.02em;margin:4px 0 2px}
+.jp.mid{top:430px} .jp.mid .L{font-size:210px;line-height:1.12;letter-spacing:.02em}  /* 中央上に大きく（インパクトを出す一言） */
 .jp .L i{font-style:normal;font-size:.66em}
 .jp.w .L{color:var(--warm)} .jp.c .L{color:var(--cool)} .jp.y .L{color:#FFE27A} .jp.p .L{color:#FFAA92}
 .jp.plain .s{font-size:80px}
@@ -22,7 +23,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .jp.vt .L{font-size:132px;margin:0 10px;letter-spacing:.02em}
 .jp.vt .tcy{text-combine-upright:all}
 /* 解説モード：小さめ・枠なし */
-.sm{left:40px;right:40px;top:736px;text-align:center;font-size:calc(51px*var(--cs,1));font-weight:700;color:#4A4642;line-height:2.0;white-space:normal;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.sm{z-index:6;left:40px;right:40px;top:736px;text-align:center;font-size:calc(51px*var(--cs,1));font-weight:700;color:#4A4642;line-height:2.0;white-space:normal;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
 .sm em{font-style:normal;color:var(--warmD)} .sm.c em{color:var(--coolD)}
 .sm .bx{background:#fff;padding:6px 18px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 4px 12px rgba(60,40,30,.12)}
 /* 大キーワードを黄色の箱＋白文字に（tone に box を足す） */
@@ -131,7 +132,7 @@ function fit(){for(const it of items){if(it.kind!=='jp')continue;it.d.style.disp
       while(len(ln)>mx&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}
     it.d.style.display='none';continue}
   if(it.d.classList.contains('head')){for(const ln of it.d.querySelectorAll('.ln:not(.num)')){const fs=parseFloat(getComputedStyle(ln).fontSize),n=[...ln.textContent.replace(/\s/g,'')].length,lim=Math.floor(880/n);if(lim<fs)ln.style.fontSize=lim+'px'}it.d.style.display='none';continue}  // 見出し：文字数で決める（中央寄せの箱では幅が測れない）
-  if(it.L&&it.L.querySelector('br'))it.L.style.fontSize='124px';
+  if(it.L&&it.L.querySelector('br')&&!it.d.classList.contains('mid'))it.L.style.fontSize='124px';
   for(const ln of it.d.querySelectorAll('.ln')){let fs=parseFloat(getComputedStyle(ln).fontSize);while(ln.scrollWidth>920&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}
   it.d.style.display='none'}measured=true}
 window.seek=t=>{
