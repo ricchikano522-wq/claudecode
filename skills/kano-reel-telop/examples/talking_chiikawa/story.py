@@ -11,7 +11,7 @@ CAPS = [
 (13.70,'j',"アンパンマン<br>クレヨンしんちゃん","","","n vt vtr"),   # 同列のキャラクター名は箱なし
 (15.56,'j',"ドラえもん<br>ハローキティなど","","","n vt vtr"),
 (18.16,'j',f"長く愛され続けてきた<br>{K('人気キャラクター')}と","","","n vt vtr"),
-(21.72,'j',f"ある{K('共通点')}が<br>あるんです","","","n vt vtr"),
+(22.34,'j',f"{K('共通点')}が<br>あるんです","","","n vt vtr"),
 (24.84,'j',"それが","丸みのあるフォルム","","n head"),
 (30.50,'j',"ちいかわでおなじみの<br>ちいかわ・ハチワレ・うさぎ","","","n vt vtr"),
 (33.35,'j',f"{K('人気キャラクター')}の<br>ほとんどが","","","n vt vtr"),
@@ -61,13 +61,20 @@ def CARDS(t, nextj, lab, DUR):
     [t(92.58),DUR,'<div class="lab">—— ✦ HOW TO GET ✦ ——</div><div class="hd">プロフィールの<em>リンク</em>から</div>'
      +f'<div class="prof" data-t="{t(92.58)}"><img src="prof_top.jpg" style="border-radius:12px 12px 0 0"><img src="prof_bot.jpg" style="border-radius:0 0 12px 12px"><div class="hl" data-t="{t(90.89)}"></div></div>'],
     ]
-# キャラクターの公式画像（本人が Drive に用意・出典は Drive の 出典.txt）。名前を呼ぶ時に1体ずつ出す
+# キャラクターの公式画像（本人が Drive に用意・出典は Drive の 出典.txt）。頭上の左上の空きに、テロップ1枚ごとに2体ずつ順に出す
+_ROUND=('<svg viewBox="0 0 300 260" width="420" height="364">'
+ '<ellipse cx="150" cy="150" rx="118" ry="100" fill="rgba(255,255,255,.92)"/>'
+ '<ellipse cx="72" cy="62" rx="34" ry="30" fill="rgba(255,255,255,.92)"/><ellipse cx="228" cy="62" rx="34" ry="30" fill="rgba(255,255,255,.92)"/>'
+ '<ellipse cx="108" cy="146" rx="9" ry="11" fill="#C92662"/><ellipse cx="192" cy="146" rx="9" ry="11" fill="#C92662"/>'
+ '<path d="M136 172 Q150 184 164 172" fill="none" stroke="#C92662" stroke-width="7" stroke-linecap="round"/>'
+ '<ellipse cx="86" cy="176" rx="18" ry="10" fill="#F6B5C8"/><ellipse cx="214" cy="176" rx="18" ry="10" fill="#F6B5C8"/></svg>')
+NOTES = [(25.20, 30.50, _ROUND, 330, 760)]   # 「それが丸みのあるフォルム」の見出しの下に丸いシルエットのイラスト
 C = 'chara/c_'
 IMAGES = [
-    (13.70, 18.16, C+'anpanman.png',   690, 1150, 240),
-    (14.60, 18.16, C+'shinchan.png',   930, 1150, 230),
-    (15.56, 18.16, C+'doraemon.png',   690, 1440, 215),
-    (16.42, 18.16, C+'hellokitty.png', 930, 1440, 230),
+    (13.70, 15.56, C+'anpanman.png',   190, 430, 230),
+    (14.60, 15.56, C+'shinchan.png',   430, 430, 220),
+    (15.56, 18.16, C+'doraemon.png',   190, 430, 200),
+    (16.42, 18.16, C+'hellokitty.png', 430, 430, 220),
     (31.64, 37.58, C+'chiikawa.png',   170, 430, 190),
     (32.32, 37.58, C+'hachiware.png',  355, 430, 190),
     (33.00, 37.58, C+'usagi.png',      540, 410, 170),
