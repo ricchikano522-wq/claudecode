@@ -96,7 +96,12 @@ _ARROW=('<svg viewBox="0 0 140 110" width="140" height="110" style="margin:0 0 -
  '<path d="M88 4 L114 20 L92 40" fill="none" stroke="#E8336F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 _PILL='<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">在宅歴6年</div>'
 NOTES = [(None, 54.05, _PILL, 50, 1010)]   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（矢印なし・彩度を落としたピンクで主張は控えめに）
-BROLL = []
+BROLL = [
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 19.10, 'to': 22.25},     # しかも今は未経験の方が選びがちなお仕事から → パソコン作業
+    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': 30.95, 'to': 34.40},   # 私も去年まで動画編集を外注 → ソファでPC（解説の窓の中）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 77.71, 'to': 80.72},   # 同じ月10万の収入を稼ぐのでも → ノートに書き込む（窓の中）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 97.72, 'to': 101.64, 'dark': 0.3},  # 知ってもらえなければつながらない → 悩む（窓の中・少し暗く）
+]
 BUBBLES = []
 SFX_SKIP = [57.55, 30.95, 77.71]                     # ビフォーアフター・比較の出だしはポピッ
 SFX_EXTRA = [(57.55, 'pop'), (30.95, 'pop'), (77.71, 'pop')]
