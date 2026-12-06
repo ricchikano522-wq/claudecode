@@ -9,7 +9,7 @@ CAPS = [
 (57.55,'s',"<em>言われた通り</em>に作業する仕事は",""),
 (59.85,'s',"簡単に<em>AIに置き換わります</em>",""),
 (19.10,'j',f"しかも今は<br>{K('未経験')}の方が<br>選びがちなお仕事から","","","n vt vtr"),
-(23.88,'j',"<span class='kb'><span class='tcy'>AI</span></span>に置き換わり<br>始めてるんです","","","n vt vtr"),
+(23.88,'j',"<span class='kb kbh'><span class='tcy'>AI</span></span>に置き換わり<br>始めてるんです","","","n vt vtr"),
 (30.95,'s',"私も去年まで<br><em>YouTubeの動画編集</em>を外注してました",""),
 (34.59,'s',"今は<em>AIで自分用のツール</em>を作って<br>自分で編集してます",""),
 (62.30,'s',"<em>提案する力</em>が残る仕事を選んでいきます",""),
@@ -89,12 +89,13 @@ def CARDS(t, nextj, lab, DUR):
     [t(123.26),DUR,'<div class="lab">—— ✦ HOW TO GET ✦ ——</div><div class="hd">プロフィールの<em>リンク</em>から</div>'
      +f'<div class="prof" data-t="{t(123.26)}"><img src="prof_top.jpg" style="border-radius:12px 12px 0 0"><img src="prof_bot.jpg" style="border-radius:0 0 12px 12px"><div class="hl" data-t="{t(125.8)}"></div></div>'],
     ]
-_ARROW=('<svg viewBox="0 0 200 170" width="200" height="170" style="margin:-4px 0 0 150px">'
- '<path d="M30 10 Q40 110 150 140" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>'
- '<path d="M120 108 L158 143 L112 160" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>'
- '<path d="M30 10 Q40 110 150 140" fill="none" stroke="#E8336F" stroke-width="11" stroke-linecap="round"/>'
- '<path d="M120 108 L158 143 L112 160" fill="none" stroke="#E8336F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-NOTES = [(None, 54.05, '<div class="pill">在宅歴6年</div>'+_ARROW, 40, 300)]   # 権威づけ：冒頭だけ「在宅歴6年」＋本人を指す矢印
+_ARROW=('<svg viewBox="0 0 140 110" width="140" height="110" style="margin:0 0 -6px 200px">'
+ '<path d="M18 100 Q30 30 112 20" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>'
+ '<path d="M88 4 L114 20 L92 40" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>'
+ '<path d="M18 100 Q30 30 112 20" fill="none" stroke="#E8336F" stroke-width="8" stroke-linecap="round"/>'
+ '<path d="M88 4 L114 20 L92 40" fill="none" stroke="#E8336F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+_PILL='<div class="pill" style="font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">在宅歴6年</div>'
+NOTES = [(None, 54.05, _ARROW+_PILL, 50, 900)]   # 権威づけ：冒頭だけ胸元に「在宅歴6年」＋本人を指す小さな矢印（主張は控えめに）
 BROLL = []
 BUBBLES = []
 SFX_SKIP = [57.55, 30.95, 77.71]                     # ビフォーアフター・比較の出だしはポピッ
