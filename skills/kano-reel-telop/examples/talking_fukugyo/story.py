@@ -94,8 +94,8 @@ _ARROW=('<svg viewBox="0 0 140 110" width="140" height="110" style="margin:0 0 -
  '<path d="M88 4 L114 20 L92 40" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>'
  '<path d="M18 100 Q30 30 112 20" fill="none" stroke="#E8336F" stroke-width="8" stroke-linecap="round"/>'
  '<path d="M88 4 L114 20 L92 40" fill="none" stroke="#E8336F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-_PILL='<div class="pill" style="font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">在宅歴6年</div>'
-NOTES = [(None, 54.05, _ARROW+_PILL, 50, 900)]   # 権威づけ：冒頭だけ胸元に「在宅歴6年」＋本人を指す小さな矢印（主張は控えめに）
+_PILL='<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">在宅歴6年</div>'
+NOTES = [(None, 54.05, _PILL, 50, 1010)]   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（矢印なし・彩度を落としたピンクで主張は控えめに）
 BROLL = []
 BUBBLES = []
 SFX_SKIP = [57.55, 30.95, 77.71]                     # ビフォーアフター・比較の出だしはポピッ
