@@ -27,6 +27,7 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
           'plain': True でその間だけ上の暗いグラデーションを消す（イラストなど明るい静止画の場面）
           冒頭から入れる時は 'from': None（字幕より先に1コマ目から出す。元の映像が一瞬映ると言われた）
   ZOOM  = [{'from': 元の秒, 'to': 元の秒, 'scale': 1.15, 'y': 0.3}]  y＝切り抜く高さ（0＝上・1＝下。手元の紙などは 0.8）・x＝横（0＝左）。顔を真ん中に大きく見せる時にも使う
+  NOTES  = [(元の秒から or None, 元の秒まで, 'HTML', 左x, 上y)]  顔の横に重ねる一言（例：「在宅歴6年」の札＋本人を指す矢印。.ovnote .pill が札）。None＝1コマ目から
   IMAGES = [(元の秒から, 元の秒まで, '画像', x中心, y中心, 幅)]  ロゴなどを重ねる（例：顔の上にブランドのロゴ）
   SPOTS = [(元の秒から, 元の秒まで, x, y, 半径)]  丸枠で物を見せ、ほかは淡いピンクで隠す（x,y,半径は通常モードの画面上の px）
   CAP_SCALE = 1.15  字幕（縦書き右上・解説字幕）を一回り大きく
@@ -87,7 +88,7 @@ for c in cards:
     if c[1] - c[0] <= 0.1: print('注意: 長さのない図解カードを外しました（順番を入れ替えた時は終わりの秒を見直す）', round(c[0], 2), re.sub('<[^>]+>', '', c[2])[:30])
 cards = [c for c in cards if c[1] - c[0] > 0.1]  # カットで長さがなくなったカードは出さない（1コマだけ解説画面になるのを防ぐ）
 bubbles = [[t(b[0]), t(b[1]), b[2], b[3], b[4], b[5] if len(b) > 5 else 'l'] for b in story.get('BUBBLES', [])]
-open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards, 'bubbles': bubbles, 'spots': [[t(a), t(b), x, y, r] for a, b, x, y, r in story.get('SPOTS', [])], 'images': [[t(a), t(b), src, x, y, w] for a, b, src, x, y, w in story.get('IMAGES', [])], 'accent': story.get('ACCENT'), 'capscale': story.get('CAP_SCALE'), 'vtscale': story.get('VT_SCALE'), 'vtladj': story.get('VT_L_ADJ', 0), 'vtlmax': story.get('VT_L_MAX'), 'vtmx': story.get('VT_MX')}, ensure_ascii=False) + ';\n')
+open(W + '/data.js', 'w').write('window.DATA=' + json.dumps({'jcaps': jc, 'scaps': sc, 'cards': cards, 'bubbles': bubbles, 'spots': [[t(a), t(b), x, y, r] for a, b, x, y, r in story.get('SPOTS', [])], 'images': [[t(a), t(b), src, x, y, w] for a, b, src, x, y, w in story.get('IMAGES', [])], 'notes': [[t(a) if a is not None else 0, t(b), h, x, y] for a, b, h, x, y in story.get('NOTES', [])], 'accent': story.get('ACCENT'), 'capscale': story.get('CAP_SCALE'), 'vtscale': story.get('VT_SCALE'), 'vtladj': story.get('VT_L_ADJ', 0), 'vtlmax': story.get('VT_L_MAX'), 'vtmx': story.get('VT_MX')}, ensure_ascii=False) + ';\n')
 
 mg = []
 for a, b, _ in sorted(cards):

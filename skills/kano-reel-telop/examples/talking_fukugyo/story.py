@@ -23,7 +23,7 @@ CAPS = [
 (100.12,'s',"お仕事には<em>つながりません</em>",""),
 (101.64,'s',"<em>発信と組み合わせられるか</em>も<br>大事な基準なんです",""),
 (115.28,'s',"公式LINEでは",""),
-(116.22,'s',"<em>月10万の在宅ワーク</em>を叶える",""),
+(116.22,'s',"<em>月20万の在宅ワーク</em>を叶える",""),
 (119.96,'s',"「<em>ロードマップ教材</em>」を含めた",""),
 (121.30,'s',"<em>16大特典</em>をプレゼントしています",""),
 (123.26,'s',"配布が終了する前に",""),
@@ -89,6 +89,12 @@ def CARDS(t, nextj, lab, DUR):
     [t(123.26),DUR,'<div class="lab">—— ✦ HOW TO GET ✦ ——</div><div class="hd">プロフィールの<em>リンク</em>から</div>'
      +f'<div class="prof" data-t="{t(123.26)}"><img src="prof_top.jpg" style="border-radius:12px 12px 0 0"><img src="prof_bot.jpg" style="border-radius:0 0 12px 12px"><div class="hl" data-t="{t(125.8)}"></div></div>'],
     ]
+_ARROW=('<svg viewBox="0 0 200 170" width="200" height="170" style="margin:-4px 0 0 150px">'
+ '<path d="M30 10 Q40 110 150 140" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>'
+ '<path d="M120 108 L158 143 L112 160" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>'
+ '<path d="M30 10 Q40 110 150 140" fill="none" stroke="#E8336F" stroke-width="11" stroke-linecap="round"/>'
+ '<path d="M120 108 L158 143 L112 160" fill="none" stroke="#E8336F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+NOTES = [(None, 54.05, '<div class="pill">在宅歴6年</div>'+_ARROW, 40, 300)]   # 権威づけ：冒頭だけ「在宅歴6年」＋本人を指す矢印
 BROLL = []
 BUBBLES = []
 SFX_SKIP = [57.55, 30.95, 77.71]                     # ビフォーアフター・比較の出だしはポピッ
