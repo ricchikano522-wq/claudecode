@@ -15,7 +15,8 @@ cut.json の例は examples/talking_shusei/cut.json。
 やっていること（本人の指摘から決まった値。references/feedback-log.md 参照）:
   - 16kHz の音量(dB)を 25ms ごとに測り、-50dB 未満を無音とみなす
   - 区間の頭と尻は、声の始まり/終わりから EDGE=0.08 秒の余白を残す（語尾が切れない）
-  - 区間の中の 0.05 秒より長い無音は、前後 PAD=0.02 秒ずつ残して詰める（≒ 0.04 秒の間になる）
+  - 区間の中の 0.12 秒より長い無音（句読点の間）は、前後 PAD=0.012 秒ずつ残して詰める（≒ 0.025 秒の間になる）
+  - 0.05〜0.12 秒の短い無音（小さい「っ」の詰まりなど）は前後 0.02 秒ずつ残す（≒ 0.04 秒。詰めすぎると「もっと」が「もと」になる）
   - 切れ目はすべて 1/30 秒（1コマ）にそろえる
   - 映像は「映像だけ」をコマ数ぴったりで書き出し、音声は PCM のままサンプル数ぴったりでつなぐ
     （AAC で区間ごとに書き出すと、つなぐたびに少しずつ口と声がずれる）
@@ -25,7 +26,8 @@ cut.json の例は examples/talking_shusei/cut.json。
 import json, os, subprocess, sys, wave
 import numpy as np
 
-TH, PAD, EDGE, MAXSIL, HOP, F = -50, 0.02, 0.08, 0.05, 0.025, 1 / 30  # 間は約0.04秒（「句読点の無音が目立つ」と4回言われて詰めた。ちいかわ v4 で 0.06→0.04）
+TH, PAD, EDGE, MAXSIL, HOP, F = -50, 0.012, 0.08, 0.12, 0.025, 1 / 30  # 句読点の間は約0.025秒（「句読点の無音が目立つ」と5回言われて詰めた。ちいかわ v8 で 0.04→0.025）
+SPAD, SHORT = 0.02, 0.05  # 0.05〜0.12秒の短い無音（多くは小さい「っ」の詰まり）は約0.04秒までしか詰めない。0.025秒まで詰めると「もっと」が「もと」に聞こえた
 
 cfg = json.load(open(sys.argv[1]))
 W = sys.argv[2]
@@ -60,8 +62,9 @@ for r in cfg['ranges']:
             e = j
             while e < len(q) and q[e]: e += 1
             s0, e0 = a2 + j * HOP, a2 + e * HOP
-            if e0 - s0 > MAXSIL and j > 0 and e < len(q):
-                segs.append([cur, s0 + PAD]); cur = e0 - PAD
+            pad = PAD if e0 - s0 > MAXSIL else SPAD if e0 - s0 > SHORT else None
+            if pad is not None and j > 0 and e < len(q):
+                segs.append([cur, s0 + pad]); cur = e0 - pad
             j = e
         else:
             j += 1
