@@ -62,6 +62,15 @@ SPEED_FROM = [(特典案内の元の秒, 1.18)]   # compose.py の倍速は 1.16
 | 副業を探す前に決める3つの基準 | `1ErG8uFF6zGj1Wys2LcuZfEKyro6Qbyc2` | 129.5秒 |
 | 初期装備の3つ | `1KhYxHqKqNPG12g_UCIOzouDUq_tN3tC3` | 128.3秒 |
 | ちいかわが愛される理由 | `18UjZhRYcx7EqjLTwwBF1AJvfHBZRwRuA` | 96.3秒 |
+| **2026-12-08 撮影分（Drive フォルダ `1SMbKfai3s_rk5bo72G6HWJQZiMGVgKgs`）** | | |
+| ツールを全部覚える前に意識する3つ | `1MTMDk7EsmuH668hctwR9EUl1yOq6iB23` | 107.4秒 |
+| 「お任せします」と言われたら聞く3つ | `1toMlHfDUVojeJhWc9uDMIGWYnhMDgbpb` | 110.1秒 |
+| YESマンをやめてウィンウィンの案件を選ぶ | `1b4LS1NL0sBnUVxdnmKattCLt3daFkmc9` | 123.5秒 |
+| リピートされるデザイナーが最初にやっていること | `1XoE22eGIZBjHI2Qkn9o1Ozuwpx6ypgAQ` | 143.8秒 |
+| 見積もりを出すときの3つの考え方 | `1KDTfaYuG9GJyfMrH383JsrSIf7m0a9J8` | 117.2秒 |
+| AI時代に今からデザインを始める3つ | `1OlPMpYLH6PRQgsepRejLGmLFuCemud2s` | 118.4秒 |
+| 平日1時間でもセンスを伸ばす2つの習慣（950×1690） | `1Mwi7Q1grrOBLsezKDGXZPD4r0XUo1y7N` | 120.7秒 |
+| 圧倒的に成長する人の5つの共通点 | `1DaVIJ1vnwXTxkFllQBjxEDmmMh7WTv2Q` | 122.2秒 |
 
 作業環境はしばらくすると消える（クラウドのコンテナが入れ替わる）。消えたら上の ID と se.json・素材一覧の ID から落とし直す。チャットで受け取った画像・動画（特典画像・プロフィールのスクショ・本人の素材）も消えるので、受け取った時に用途と見た目を記録しておく
 - 商品を手に持って見せる動画（メロジョイなど）は、通常モード中心で顔と商品を大きく見せる。図解カードはデザインに活かす例の所だけ。次の商品を取る無言の間は切る
