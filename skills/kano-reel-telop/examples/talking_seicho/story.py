@@ -7,17 +7,17 @@ CAPS = [
 (5.97,'j',f"それでも<br>{K('案件が受注できない')}","","","n vt vtr"),
 (8.11,'j',"実はこれ<br>デザイナーになってから","","","n vt vtr"),
 (9.85,'j',f"{K('8割')}の人が<br>抱える課題なんです","","","n vt vtr"),
-(12.41,'j',f"この6年で<br>{K('500人以上')}のデザイナーを","","","n vt vtr"),
+(12.41,'j',f"この6年で<br>{K('５００人以上')}のデザイナーを","","","n vt vtr"),
 (15.81,'j',"サポートしてきた<br>私が気づいた","","","n vt vtr"),
 (18.07,'j',f"{K('圧倒的に成長する人')}の<br>5つの共通点","","","n vt vtr"),
-(28.14,'j',"01","インプットとアウトプットをセットで","","n head"),
+(28.14,'j',"01","インプットとアウトプットを<br>セットで","","n head"),
 (33.54,'s',"知識を<em>吸収する</em>ことも大事です",""),
 (35.86,'s',"でも成果を出す人は",""),
 (36.86,'s',"<em>アウトプット6割</em>・<em>インプット4割</em>で<br>進めてます",""),
 (39.88,'s',"多くの方は動画を見たり<br>課題を終えたりしたところで",""),
 (42.80,'s',"<em>満足</em>してしまいますよね",""),
 (44.66,'s',"成果を出す人はそこから<em>もう一歩</em><br>次のステップに進んでます",""),
-(48.54,'j',"02","問題を解決する力を身につける","","n head"),
+(48.54,'j',"02","問題を解決する力を<br>身につける","","n head"),
 (55.92,'s',"スクールで学べば<br>講師の方に<em>質問</em>することもできますよね",""),
 (59.52,'s',"例えば<em>技術的な問題</em>なら<br>質問するのがいちばん手っ取り早いです",""),
 (69.94,'s',"でも<em>SNSの発信</em>のように<br>人によって答えが違うものは",""),
@@ -44,9 +44,13 @@ def _side(tm, c, label, body, sub):
             f'<div style="font-size:40px;font-weight:800;line-height:1.4;margin-top:16px;padding:0 10px">{body}</div>'
             f'<div style="font-size:28px;font-weight:700;color:#9A8A7A;margin-top:8px">{sub}</div></div>')
 _ar = '<div data-t="{}" style="align-self:center;font-size:44px;color:#BA685C;flex:none">▶</div>'
-_BAR = ('<div style="display:flex;height:96px;border-radius:20px;overflow:hidden;font-size:38px;font-weight:800;color:#fff;margin:6px 0 4px">'
-        '<div style="flex:6;background:var(--rose);display:flex;align-items:center;justify-content:center">アウトプット 6</div>'
-        '<div style="flex:4;background:#9AA8B4;display:flex;align-items:center;justify-content:center">インプット 4</div></div>')
+# 円グラフ（アウトプット6割・インプット4割を比べる）。r=15.915 で円周≒100 → dasharray がそのまま％
+_LEG = '<div style="display:flex;align-items:center;gap:14px;font-size:40px;font-weight:800;margin:10px 0"><span style="width:34px;height:34px;border-radius:8px;background:{c}"></span>{t}<span style="font-size:64px;color:{c};margin-left:10px">{n}<span style="font-size:34px">割</span></span></div>'
+_BAR = ('<div style="display:flex;align-items:center;justify-content:center;gap:44px;margin:4px 0 6px">'
+        '<svg viewBox="0 0 42 42" width="270" height="270" style="transform:rotate(-90deg)">'
+        '<circle cx="21" cy="21" r="15.915" fill="none" stroke="#9AA8B4" stroke-width="10"/>'
+        '<circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--rose)" stroke-width="10" stroke-dasharray="60 40"/></svg>'
+        '<div>' + _LEG.format(c='var(--rose)', t='アウトプット', n='6') + _LEG.format(c='#9AA8B4', t='インプット', n='4') + '</div></div>')
 def CARDS(t, nextj, lab, DUR):
     return [
     # 01 インプットとアウトプットをセットで
