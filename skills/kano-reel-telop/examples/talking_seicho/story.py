@@ -45,9 +45,9 @@ def _side(tm, c, label, body, sub):
             f'<div style="font-size:28px;font-weight:700;color:#9A8A7A;margin-top:8px">{sub}</div></div>')
 _ar = '<div data-t="{}" style="align-self:center;font-size:44px;color:#BA685C;flex:none">▶</div>'
 # 円グラフ（アウトプット6割・インプット4割を比べる）。r=15.915 で円周≒100 → dasharray がそのまま％
-_LEG = '<div style="display:flex;align-items:center;gap:14px;font-size:40px;font-weight:800;margin:10px 0"><span style="width:34px;height:34px;border-radius:8px;background:{c}"></span>{t}<span style="font-size:64px;color:{c};margin-left:10px">{n}<span style="font-size:34px">割</span></span></div>'
-_BAR = ('<div style="display:flex;align-items:center;justify-content:center;gap:44px;margin:4px 0 6px">'
-        '<svg viewBox="0 0 42 42" width="270" height="270" style="transform:rotate(-90deg)">'
+_LEG = '<div style="display:flex;align-items:center;gap:14px;font-size:36px;font-weight:800;margin:4px 0"><span style="width:34px;height:34px;border-radius:8px;background:{c}"></span>{t}<span style="font-size:54px;color:{c};margin-left:10px">{n}<span style="font-size:34px">割</span></span></div>'
+_BAR = ('<div style="display:flex;align-items:center;justify-content:center;gap:40px;margin:-6px 0 -4px">'
+        '<svg viewBox="0 0 42 42" width="190" height="190" style="transform:rotate(-90deg)">'
         '<circle cx="21" cy="21" r="15.915" fill="none" stroke="#9AA8B4" stroke-width="10"/>'
         '<circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--rose)" stroke-width="10" stroke-dasharray="60 40"/></svg>'
         '<div>' + _LEG.format(c='var(--rose)', t='アウトプット', n='6') + _LEG.format(c='#9AA8B4', t='インプット', n='4') + '</div></div>')
