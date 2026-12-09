@@ -79,6 +79,7 @@ NOTES = []   # v3：「在宅歴6年」は消す   # 権威づけ：冒頭だけ
 BROLL = [
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 5.97, 'to': 8.11, 'dark': 0.45},     # それでも案件が受注できない → 悩む
     {'clip': B + '/1YxKpli69wrJ437uYjTA8Vc9cJ-X-zfMz.MOV', 'ss': 0, 'from': 8.11, 'to': 9.85},                   # v9 実はこれデザイナーになってから → キッチンで飲み物を用意（後ろ姿。PC作業は他のリールで使いすぎ）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 10.4, 'from': 9.85, 'to': 17.14, 'dark': 0.45},  # v10 8割の人が抱える課題なんです → 額に手を当てて悩む（同じ素材の後半）
     {'clip': B + '/1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM.MOV', 'ss': 0, 'from': 33.54, 'to': 35.86, 'dark': 0.3},    # 知識を吸収する → 本を読む（窓の中）
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 39.88, 'to': 42.80, 'dark': 0.3},  # 動画を見たり課題を終えたり → ノートに書く（窓の中）
     {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 44.66, 'to': 48.54, 'dark': 0.3},    # v6 もう一歩次のステップへ → 遠くを見つめる（窓の中）
