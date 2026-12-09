@@ -86,7 +86,7 @@ SPEED_FROM = [(特典案内の元の秒, 1.18)]   # compose.py の倍速は 1.16
     | PCの前で口元に手・考え込む／悩む（**マイナスの気持ちを出せる唯一の縦長素材**。フックの悩みに使う） | `1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF` | 13.3秒 |
     | ソファでノートPC | `1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y` | 4.8秒 |
     | ソファでPC＋紅茶を飲む（ひと息。**優雅に見えるので悩み・仕事探しの場面には使わない**） | `1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS` | 4.5秒 |
-    | ソファで本を読む（学ぶ） | `1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM` | 4.6秒 |
+    | ソファで本を読む（**表紙が漫画に見えるので使わない**・成長 v11） | `1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM` | 4.6秒 |
     | メガネでノートに書き込む（勉強・計画） | `1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq` | 10.8秒 |
     | ベランダの椅子で遠くを見つめる（自由・休む。**くつろいで見えるので「判断しにくい・悩む」には使わない**） | `1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1` | 5.5秒 |
     | 紅茶を注ぐ（手元） | `1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK` | 6.8秒 |
