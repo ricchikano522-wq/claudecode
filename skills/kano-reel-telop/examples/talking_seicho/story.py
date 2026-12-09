@@ -78,10 +78,16 @@ _PILL = '<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 
 NOTES = []   # v3：「在宅歴6年」は消す   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（ツール・副業と同じ。控えめに）
 BROLL = [
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 5.97, 'to': 8.11, 'dark': 0.45},     # それでも案件が受注できない → 悩む
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 8.11, 'to': 9.85},                   # v6 実はこれデザイナーになってから → PC作業
     {'clip': B + '/1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM.MOV', 'ss': 0, 'from': 33.54, 'to': 35.86, 'dark': 0.3},    # 知識を吸収する → 本を読む（窓の中）
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 39.88, 'to': 42.80, 'dark': 0.3},  # 動画を見たり課題を終えたり → ノートに書く（窓の中）
-    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 76.49, 'to': 79.37, 'dark': 0.3},    # 自分で方向性を考えてから → PC作業（窓の中）
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 44.66, 'to': 48.54, 'dark': 0.3},    # v6 もう一歩次のステップへ → 遠くを見つめる（窓の中）
+    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0, 'from': 55.92, 'to': 59.52, 'dark': 0.3},    # v6 講師に質問できる → ソファでPC（窓の中）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 0, 'from': 69.94, 'to': 76.49, 'dark': 0.3},    # v6 SNSの発信は人によって答えが違う → ノートに書く（窓の中）
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 3.0, 'from': 76.49, 'to': 79.37, 'dark': 0.3},    # 自分で方向性を考えてから → PC作業（窓の中）
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 5.0, 'from': 87.15, 'to': 92.29, 'dark': 0.3},  # 案件で失敗・ミスばかりに目を向ける → 悩む（窓の中）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 6.0, 'from': 98.83, 'to': 101.63, 'dark': 0.3}, # v6 次はどう防ぐか考える → ノートに書く（窓の中）
+    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 112.15, 'to': 115.19, 'dark': 0.3},  # v6 経験がある方に聞いた方が早い → ソファでひと息（窓の中）
 ]
 BUBBLES = []
 SFX_SKIP = []
