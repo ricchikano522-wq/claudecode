@@ -63,7 +63,7 @@ def CARDS(t, nextj, lab, DUR):
      + f'<div class="note" data-t="{t(90.64)}">→ <span class="k">イメージのズレ</span> がグッと減る</div>'],
     ]
 _PILL = '<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">在宅歴6年</div>'
-NOTES = [(None, 9.85, _PILL, 50, 1010)]   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（控えめに）
+NOTES = [(None, 3.13, _PILL, 50, 1010)]   # v2：イメージ動画の上に出ないよう冒頭の顔の間だけ   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（控えめに）
 BROLL = [
     {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 3.13, 'to': 4.83},                    # v2 ほっとしてませんか？ → ソファで紅茶（ほっと）
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 4.83, 'to': 9.85, 'dark': 0.45},      # v2 実はその一言が修正が増えるきっかけに → 悩む
