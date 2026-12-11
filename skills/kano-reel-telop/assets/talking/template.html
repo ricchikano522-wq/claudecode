@@ -16,8 +16,9 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .jp:not(.vt) .s,.jp.plain:not(.vt) .s{font-size:86px;line-height:1.5}  /* 横書きの字幕は全シーン同じ大きさ（AI v6「サイズを統一・ひと回り大きく」76/80→86）。長い行は縮めずに story.py で改行する（1行は全角10.5字分まで・強調は1.25字分で数える） */  /* 横書きの2行：強調の箱が上の行にかぶらないよう行間を空ける（AI v3） */
 .jp .kb{background:var(--acc,#E8336F);color:#fff;border-radius:12px;padding:10px 2px;margin:6px 0;text-shadow:none}  /* 小さい文字の中の強調語の箱（強調語を同じ列に入れて列を減らす） */
 /* 横書きの強調：枠なし・文字色＋ひと回り大きく（AI v5「枠が目立ちすぎる」→ D案）。強調・ポイント＝ローズコーラル、注意喚起＝黄色（kw） */
-.jp:not(.vt) .kb{background:none!important;color:#E7A7A9!important;padding:0;margin:0;border-radius:0;font-size:1.25em;text-shadow:0 3px 0 rgba(40,28,22,.3),0 8px 26px rgba(40,28,22,.55)}
+.jp:not(.vt) .kb{background:none!important;color:#E7A7A9!important;padding:0;margin:0;border-radius:0;font-size:1em;text-shadow:0 3px 0 rgba(40,28,22,.3),0 8px 26px rgba(40,28,22,.55)}
 .jp:not(.vt) .kb.kw{color:#FFE27A!important}
+.jp:not(.vt) .kb.big{font-size:1.25em}  /* ジャンプ率は重要な所だけ（AI v8）。K(語, big=True) */
 .jp.mid.mc .L{font-family:'Shippori Mincho B1',serif;font-weight:800;color:#fff!important;letter-spacing:.06em}  /* 深刻さを伝える白い明朝 */
 .jp.mid{top:430px} .jp.mid .L{font-size:165px;line-height:1.12;letter-spacing:.02em}  /* 中央上に大きく（インパクトを出す一言） */
 .jp .L i{font-style:normal;font-size:.66em}
