@@ -51,7 +51,7 @@ story.py に書くもの（例: examples/talking_shusei/story.py）
   - 特典画像（img.full）→ kiran ／ プロフィールの強調枠（.hl）→ pikon
   - 0.35秒以内に続く音は後ろを省く（鳴りすぎない）
 """
-import json, sys, runpy, re
+import os, json, sys, runpy, re
 
 story = runpy.run_path(sys.argv[1]); W = sys.argv[2]
 segs = json.load(open(W + '/segs.json')); act = json.load(open(W + '/act.json'))
@@ -76,10 +76,29 @@ C = sorted(story['CAPS'], key=lambda c: (o(c[0]), c[0]))  # 出力の順に並�
 C = [c for c in C if any(a - 0.6 <= c[0] <= b + 0.3 for a, b in segs)]  # カットした所の字幕は出さない（区間の頭の無音を詰めた分は残す。0.3では冒頭の字幕が消えた）
 JLAG = story.get('JLAG', -0.08)  # 横書きの字幕は1文字ずつ弾んで出るので、声より0.08秒早く出し始める（AI v11「音声に対してテロップが少し遅い」で +0.1→-0.08）
 st = [max(0.05, min(DUR, o(c[0]) + (JLAG if c[1] == 'j' else LAG))) for c in C]; st[0] = 0.05
+# 1文字ずつ出す字幕を声に合わせる（AI v13「言い終える前にテロップが出終わる。言葉と同じタイミングで1文字ずつ」）
+# 作業フォルダに words.json（audio.wav を asr.py にかけた結果・出力の秒）があれば、字幕の i 文字目を、声の i/n 番目の文字の秒に出す
+ACH = []
+if os.path.exists(W + '/words.json'):
+    for sg in json.load(open(W + '/words.json')):
+        for ws, we, wd in sg['w']:
+            cs = [ch for ch in wd if ch.strip() and ch not in '、。，．,.!?！？「」']
+            for k, ch in enumerate(cs): ACH.append(ws + (we - ws) * k / len(cs))
+def chartimes(i):
+    c = C[i]
+    if not ACH or re.search(r'\b(head|vt|nopop)\b', c[5] or ''): return None
+    n = len(re.sub(r'\s', '', re.sub(r'<[^>]+>', '', ''.join(x or '' for x in c[2:5]))))
+    a = o(c[0]) - 0.12; b = o(C[i + 1][0]) - 0.12 if i + 1 < len(C) else DUR
+    v = [x for x in ACH if a <= x < b]
+    if n == 0 or len(v) < 2: return None
+    out, prev = [], st[i]
+    for k in range(n):
+        x = max(prev, v[min(len(v) - 1, k * len(v) // n)] - 0.05); out.append(round(x, 3)); prev = x
+    return out
 jc, sc = [], []
 for i, c in enumerate(C):
     e = st[i + 1] if i + 1 < len(C) else DUR
-    if c[1] == 'j': jc.append([st[i], e, c[2], c[3], c[4], c[5]] + ([round(o(c[6]) + LAG, 3)] if len(c) > 6 else []))
+    if c[1] == 'j': jc.append([st[i], e, c[2], c[3], c[4], c[5], round(o(c[6]) + LAG, 3) if len(c) > 6 else None, chartimes(i)])
     else: sc.append([st[i], e, c[2], c[3] if len(c) > 3 else ''])
 t = lambda s: round(min(DUR, o(s) + LAG), 3)
 nextj = lambda s: min([c[0] for c in jc if c[0] > o(s)] + [DUR])
@@ -113,7 +132,7 @@ if story.get('SFX', True):
     #   最初の図解から後は、区切りの字幕（2つ目は…など）にも pop を鳴らす
     first = min([c[0] for c in cards] + [DUR])
     for r in jc:
-        a, big, tone = r[0], r[3], r[5]; at = r[6] if len(r) > 6 else a  # 大きい文字が遅れて出る時はその瞬間に鳴らす
+        a, big, tone = r[0], r[3], r[5]; at = r[6] if len(r) > 6 and r[6] is not None else a  # 大きい文字が遅れて出る時はその瞬間に鳴らす
         if not big: continue
         if tone.split()[0] in ('y', 'p'): sfx.append([at, 'kiran'])
         elif a >= first - 0.05: sfx.append([at, 'pop'])
