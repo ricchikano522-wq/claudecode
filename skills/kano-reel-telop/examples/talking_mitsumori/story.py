@@ -85,8 +85,14 @@ NOTES = [(None, 5.93, _PILL, 50, 1010)]   # 権威づけ：冒頭だけ胸元に
 BROLL = [
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 2.83, 'to': 5.93, 'dark': 0.45},      # つい安い金額で答えてしまってませんか → 悩む
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 15.65, 'to': 18.75, 'dark': 0.5},     # 修正も重なって時給100円以下 → PC作業
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 9.8, 'from': 18.75, 'to': 22.39, 'dark': 0.45},  # v2 根拠がないと自分の時間を守れない → 額に手を当てて悩む（後半）
+    {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0, 'from': 25.79, 'to': 28.45},                             # v2 もし私が今見積もりを出すなら → ソファでノートに書き込む
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 35.15, 'to': 41.25, 'dark': 0.3},   # 何時間・時給 → ノートに計算（窓の中）
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 1.5, 'from': 45.89, 'to': 51.67, 'dark': 0.3},   # v2 同じバナーやLPでも相場を知らないと → PCで調べる（窓の中）
     {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0, 'from': 65.83, 'to': 70.70, 'dark': 0.3},     # 私が1年目の時には → ソファでPC（窓の中）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 6.0, 'from': 76.69, 'to': 81.23, 'dark': 0.3},   # v2 インスタ運用代行もセットで提案 → ノートに企画を書く（窓の中）
+    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 81.23, 'to': 86.37, 'dark': 0.3},     # v2 単価が上がりました → ソファでひと息（窓の中）
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 94.07, 'to': 110.36, 'dark': 0.3},    # v2 デザイン単体か課題解決までセットか → ベランダで遠くを見つめる（窓の中）
 ]
 BUBBLES = []
 SFX_SKIP = []

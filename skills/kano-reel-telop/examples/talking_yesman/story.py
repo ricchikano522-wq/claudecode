@@ -54,10 +54,17 @@ def CARDS(t, nextj, lab, DUR):
     ]
 _PILL = '<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">在宅歴6年</div>'
 NOTES = [(None, 9.41, _PILL, 50, 1010)]   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（控えめに）
-BROLL = [
-    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 56.87, 'to': 62.07, 'dark': 0.45},     # 見合わない金額で受けたり、もやもやした気持ちが残るなら → 悩む（冒頭は本人の顔で始める）
-    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 30.35, 'to': 35.53, 'dark': 0.3},    # 応援したい一心で値下げして提案 → PC作業（窓の中）
-    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 76.03, 'to': 79.87, 'dark': 0.3},    # 安売り交渉がなくなり → ベランダでくつろぐ（窓の中）
+BROLL = [   # v2：顔のままが10秒以上続かないように（1.2倍で最長9.3秒）
+    {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0, 'from': 9.41, 'to': 15.07},                               # 駆け出しの頃はいろんな案件に挑戦 → ソファでノートに書き込む
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 26.17, 'to': 30.35, 'dark': 0.3},    # 価格を下げてほしいと相談された → PC作業（窓の中）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 0, 'from': 30.35, 'to': 35.53, 'dark': 0.3},    # 応援したい一心で値下げして提案 → ノートに書き込む（窓の中）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 8.8, 'from': 40.05, 'to': 44.57, 'dark': 0.3},  # また価格を下げられないかと交渉された → 額に手を当てて悩む（窓の中）
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 48.33, 'to': 52.51, 'dark': 0.3},    # そう気づいて断る勇気を持つように → ベランダで遠くを見つめる（窓の中）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 56.87, 'to': 62.07, 'dark': 0.45},   # 見合わない金額で受けたりするなら → 口元に手を当てて悩む
+    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0, 'from': 71.95, 'to': 76.03, 'dark': 0.3},    # 公平な取引を心がけています → ソファでPC（窓の中）
+    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 76.03, 'to': 79.87, 'dark': 0.3},    # 安売り交渉されることもなくなり → ソファでひと息（窓の中）
+    {'clip': B + '/1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK.MOV', 'ss': 0, 'from': 83.03, 'to': 88.75, 'dark': 0.3},    # もっとお金を払わせてほしい → 紅茶を注ぐ（窓の中）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 6.0, 'from': 97.66, 'to': 110.49},              # だからこそこれからの成長のために → ノートに書き込む（別の場面）
 ]
 BUBBLES = []
 SFX_SKIP = []

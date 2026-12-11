@@ -77,8 +77,18 @@ _PILL = '<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 
 NOTES = [(None, 14.40, _PILL, 50, 1010)]   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（控えめに）
 BROLL = [
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 14.40, 'to': 21.57, 'dark': 0.45},   # 毎回新しい案件を探すことに疲れてませんか → 悩む
+    {'clip': B + '/1YxKpli69wrJ437uYjTA8Vc9cJ-X-zfMz.MOV', 'ss': 0, 'from': 21.57, 'to': 26.97},                  # v2 次のお仕事は今のクライアントとの関係から → キッチンの後ろ姿
+    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 34.39, 'to': 36.85},                  # v2 毎日の安心感が全く違う → ソファでひと息
     {'clip': B + '/1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK.MOV', 'ss': 0, 'from': 44.39, 'to': 49.07, 'dark': 0.3},     # お気に入りのカフェ → 紅茶を注ぐ（窓の中）
+    {'clip': B + '/1f46ciET-3H9caN9rwD5E9mABpF7HMet8.MOV', 'ss': 0, 'from': 49.07, 'to': 52.72, 'dark': 0.3},     # v2 そのお店にしかないもの → キッチンの手元（窓の中）
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 54.59, 'to': 60.29},                  # v2 もし私が今継続のお仕事を増やすなら → ベランダで遠くを見る
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 3.0, 'from': 74.70, 'to': 77.92, 'dark': 0.3},   # v2 バナーを作ることだけを考える → PC作業（窓の中）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 0, 'from': 84.66, 'to': 87.88, 'dark': 0.3},     # v2 実際に話を聞いていくと → ノートに書く（窓の中）
+    {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0, 'from': 93.24, 'to': 97.30, 'dark': 0.3},                # v2 課題と本当の解決策を考えて提案 → ソファでノートに書く（窓の中）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 8.0, 'from': 105.32, 'to': 110.10, 'dark': 0.45}, # v2 集客の知識も経験もないし… → 悩む（後半・額に手）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 5.0, 'from': 114.58, 'to': 116.84, 'dark': 0.3},  # v2 打ち合わせの前に → ノートに書く（別の場面・窓の中）
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 116.84, 'to': 123.28, 'dark': 0.3},   # 事業・競合・集客の流れを調べる → PC作業（窓の中）
+    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0, 'from': 128.10, 'to': 133.04},                # v2 まず調べて分析から → ソファでPC
 ]
 BUBBLES = []
 SFX_SKIP = []

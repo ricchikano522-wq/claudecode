@@ -65,9 +65,16 @@ def CARDS(t, nextj, lab, DUR):
 _PILL = '<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">在宅歴6年</div>'
 NOTES = [(None, 9.85, _PILL, 50, 1010)]   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（控えめに）
 BROLL = [
-    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 52.85, 'to': 56.65, 'dark': 0.45},   # このまま作り続けると修正地獄 → 悩む
-    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 37.94, 'to': 44.10, 'dark': 0.3},     # 作ったものを元に修正していけばいい → PC作業（窓の中）
+    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 3.13, 'to': 4.83},                    # v2 ほっとしてませんか？ → ソファで紅茶（ほっと）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 4.83, 'to': 9.85, 'dark': 0.45},      # v2 実はその一言が修正が増えるきっかけに → 悩む
+    {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0, 'from': 13.43, 'to': 28.05},                             # v2 でも頭の中にはイメージがある → ソファでノートに書き込む
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 37.94, 'to': 52.85, 'dark': 0.3},     # 作ったものを元に修正していけばいい → PC作業（窓の中）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 9.4, 'from': 52.85, 'to': 56.65, 'dark': 0.45},  # このまま作り続けると修正地獄 → 悩む（額に手・後半）
+    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0, 'from': 71.12, 'to': 74.16, 'dark': 0.3},     # v2 色やフォントの方向性が自然に決まる → ソファでPC（窓の中）
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 79.92, 'to': 84.74, 'dark': 0.3},     # v2 ゴールが分かると優先順位がはっきり → ベランダで遠くを見る（窓の中）
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 88.08, 'to': 92.30, 'dark': 0.3},   # 参考になるサイトや画像を → ノートに書く（窓の中）
+    {'clip': B + '/1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK.MOV', 'ss': 0, 'from': 92.30, 'to': 94.78, 'dark': 0.3},     # v2 打ち合わせ中にPinterestを見せながら → 紅茶を注ぐ（打ち合わせ・窓の中）
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 3.0, 'from': 94.78, 'to': 101.55, 'dark': 0.3},  # v2 こんなデザインどうですか？とイメージを共有 → PC作業（窓の中）
 ]
 BUBBLES = []
 SFX_SKIP = []
