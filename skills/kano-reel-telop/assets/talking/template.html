@@ -18,7 +18,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 /* 横書きの強調：枠なし・文字色＋ひと回り大きく（AI v5「枠が目立ちすぎる」→ D案）。強調・ポイント＝ローズコーラル、注意喚起＝黄色（kw） */
 .jp:not(.vt) .kb{background:none!important;color:#E7A7A9!important;padding:0;margin:0;border-radius:0;font-size:1em;text-shadow:0 3px 0 rgba(40,28,22,.3),0 8px 26px rgba(40,28,22,.55)}
 .jp:not(.vt) .kb.kw{color:#FFE27A!important}
-.jp:not(.vt) .kb.big{font-size:1.25em}  /* ジャンプ率は重要な所だけ（AI v8）。K(語, big=True) */
+.jp:not(.vt) .kb.big{font-size:1.25em}
+.jp:not(.vt) .kb{display:inline-block;transform-origin:50% 60%}  /* ジャンプ率は重要な所だけ（AI v8）。K(語, big=True) */
 .jp.mid.mc .L{font-family:'Shippori Mincho B1',serif;font-weight:800;color:#fff!important;letter-spacing:.06em}  /* 深刻さを伝える白い明朝 */
 .jp.mid{top:430px} .jp.mid .L{font-size:165px;line-height:1.12;letter-spacing:.02em}  /* 中央上に大きく（インパクトを出す一言） */
 .jp .L i{font-style:normal;font-size:.66em}
@@ -105,6 +106,7 @@ if(T.vtscale)document.documentElement.style.setProperty('--vs',T.vtscale);  // �
 if(T.accent){const R=document.documentElement.style;R.setProperty('--acc',T.accent);R.setProperty('--warmD',T.accent);R.setProperty('--rose',T.accent);R.setProperty('--hl',T.accent+'33')}  // 動画ごとの強調色（メロジョイはブランドのピンク）
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=p=>1-Math.pow(1-p,3);
 const back=p=>{const c=1.6;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const backS=p=>{const c=3.2;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};  // 大きくはみ出してから戻る（要点のボーン）
 const ST=(x,y)=>`<svg class="st" viewBox="-1 -1 2 2" style="left:${x-15}px;top:${y-15}px"><path fill="currentColor" d="M0,-1 C.08,-.08 .08,-.08 1,0 C.08,.08 .08,.08 0,1 C-.08,.08 -.08,.08 -1,0 C-.08,-.08 -.08,-.08 0,-1Z"/></svg>`;
 function add(t0,t1,cls,html){const d=document.createElement('div');d.className='el '+cls;d.innerHTML=html;root.appendChild(d);const it={t0,t1,d};items.push(it);return it}
 function split(el){const out=[];const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();for(const ch of c.textContent){if(!ch.trim()){f.appendChild(document.createTextNode(ch));continue}const s=document.createElement('span');s.className='ch';s.textContent=ch;f.appendChild(s);out.push(s)}c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)}};walk(el);return out}
@@ -160,7 +162,13 @@ window.seek=t=>{
     if(it.kind==='ovimg'){const q=clamp(u/0.3),z=back(q);it.d.style.opacity=clamp(q*1.5)*clamp((it.t1-t)/0.2);it.d.style.transform=`translateY(-50%) scale(${0.7+0.3*z})`;continue}
     if(it.kind==='spot'){const q=ease(clamp(u/0.3)*clamp((it.t1-t)/0.2));it.d.style.opacity=q;continue}
     if(it.kind==='jp'){
-      if(it.P&&T.anim==='C'){let pt=-1e9;it.S.forEach((l,i)=>{const t0=pt=Math.max(it.ct&&it.ct.length?it.ct[Math.min(it.L0[i],it.ct.length-1)]:it.t0,pt+(T.linegap||0.3));const p=ease(clamp((t-t0)/0.45));l.style.opacity=p;l.style.transform='none';l.style.filter=p<1?`blur(${(1-p)*14}px)`:'none'})}  // C案：行ごとにその場でぼわっと浮かぶ（ぼかし＋フェード。AI v15「左から右ではなく、ぼわっと」で横移動をやめた）（各行はその行の最初の言葉に合わせて出る。1行ずつ最低0.3秒の時差＝LINE_GAP。story.py で CAP_ANIM='C'）
+      if(it.P&&T.anim==='C'){let pt=-1e9;it.S.forEach((l,i)=>{const t0=pt=Math.max(it.ct&&it.ct.length?it.ct[Math.min(it.L0[i],it.ct.length-1)]:it.t0,pt+(T.linegap||0.3));const p=ease(clamp((t-t0)/0.45));l.style.opacity=p;l.style.transform='none';l.style.filter=p<1?`blur(${(1-p)*14}px)`:'none'});
+        // 強調語に変化をつける（AI v16「淡々と表示されるだけ。要点はボーンと大きく」）：要点（big）＝言った瞬間にボーンと飛び出す／強調＝ぷくっと弾む／注意（kw）＝ぶるっと揺れる
+        if(!it.K){it.K=[...it.d.querySelectorAll('.kb')].map(k=>({k,i:Math.max(0,it.P.indexOf(k.querySelector('.ch')))}))}
+        for(const {k,i} of it.K){const tk=it.ct&&it.ct.length?it.ct[Math.min(i,it.ct.length-1)]:it.t0+0.2;const q=clamp((t-tk)/0.42);
+          if(k.classList.contains('big')){k.style.opacity=t<tk?0:clamp(q*4);const z=q<=0?0.2:0.2+0.8*backS(q);k.style.transform=`scale(${z})`;k.style.filter=q<1?`drop-shadow(0 0 ${(1-q)*26}px rgba(255,220,225,.95))`:'none'}
+          else if(k.classList.contains('kw')){const d=q>0&&q<1?Math.sin(q*Math.PI*5)*(1-q)*9:0;k.style.transform=`translateX(${d}px) rotate(${d*0.4}deg)`}
+          else{const z=q>0&&q<1?1+0.16*Math.sin(q*Math.PI):1;k.style.transform=`scale(${z})`}}}  // C案：行ごとにその場でぼわっと浮かぶ（ぼかし＋フェード。AI v15「左から右ではなく、ぼわっと」で横移動をやめた）（各行はその行の最初の言葉に合わせて出る。1行ずつ最低0.3秒の時差＝LINE_GAP。story.py で CAP_ANIM='C'）
       else if(it.P){it.P.forEach((c,i)=>{const p=it.ct&&it.ct.length?clamp((t-it.ct[Math.min(i,it.ct.length-1)])/0.15):clamp((u-i*0.022)/0.18);c.style.opacity=clamp(p*2);c.style.transform=`translateY(${(1-back(p))*40}px) scale(${0.6+0.4*back(p)})`})}  // A案：1文字ずつ下から弾んで出る（0.022秒ずつずらす・1文字0.18秒。AI v11「テロップが遅い」で 0.035/0.22 から速く）
       else it.S.forEach((s,i)=>{const p=ease(clamp((u-i*0.08)/0.25));s.style.opacity=p;s.style.transform=`translateY(${(1-p)*16}px)`});
       if(it.vt&&it.C){it.C.forEach((c,i)=>{const p=clamp((u-0.08-i*0.06)/0.28);c.style.opacity=clamp(p*2);c.style.transform=`translateY(${(1-back(p))*-60}px)`})}
