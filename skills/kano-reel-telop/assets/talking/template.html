@@ -13,7 +13,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .jp .ln{display:block;white-space:nowrap}
 .jp .s{font-size:76px}
 .jp .L{font-size:160px;letter-spacing:-.02em;margin:4px 0 2px}
-.jp:not(.vt) .s{line-height:1.5}  /* 横書きの2行：強調の箱が上の行にかぶらないよう行間を空ける（AI v3） */
+.jp:not(.vt) .s,.jp.plain:not(.vt) .s{font-size:86px;line-height:1.5}  /* 横書きの字幕は全シーン同じ大きさ（AI v6「サイズを統一・ひと回り大きく」76/80→86）。長い行は縮めずに story.py で改行する（1行は全角10.5字分まで・強調は1.25字分で数える） */  /* 横書きの2行：強調の箱が上の行にかぶらないよう行間を空ける（AI v3） */
 .jp .kb{background:var(--acc,#E8336F);color:#fff;border-radius:12px;padding:10px 2px;margin:6px 0;text-shadow:none}  /* 小さい文字の中の強調語の箱（強調語を同じ列に入れて列を減らす） */
 /* 横書きの強調：枠なし・文字色＋ひと回り大きく（AI v5「枠が目立ちすぎる」→ D案）。強調・ポイント＝ローズコーラル、注意喚起＝黄色（kw） */
 .jp:not(.vt) .kb{background:none!important;color:#E7A7A9!important;padding:0;margin:0;border-radius:0;font-size:1.25em;text-shadow:0 3px 0 rgba(40,28,22,.3),0 8px 26px rgba(40,28,22,.55)}
@@ -146,7 +146,7 @@ function fit(){for(const it of items){if(it.kind!=='jp')continue;it.d.style.disp
     it.d.style.display='none';continue}
   if(it.d.classList.contains('head')){for(const ln of it.d.querySelectorAll('.ln:not(.num)')){const fs=parseFloat(getComputedStyle(ln).fontSize),n=Math.max(...ln.innerHTML.split(/<br\s*\/?>/).map(x=>[...x.replace(/<[^>]+>/g,'').replace(/\s/g,'')].length)),lim=Math.floor(880/n);if(lim<fs)ln.style.fontSize=lim+'px'}it.d.style.display='none';continue}  // 見出し：いちばん長い行の文字数で決める（中央寄せの箱では幅が測れない。2行の見出しは行ごとに数える）
   if(it.L&&it.L.querySelector('br')&&!it.d.classList.contains('mid'))it.L.style.fontSize='124px';
-  for(const ln of it.d.querySelectorAll('.ln')){let fs=parseFloat(getComputedStyle(ln).fontSize);while(ln.scrollWidth>920&&fs>30){fs-=4;ln.style.fontSize=fs+'px'}}
+  for(const ln of it.d.querySelectorAll('.ln')){let fs=parseFloat(getComputedStyle(ln).fontSize);while(ln.scrollWidth>920&&fs>30){fs-=4;ln.style.fontSize=fs+'px';ln.dataset.shrunk=1}}
   it.d.style.display='none'}measured=true}
 window.seek=t=>{
   if(!measured)fit();
