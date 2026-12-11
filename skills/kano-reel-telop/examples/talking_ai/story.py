@@ -20,7 +20,7 @@ CAPS = [
 (22.30,'j',f"{N30}分以上悩む<br>タイプだったんですが","","","n"),
 (24.60,'j',f"{AI}に相談する<br>ようになって","","","n"),
 (26.44,'j',f"その<br>{K(N30+'分が消えました', True)}","","","n"),
-(29.90,'j',f"もし私が今<br>{AI}時代に","","","n"),
+(30.04,'j',f"もし私が今<br>{AI}時代に","","","n"),
 (31.76,'j',f"{K('デザイン')}を<br>始めるなら","","","n"),
 (32.60,'j',f"この{K('3つ')}を<br>大事にします","","","n"),
 (34.50,'j',"01","作業ではなく<br>考える力を届ける","","n head"),
@@ -86,9 +86,9 @@ BROLL = [
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 2.98, 'to': 6.22, 'dark': 0.45},       # v3 今からデザインを学んでも遅いと思ってませんか → 悩む（口元に手）。マイナスを伝える
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 9.82, 'to': 14.30},                    # 言われた通りにやるだけの作業 → PC作業
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 7.5, 'from': 18.36, 'to': 22.26, 'dark': 0.45},      # v9 私もデザインで迷うと → 悩む（口元に手）
-    {'clip': B + '/illust_worry.mp4', 'ss': 0, 'from': 22.26, 'to': 24.60, 'dark': 0, 'plain': True},            # v9 30分以上悩むタイプ → 悩む女性のイラスト（別の動画に切り替え）
+    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0, 'from': 22.26, 'to': 24.60, 'dark': 0.3},     # v10 30分以上悩むタイプ → ソファでPCの画面をじっと見る（イラスト→実写のイメージ動画に）
     {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 24.60, 'to': 26.44},                    # v9 AIに相談するようになって → ソファでPC＋紅茶
-    {'clip': B + '/1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK.MOV', 'ss': 0, 'from': 26.44, 'to': 29.88, 'dark': 0.3},     # v9 その30分が消えました → 紅茶を注ぐ（空いた時間・別の動画に切り替え）
+    {'clip': B + '/1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK.MOV', 'ss': 0, 'from': 26.44, 'to': 30.04, 'dark': 0.3},     # v9 その30分が消えました → 紅茶を注ぐ（空いた時間・別の動画に切り替え）
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 38.16, 'to': 43.68, 'dark': 0.3},     # 誰に何をどう伝えるか（考える）→ ノートに書く（窓の中）
     {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0, 'from': 52.10, 'to': 55.67, 'dark': 0.3},                  # v2 本当に困っていることまでは聞き出せない → ソファでノートに書き込む（窓の中）
     {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': 79.61, 'to': 86.78, 'dark': 0.3},     # アイデア出しや考えをまとめるのに使えば → ソファでPC（窓の中）
