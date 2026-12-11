@@ -59,8 +59,13 @@ NOTES = [(None, 9.82, _PILL, 50, 1010)]   # 権威づけ：冒頭だけ胸元に
 BROLL = [
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 9.82, 'to': 14.30},                    # 言われた通りにやるだけの作業 → PC作業
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 18.36, 'to': 24.60, 'dark': 0.45},      # 迷うと眉間にシワを寄せて30分悩む → 悩む
+    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 24.60, 'to': 27.92},                    # v2 AIに相談して30分が消えた → ソファでPC＋紅茶（ひと息）
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 29.60, 'to': 32.60},                    # v2 もし私が今AI時代にデザインを始めるなら → ベランダで遠くを見つめる
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 38.16, 'to': 43.68, 'dark': 0.3},     # 誰に何をどう伝えるか（考える）→ ノートに書く（窓の中）
+    {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0, 'from': 52.10, 'to': 55.67, 'dark': 0.3},                  # v2 本当に困っていることまでは聞き出せない → ソファでノートに書き込む（窓の中）
     {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': 79.61, 'to': 86.63, 'dark': 0.3},     # アイデア出しや考えをまとめるのに使えば → ソファでPC（窓の中）
+    {'clip': B + '/1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK.MOV', 'ss': 0, 'from': 86.63, 'to': 95.50, 'dark': 0.3},       # v2 その分を考える時間に回せる → 紅茶を注ぐ（窓の中）
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 3.0, 'from': 98.22, 'to': 101.00},                 # v2 考える時間をくれる相棒 → PC作業（9.82 とは別の場面）
 ]
 BUBBLES = []
 SFX_SKIP = []
