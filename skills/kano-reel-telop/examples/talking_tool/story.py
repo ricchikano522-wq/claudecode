@@ -83,9 +83,15 @@ _PILL = '<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 
 NOTES = [(None, 11.59, _PILL, 50, 1010)]   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（副業と同じ。控えめに）
 BROLL = [
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 11.59, 'to': 15.69, 'dark': 0.45},   # 完璧にしようとすると準備が終わらない → 悩む
+    {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0, 'from': 18.91, 'to': 23.13},                              # v2 作りたいものから逆算して学ぶ → ソファでノートに書き込む
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 29.83, 'to': 34.55, 'dark': 0.3},     # いろいろ学んでも結局メインは1つ → PC作業（窓の中）
+    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0, 'from': 44.61, 'to': 46.39, 'dark': 0.3},     # v2 Canvaはいちばん手軽 → ソファでPC（窓の中）
+    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 53.29, 'to': 55.33, 'dark': 0.3},     # v2 無料から始められる → ソファでPC＋紅茶（窓の中）
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 58.03, 'to': 61.29, 'dark': 0.3},   # 作りたいものによって → ノートに書く（窓の中）
-    {'clip': B + '/1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM.MOV', 'ss': 0, 'from': 73.81, 'to': 77.25, 'dark': 0.3},     # 最初に学んだコーディング → 本を読む（窓の中）
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 3.0, 'from': 63.61, 'to': 66.67, 'dark': 0.3},   # v2 ウェブのデザインならFigma → PC作業（窓の中）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 9.8, 'from': 73.81, 'to': 77.25, 'dark': 0.3},   # v2 コーディングを1週間で挫折 → 額に手を当てて悩む（窓の中）※本の素材は漫画に見えるので外した
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 77.25, 'to': 79.47, 'dark': 0.3},     # v2 やらない道を選んだ → ベランダで遠くを見つめる（窓の中）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 6.5, 'from': 87.21, 'to': 90.39},                # v2 まずは作るものを1つ決めて → ノートに書く
 ]
 BUBBLES = []
 SFX_SKIP = []
