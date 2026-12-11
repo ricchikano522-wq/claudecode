@@ -118,6 +118,7 @@ for(const [a,b,pre,big,post,tone,bigAt] of T.jcaps){
   if(/\bhead\b/.test(tn)) h=`<div class="hwrap">${/^[0-9]{1,2}$/.test(pre)?h.replace('<span class="ln s">','<span class="ln s num">'):h}</div>`;
   const it=add(a,b,'jp '+tn+(plain?' plain':''),h); it.kind='jp';
   it.L=it.d.querySelector('.L'); it.S=[...it.d.querySelectorAll('.s')]; it.vt=it.d.classList.contains('vt'); if(it.vt&&it.L) it.C=split(it.L); it.bigAt=bigAt||a;
+  if(!it.vt&&!/\bhead\b/.test(tn)&&!/\bnopop\b/.test(tn)) it.P=it.S.flatMap(x=>split(x));  // 横書きは1文字ずつポンと弾む（AI v10 アニメーション案 A）
 }
 // 吹き出し [開始,終了,文,x,y,向き]
 for(const [a,b,txt,x,y,side] of (T.bubbles||[])){const it=add(a,b,'bub '+(side||'l'),txt);it.kind='bub';it.d.style.left=x+'px';it.d.style.top=y+'px';it.d.style.transformOrigin=(side==='r'?'85%':side==='sq'?'50%':'15%')+' 110%'}
@@ -158,7 +159,8 @@ window.seek=t=>{
     if(it.kind==='ovimg'){const q=clamp(u/0.3),z=back(q);it.d.style.opacity=clamp(q*1.5)*clamp((it.t1-t)/0.2);it.d.style.transform=`translateY(-50%) scale(${0.7+0.3*z})`;continue}
     if(it.kind==='spot'){const q=ease(clamp(u/0.3)*clamp((it.t1-t)/0.2));it.d.style.opacity=q;continue}
     if(it.kind==='jp'){
-      it.S.forEach((s,i)=>{const p=ease(clamp((u-i*0.08)/0.25));s.style.opacity=p;s.style.transform=`translateY(${(1-p)*16}px)`});
+      if(it.P){it.P.forEach((c,i)=>{const p=clamp((u-i*0.035)/0.22);c.style.opacity=clamp(p*2);c.style.transform=`translateY(${(1-back(p))*40}px) scale(${0.6+0.4*back(p)})`})}  // A案：1文字ずつ下から弾んで出る（0.035秒ずつずらす）
+      else it.S.forEach((s,i)=>{const p=ease(clamp((u-i*0.08)/0.25));s.style.opacity=p;s.style.transform=`translateY(${(1-p)*16}px)`});
       if(it.vt&&it.C){it.C.forEach((c,i)=>{const p=clamp((u-0.08-i*0.06)/0.28);c.style.opacity=clamp(p*2);c.style.transform=`translateY(${(1-back(p))*-60}px)`})}
       else if(it.L){const p=clamp((t-it.bigAt-0.04)/0.32);it.L.style.opacity=clamp(p*3);it.L.style.transform=`scale(${0.72+0.28*back(p)})`}
     }else if(it.kind==='bub'){const p=clamp(u/0.3),o=ease(clamp((t-(it.t1-0.2))/0.2));it.d.style.opacity=clamp(p*3)*(1-o);it.d.style.transform=`scale(${0.6+0.4*back(p)})`}
