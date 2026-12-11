@@ -6,7 +6,7 @@
 cut.json の例は examples/talking_shusei/cut.json。
   src      : 元動画（1080x1920・30fps 前提）
   ranges   : 使う区間 [[開始秒, 終了秒], ...]（元動画の秒）。言い直し・噛み・カット指示の部分はここから外す
-             3つ目に [開始, 終了, "A"] / "B" / "AB" を書くと、その端は無音で詰めずに指定秒のまま使う
+             3つ目に [開始, 終了, "A"] / "B" / "AB" を書くと、その端は無音で詰めずに指定秒のまま使う（"L" を足すと区間内の間を緩めに残す）
              （語頭の小さい子音や、語の途中で切りたい時）
   pause_after : 言い切りの間 [{"at": 元の秒, "sec": 0.15}]。次の言葉とくっついて切れて聞こえる所に、止めたコマ＋無音を挟む
   seg_fix  : 自動で切った後の細かい直し [{"seg": 直したい区間の開始秒(segs.json の値), "start"/"end": 新しい秒}]
@@ -27,6 +27,7 @@ import json, os, subprocess, sys, wave
 import numpy as np
 
 TH, PAD, EDGE, MAXSIL, HOP, F = -50, 0.012, 0.08, 0.12, 0.025, 1 / 30  # 句読点の間は約0.025秒（「句読点の無音が目立つ」と5回言われて詰めた。ちいかわ v8 で 0.04→0.025）
+LPAD = 0.07  # 3つ目に "L" を含む区間は句読点の間を約0.14秒残す（AI v7「その30分が消えました…がカットされ過ぎて不自然」）
 SPAD, SHORT = 0.02, 0.05  # 0.05〜0.12秒の短い無音（多くは小さい「っ」の詰まり）は約0.04秒までしか詰めない。0.025秒まで詰めると「もっと」が「もと」に聞こえた
 
 cfg = json.load(open(sys.argv[1]))
@@ -62,7 +63,7 @@ for r in cfg['ranges']:
             e = j
             while e < len(q) and q[e]: e += 1
             s0, e0 = a2 + j * HOP, a2 + e * HOP
-            pad = PAD if e0 - s0 > MAXSIL else SPAD if e0 - s0 > SHORT else None
+            pad = min(LPAD, (e0 - s0) / 2) if 'L' in fix and e0 - s0 > MAXSIL else PAD if e0 - s0 > MAXSIL else SPAD if e0 - s0 > SHORT else None
             if pad is not None and j > 0 and e < len(q):
                 segs.append([cur, s0 + pad]); cur = e0 - pad
             j = e
