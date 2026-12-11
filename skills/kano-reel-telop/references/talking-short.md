@@ -94,6 +94,7 @@ SPEED_FROM = [(特典案内の元の秒, 1.18)]   # compose.py の倍速は 1.16
     | キッチンの手元（カップ） | `1f46ciET-3H9caN9rwD5E9mABpF7HMet8` | 9.0秒 |
     | ケトルを持って歩く | `1ichNK_5WPbWk9-AwV-o2OaRpiLKwvu3O` | 1.4秒 |
     | ベランダの椅子と植物（人なし・回転メタデータあり） | `1c7TmVZLb3BzoAdl_VnPWybyKmun_iSgg` | 2.2秒 |
+    | ホテルのベッドに座ってスマホを見る（黒い服。本人がチャットで送った素材。ファイル名は upload_advice_notebook.MOV だが**ノートではない**。7本で一度に使ったので使いすぎに注意） | 作業フォルダの broll/upload_advice_notebook.MOV | 約5秒 |
   - 選ぶ時は各素材の1コマを並べた一覧を作り、言葉の内容に合うものを選ぶ
   - **同じ素材ばかりにならないよう、examples/*/story.py での使用回数を数えてから選ぶ**（`grep -l <ID> examples/*/story.py | wc -l`）。机でPC作業・悩む・ノートに書くは使いすぎ（成長 v9 で指摘）。冒頭は特に使用回数の少ない素材で
   - 本人がチャットで動画を送ってくれた時は、それを優先して使う（作業フォルダの broll/ にコピー。可変フレームレートでも compose.py が30fpsにそろえる）
