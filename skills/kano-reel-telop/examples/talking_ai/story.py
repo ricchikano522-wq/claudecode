@@ -5,67 +5,86 @@ def K(w): return f"<span class='kb'>{w}</span>"
 AI = "<span class='tcy'>AI</span>"
 N30 = "<span class='tcy'>30</span>"
 CAPS = [
-(0.56,'j',f"{AI}でデザインが<br>{K('作れる時代')}に","","","n vt vtr"),
-(2.98,'j',f"今からデザインを学んでも<br>{K('遅い')}と思ってませんか？","","","n vt vtr"),
-(6.22,'j',f"実は{AI}が広がるほど<br>{K('求められるデザイナー')}がいる","","","n vt vtr"),
-(9.82,'j',f"確かに{K('言われた通り')}に<br>やるだけの作業は","","","n vt vtr"),
-(12.54,'j',f"{AI}に<br>{K('置き換わり始めて')}います","","","n vt vtr"),
-(14.30,'j',f"でも{AI}は使う人がいて<br>{K('初めて力を発揮')}します","","","n vt vtr"),
-(18.36,'j',f"私もデザインで迷うと<br>{K('眉間にシワ')}を寄せて","","","n vt vtr"),
-(21.42,'j',f"{N30}分以上<br>悩むタイプだったんですが","","","n vt vtr"),
-(24.60,'j',f"{AI}に相談するようになって<br>その{K(N30+'分が消えました')}","","","n vt vtr"),
-(27.92,'j',f"{K('眉間のシワ')}も<br>消えました","","","n vt vtr"),
-(29.60,'j',f"もし私が今{AI}時代に<br>{K('デザイン')}を始めるなら","","","n vt vtr"),
-(32.60,'j',f"この{K('3つ')}を<br>大事にします","","","n vt vtr"),
-(34.50,'j',"01","作業ではなく考える力を届ける","","n head"),
+(0.56,'j',f"{AI}でデザインが<br>{K('作れる時代')}に","","","n"),
+(2.98,'j',f"今からデザインを学んでも<br>{K('遅い')}と思ってませんか？","","","c"),
+(6.22,'j',f"実は{AI}が広がるほど<br>{K('求められるデザイナー')}がいる","","","n"),
+(9.82,'j',f"確かに{K('言われた通り')}に<br>やるだけの作業は","","","n"),
+(12.54,'j',f"{AI}に<br>{K('置き換わり始めて')}います","","","n"),
+(14.30,'j',f"でも{AI}は使う人がいて<br>{K('初めて力を発揮')}します","","","n"),
+(18.36,'j',f"私もデザインで迷うと<br>{K('眉間にシワ')}を寄せて","","","n"),
+(22.56,'j',f"{N30}分以上<br>悩むタイプだったんですが","","","n"),
+(24.60,'j',f"{AI}に相談するようになって<br>その{K(N30+'分が消えました')}","","","n"),
+(29.90,'j',f"もし私が今{AI}時代に<br>{K('デザイン')}を始めるなら","","","n"),
+(32.60,'j',f"この{K('3つ')}を<br>大事にします","","","n"),
+(34.50,'j',"01","作業ではなく<br>考える力を届ける","","n head"),
 (38.16,'s',"<em>誰に・何を・どう</em>伝えるか",""),
 (40.10,'s',"ここを考えられる人は<br>AIがあっても<em>選ばれ続けます</em>",""),
-(43.68,'j',"02","お客様の課題を知る","","n head"),
+(43.68,'j',"02","お客様の<br>課題を知る","","n head"),
 (52.10,'s',"AIは<em>本当に困っていること</em>までは<br>聞き出してくれません",""),
 (55.67,'s',"<em>直接話を聞ける</em>のは<br>人だからこそなんです",""),
-(58.87,'j',"03","AIを道具として使いこなす","","n head"),
+(58.87,'j',"03","AIを道具として<br>使いこなす","","n head"),
 (78.28,'s',"AIを<em>怖がる</em>より",""),
 (79.61,'s',"<em>アイデア出し</em>や<br><em>自分の考えをまとめる</em>のに使えば",""),
 (86.63,'s',"その分を<em>考える時間</em>に<br>回せるようになります",""),
-(95.50,'j',f"{AI}はデザイナーの<br>仕事を{K('奪うもの')}ではなく","","","n vt vtr"),
-(98.22,'j',f"考える時間をくれる<br>{K('相棒')}でもあります","","","n vt vtr"),
-(101.00,'j',f"最高の<br>{K('パートナー')}です","","","n vt vtr"),
-(103.08,'j',f"今から{AI}を<br>{K('学び始めれば')}","","","n vt vtr"),
-(110.78,'j',f"{AI}と協業して<br>{K('新しいデザインの価値')}を","","","n vt vtr"),
-(113.84,'j',"生み出すことも<br>できます","","","n vt vtr"),
+(95.50,'j',f"{AI}はデザイナーの<br>仕事を{K('奪うもの')}ではなく","","","n"),
+(101.10,'j',f"最高の<br>{K('パートナー')}です","","","n"),
 ]
+
+# v3：図解にはアイコンを添える（線のアイコン・ローズ色）
+_SV = '<svg viewBox="0 0 48 48" width="{w}" height="{w}" fill="none" stroke="{c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 6px">{p}</svg>'
+_IP = {
+ 'person': '<circle cx="24" cy="16" r="8"/><path d="M8 42c2-9 9-14 16-14s14 5 16 14"/>',
+ 'doc': '<path d="M12 6h17l9 9v27H12z"/><path d="M29 6v9h9"/><path d="M18 24h14M18 31h14M18 38h9"/>',
+ 'mega': '<path d="M8 20v8h7l14 9V11L15 20z"/><path d="M35 17c3 2 3 12 0 14"/><path d="M39 13c5 4 5 18 0 22"/>',
+ 'robot': '<rect x="9" y="14" width="30" height="24" rx="6"/><path d="M24 6v8"/><circle cx="24" cy="5" r="2"/><circle cx="18" cy="25" r="2.5"/><circle cx="30" cy="25" r="2.5"/><path d="M18 32h12"/>',
+ 'talk': '<path d="M6 10h22v14H16l-6 5v-5H6z"/><path d="M32 20h10v14h-4v5l-6-5h-8v-6"/>',
+ 'bulb': '<path d="M24 6a12 12 0 0 0-7 22c1 1 2 3 2 5h10c0-2 1-4 2-5A12 12 0 0 0 24 6z"/><path d="M19 38h10M21 43h6"/>',
+ 'memo': '<rect x="10" y="7" width="24" height="34" rx="3"/><path d="M16 16h12M16 23h12M16 30h7"/><path d="M38 14l4 4-12 16-5 1 1-5z"/>',
+ 'clock': '<circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/>',
+}
+def IC(k, w=84, c='#BA685C'): return _SV.format(w=w, c=c, p=_IP[k])
+def ICi(k, w=34, c='#BA685C'): return f'<span style="display:inline-block;vertical-align:-7px;margin-right:6px">{_SV.format(w=w, c=c, p=_IP[k]).replace("margin:0 auto 6px","margin:0")}</span>'
 _chip = '<div data-t="{}" style="flex:1;background:#fff;border:3px solid #CFC4B8;border-radius:22px;padding:18px 0 20px;text-align:center;font-size:48px;font-weight:800">{}</div>'
+_cmp_box = 'flex:1;background:#fff;border:3px solid {c};border-radius:22px;padding:16px 8px 18px;text-align:center'
+def _cmp(tm, c, ic, mk, who, body):
+    return (f'<div data-t="{tm}" style="{_cmp_box.format(c=c)}">'
+            f'<div style="display:flex;align-items:center;justify-content:center;gap:10px">{IC(ic, 96, c)}'
+            f'<span style="font-size:58px;font-weight:900;color:{c};line-height:1">{mk}</span></div>'
+            f'<div style="font-size:34px;font-weight:800;color:#9A8A7A;margin-top:4px">{who}</div>'
+            f'<div style="font-size:42px;font-weight:800;line-height:1.35;margin-top:4px">{body}</div></div>')
 def CARDS(t, nextj, lab, DUR):
     return [
     # 01 考える力：誰に・何を・どう伝えるか
     [t(38.16), nextj(38.16), lab('POINT 01') + '<div class="hd">作業ではなく<em>考える力</em></div>'
      + '<div style="display:flex;gap:16px">'
-     + _chip.format(t(38.16), '誰に') + _chip.format(t(38.76), '何を') + _chip.format(t(39.14), 'どう伝える')
+     + _chip.format(t(38.16), IC('person') + '誰に') + _chip.format(t(38.76), IC('doc') + '何を') + _chip.format(t(39.14), IC('mega') + 'どう伝える')
      + '</div>'
      + f'<div class="note" data-t="{t(40.10)}">→ AIがあっても <span class="k">選ばれ続ける</span></div>'],
     # 02 お客様の課題を知る
     [t(52.10), nextj(52.10), lab('POINT 02') + '<div class="hd">お客様の<em>課題</em>を知る</div>'
-     + f'<div class="row" data-t="{t(52.10)}"><div class="mk c">×</div><div class="tag">AIは <span class="k">本当の困りごと</span> を聞き出せない</div></div>'
-     + f'<div class="row" data-t="{t(55.67)}"><div class="mk">○</div><div class="tag">人は <span class="k">直接話を聞ける</span></div></div>'],
+     + '<div style="display:flex;gap:16px">'
+     + _cmp(t(52.10), '#9AA8B4', 'robot', '×', 'AIは', '本当の困りごとを<br>聞き出せない')
+     + _cmp(t(55.67), '#BA685C', 'talk', '○', '人は', '直接話を<br>聞ける')
+     + '</div>'],
     # 03 AIは道具として使う
     [t(78.28), nextj(78.28), lab('POINT 03') + '<div class="hd">AIは<em>道具</em>として使う</div>'
      + '<div style="display:flex;gap:16px">'
-     + _chip.format(t(79.61), 'アイデア出し') + _chip.format(t(80.57), '考えをまとめる')
+     + _chip.format(t(79.61), IC('bulb') + 'アイデア出し') + _chip.format(t(80.57), IC('memo') + '考えをまとめる')
      + '</div>'
-     + f'<div class="note" data-t="{t(86.63)}">→ その分を <span class="k">考える時間</span> に</div>'],
+     + f'<div class="note" data-t="{t(86.63)}">{ICi("clock", 32)}その分を <span class="k">考える時間</span> に</div>'],
     ]
 _PILL = '<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">在宅歴6年</div>'
-NOTES = [(None, 9.82, _PILL, 50, 1010)]   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（控えめに）
+NOTES = []   # v3：「在宅歴6年」は外す   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（控えめに）
 BROLL = [
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 2.98, 'to': 6.22, 'dark': 0.45},       # v3 今からデザインを学んでも遅いと思ってませんか → 悩む（口元に手）。マイナスを伝える
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 9.82, 'to': 14.30},                    # 言われた通りにやるだけの作業 → PC作業
-    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 18.36, 'to': 24.60, 'dark': 0.45},      # 迷うと眉間にシワを寄せて30分悩む → 悩む
-    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 24.60, 'to': 27.92},                    # v2 AIに相談して30分が消えた → ソファでPC＋紅茶（ひと息）
-    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 29.60, 'to': 32.60},                    # v2 もし私が今AI時代にデザインを始めるなら → ベランダで遠くを見つめる
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 7.5, 'from': 18.36, 'to': 24.60, 'dark': 0.45},      # 迷うと眉間にシワを寄せて30分悩む → 悩む
+    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 24.60, 'to': 29.90},                    # v2 AIに相談して30分が消えた → ソファでPC＋紅茶（ひと息）
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 29.90, 'to': 32.60},                    # v2 もし私が今AI時代にデザインを始めるなら → ベランダで遠くを見つめる
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 38.16, 'to': 43.68, 'dark': 0.3},     # 誰に何をどう伝えるか（考える）→ ノートに書く（窓の中）
     {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0, 'from': 52.10, 'to': 55.67, 'dark': 0.3},                  # v2 本当に困っていることまでは聞き出せない → ソファでノートに書き込む（窓の中）
     {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': 79.61, 'to': 86.63, 'dark': 0.3},     # アイデア出しや考えをまとめるのに使えば → ソファでPC（窓の中）
-    {'clip': B + '/1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK.MOV', 'ss': 0, 'from': 86.63, 'to': 95.50, 'dark': 0.3},       # v2 その分を考える時間に回せる → 紅茶を注ぐ（窓の中）
-    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 3.0, 'from': 98.22, 'to': 101.00},                 # v2 考える時間をくれる相棒 → PC作業（9.82 とは別の場面）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 6.0, 'from': 86.63, 'to': 95.50, 'dark': 0.3},     # v3 その分を考える時間に回せる → ノートにメモ（窓の中）
 ]
 BUBBLES = []
 SFX_SKIP = []
