@@ -71,12 +71,18 @@ def CARDS(t, nextj, lab, DUR):
      + f'<div class="row" data-t="{t(107.52)}"><div class="mk">✓</div><div class="tag">未経験から<span class="k">半年</span>で フリーランスに</div></div>'],
     ]
 _PILL = '<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">在宅歴6年</div>'
-NOTES = [(None, 10.06, _PILL, 50, 1010)]   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（控えめに）
-BROLL = [
+NOTES = [(None, 5.10, _PILL, 50, 1010)]   # v2：5.10 からイメージ動画を入れるので札はそこまで   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（控えめに）
+BROLL = [   # v2：顔のままが10秒以上続かないように（成長 v6 のルール）。本を読む素材は使わない
+    {'clip': B + '/1YxKpli69wrJ437uYjTA8Vc9cJ-X-zfMz.MOV', 'ss': 0, 'from': 5.10, 'to': 7.66},                    # そんな方にこそセンスと技術を → キッチンで飲み物を用意（平日の暮らし）
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 15.52, 'to': 19.56, 'dark': 0.3},   # 知識量×経験値 → ノートに書く（窓の中）
-    {'clip': B + '/1ia-VXBkT3P17Vk-KEsLIXFKgtwbK8lxM.MOV', 'ss': 0, 'from': 42.72, 'to': 47.32, 'dark': 0.3},     # なるほどデザインで基礎を学ぶ → 本を読む（窓の中）
-    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 63.80, 'to': 69.35, 'dark': 0.45},    # 終電で帰って夜中の2時から3時まで → PC作業（窓の中・暗め。素材が6.5秒なので2本に分ける）
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 6.0, 'from': 25.18, 'to': 28.78, 'dark': 0.45},  # 何から始めればいいのかも分からない → PCの前で悩む（窓の中）
+    {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 31.00, 'to': 34.48, 'dark': 0.3},     # レイアウトの4法則を使って → ソファでPC（窓の中）
+    {'clip': B + '/upload_advice_notebook.MOV', 'ss': 0, 'from': 42.72, 'to': 47.32, 'dark': 0.3},                # なるほどデザインでサクッと基礎を学ぶ → ベッドでスマホを見る（本人素材 5.3秒・窓の中）
+    {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 6.5, 'from': 50.94, 'to': 53.28, 'dark': 0.3},   # 最初は量をこなす → ノートに書く（別の場面・窓の中）
+    {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 63.80, 'to': 69.35, 'dark': 0.45},    # 終電で帰って夜中の2時から3時まで → PC作業（窓の中・暗め）
     {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0.3, 'from': 69.35, 'to': 73.6, 'dark': 0.45},   # ツールをひたすら触っている時期 → ソファでPC（窓の中・暗め）
+    {'clip': B + '/1vyMDFRU0kj6qd5wSQv5qYyeBijNjWNR1.MOV', 'ss': 0, 'from': 100.84, 'to': 107.52, 'dark': 0.3},   # 会社員から3ヶ月で単価15万 → ベランダで遠くを見つめる（窓の中）
+    {'clip': B + '/1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK.MOV', 'ss': 0, 'from': 107.52, 'to': 114.76, 'dark': 0.3},   # 未経験から半年でフリーランスに → 紅茶を注ぐ（自由な働き方・窓の中）
 ]
 BUBBLES = []
 SFX_SKIP = []
