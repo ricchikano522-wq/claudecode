@@ -13,6 +13,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .jp .ln{display:block;white-space:nowrap}
 .jp .s{font-size:76px}
 .jp .L{font-size:160px;letter-spacing:-.02em;margin:4px 0 2px}
+.jp:not(.vt) .s{line-height:1.5}  /* 横書きの2行：強調の箱が上の行にかぶらないよう行間を空ける（AI v3） */
 .jp .kb{background:var(--acc,#E8336F);color:#fff;border-radius:12px;padding:10px 2px;margin:6px 0;text-shadow:none}  /* 小さい文字の中の強調語の箱（強調語を同じ列に入れて列を減らす） */
 .jp.mid.mc .L{font-family:'Shippori Mincho B1',serif;font-weight:800;color:#fff!important;letter-spacing:.06em}  /* 深刻さを伝える白い明朝 */
 .jp.mid{top:430px} .jp.mid .L{font-size:165px;line-height:1.12;letter-spacing:.02em}  /* 中央上に大きく（インパクトを出す一言） */
