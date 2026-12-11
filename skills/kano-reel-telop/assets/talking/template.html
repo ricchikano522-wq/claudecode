@@ -118,7 +118,7 @@ for(const [a,b,pre,big,post,tone,bigAt,ct] of T.jcaps){
   if(/\bhead\b/.test(tn)) h=`<div class="hwrap">${/^[0-9]{1,2}$/.test(pre)?h.replace('<span class="ln s">','<span class="ln s num">'):h}</div>`;
   const it=add(a,b,'jp '+tn+(plain?' plain':''),h); it.kind='jp';
   it.L=it.d.querySelector('.L'); it.S=[...it.d.querySelectorAll('.s')]; it.vt=it.d.classList.contains('vt'); if(it.vt&&it.L) it.C=split(it.L); it.bigAt=bigAt||a;
-  if(!it.vt&&!/\bhead\b/.test(tn)&&!/\bnopop\b/.test(tn)) it.P=it.S.flatMap(x=>split(x)); it.ct=ct;  // 横書きは1文字ずつポンと弾む（AI v10 アニメーション案 A）
+  if(!it.vt&&!/\bhead\b/.test(tn)&&!/\bnopop\b/.test(tn)) {const pl=it.S.map(x=>split(x));it.P=pl.flat();let k=0;it.L0=pl.map(x=>{const v=k;k+=x.length;return v})} it.ct=ct;  // 横書きは1文字ずつポンと弾む（AI v10 アニメーション案 A）
 }
 // 吹き出し [開始,終了,文,x,y,向き]
 for(const [a,b,txt,x,y,side] of (T.bubbles||[])){const it=add(a,b,'bub '+(side||'l'),txt);it.kind='bub';it.d.style.left=x+'px';it.d.style.top=y+'px';it.d.style.transformOrigin=(side==='r'?'85%':side==='sq'?'50%':'15%')+' 110%'}
@@ -159,7 +159,8 @@ window.seek=t=>{
     if(it.kind==='ovimg'){const q=clamp(u/0.3),z=back(q);it.d.style.opacity=clamp(q*1.5)*clamp((it.t1-t)/0.2);it.d.style.transform=`translateY(-50%) scale(${0.7+0.3*z})`;continue}
     if(it.kind==='spot'){const q=ease(clamp(u/0.3)*clamp((it.t1-t)/0.2));it.d.style.opacity=q;continue}
     if(it.kind==='jp'){
-      if(it.P){it.P.forEach((c,i)=>{const p=it.ct&&it.ct.length?clamp((t-it.ct[Math.min(i,it.ct.length-1)])/0.15):clamp((u-i*0.022)/0.18);c.style.opacity=clamp(p*2);c.style.transform=`translateY(${(1-back(p))*40}px) scale(${0.6+0.4*back(p)})`})}  // A案：1文字ずつ下から弾んで出る（0.022秒ずつずらす・1文字0.18秒。AI v11「テロップが遅い」で 0.035/0.22 から速く）
+      if(it.P&&T.anim==='C'){it.S.forEach((l,i)=>{const t0=it.ct&&it.ct.length?it.ct[Math.min(it.L0[i],it.ct.length-1)]:it.t0+i*0.12;const p=ease(clamp((t-t0)/0.4));l.style.opacity=p;l.style.transform=`translateX(${(1-p)*-80}px)`;l.style.filter=p<1?`blur(${(1-p)*10}px)`:'none'})}  // C案：行ごとに左からスッと＋ぼかしが取れる（各行はその行の最初の言葉に合わせて出る。story.py で CAP_ANIM='C'）
+      else if(it.P){it.P.forEach((c,i)=>{const p=it.ct&&it.ct.length?clamp((t-it.ct[Math.min(i,it.ct.length-1)])/0.15):clamp((u-i*0.022)/0.18);c.style.opacity=clamp(p*2);c.style.transform=`translateY(${(1-back(p))*40}px) scale(${0.6+0.4*back(p)})`})}  // A案：1文字ずつ下から弾んで出る（0.022秒ずつずらす・1文字0.18秒。AI v11「テロップが遅い」で 0.035/0.22 から速く）
       else it.S.forEach((s,i)=>{const p=ease(clamp((u-i*0.08)/0.25));s.style.opacity=p;s.style.transform=`translateY(${(1-p)*16}px)`});
       if(it.vt&&it.C){it.C.forEach((c,i)=>{const p=clamp((u-0.08-i*0.06)/0.28);c.style.opacity=clamp(p*2);c.style.transform=`translateY(${(1-back(p))*-60}px)`})}
       else if(it.L){const p=clamp((t-it.bigAt-0.04)/0.32);it.L.style.opacity=clamp(p*3);it.L.style.transform=`scale(${0.72+0.28*back(p)})`}
