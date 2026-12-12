@@ -98,3 +98,5 @@ BUBBLES = []
 SFX_SKIP = []
 SFX_EXTRA = []
 VT_SCALE = 1.3; VT_L_MAX = 110; VT_L_ADJ = -3; VT_MX = 1000
+
+CAP_ANIM = 'C'  # 横書き字幕のアニメーションを C 案（行ごとに左からスッと＋ぼかし）に

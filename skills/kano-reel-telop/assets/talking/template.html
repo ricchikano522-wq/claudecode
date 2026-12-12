@@ -162,13 +162,13 @@ window.seek=t=>{
     if(it.kind==='ovimg'){const q=clamp(u/0.3),z=back(q);it.d.style.opacity=clamp(q*1.5)*clamp((it.t1-t)/0.2);it.d.style.transform=`translateY(-50%) scale(${0.7+0.3*z})`;continue}
     if(it.kind==='spot'){const q=ease(clamp(u/0.3)*clamp((it.t1-t)/0.2));it.d.style.opacity=q;continue}
     if(it.kind==='jp'){
-      if(it.P&&T.anim==='C'){let pt=-1e9;it.S.forEach((l,i)=>{const t0=pt=Math.max(it.ct&&it.ct.length?it.ct[Math.min(it.L0[i],it.ct.length-1)]:it.t0,pt+(T.linegap||0.3));const p=ease(clamp((t-t0)/0.45));l.style.opacity=p;l.style.transform='none';l.style.filter=p<1?`blur(${(1-p)*14}px)`:'none'});
+      if(it.P&&T.anim==='C'){let pt=-1e9;it.S.forEach((l,i)=>{const t0=T.linegap?(pt=Math.max(it.ct&&it.ct.length?it.ct[Math.min(it.L0[i],it.ct.length-1)]:it.t0,pt+T.linegap)):it.t0;const p=ease(clamp((t-t0)/0.45));l.style.opacity=p;l.style.transform='none';l.style.filter=p<1?`blur(${(1-p)*14}px)`:'none'});
         // 強調語に変化をつける（AI v16「淡々と表示されるだけ。要点はボーンと大きく」）：要点（big）＝言った瞬間にボーンと飛び出す／強調＝ぷくっと弾む／注意（kw）＝ぶるっと揺れる
         if(!it.K){it.K=[...it.d.querySelectorAll('.kb')].map(k=>({k,i:Math.max(0,it.P.indexOf(k.querySelector('.ch')))}))}
-        for(const {k,i} of it.K){const tk=it.ct&&it.ct.length?it.ct[Math.min(i,it.ct.length-1)]:it.t0+0.2;const q=clamp((t-tk)/0.42);
+        for(const {k,i} of it.K){const tk=T.linegap&&it.ct&&it.ct.length?it.ct[Math.min(i,it.ct.length-1)]:it.t0+0.12;const q=clamp((t-tk)/0.42);
           if(k.classList.contains('big')){k.style.opacity=t<tk?0:clamp(q*4);const z=q<=0?0.2:0.2+0.8*backS(q);k.style.transform=`scale(${z})`;k.style.filter=q<1?`drop-shadow(0 0 ${(1-q)*26}px rgba(255,220,225,.95))`:'none'}
           else if(k.classList.contains('kw')){const d=q>0&&q<1?Math.sin(q*Math.PI*5)*(1-q)*9:0;k.style.transform=`translateX(${d}px) rotate(${d*0.4}deg)`}
-          else{const z=q>0&&q<1?1+0.16*Math.sin(q*Math.PI):1;k.style.transform=`scale(${z})`}}}  // C案：行ごとにその場でぼわっと浮かぶ（ぼかし＋フェード。AI v15「左から右ではなく、ぼわっと」で横移動をやめた）（各行はその行の最初の言葉に合わせて出る。1行ずつ最低0.3秒の時差＝LINE_GAP。story.py で CAP_ANIM='C'）
+          else{const z=q>0&&q<1?1+0.16*Math.sin(q*Math.PI):1;k.style.transform=`scale(${z})`}}}  // C案：行ごとにその場でぼわっと浮かぶ（ぼかし＋フェード。AI v15「左から右ではなく、ぼわっと」で横移動をやめた）（シーンの全行を同時に出す＝AI v17。story.py で LINE_GAP を置いた時だけ1行ずつ時差。CAP_ANIM='C'）
       else if(it.P){it.P.forEach((c,i)=>{const p=it.ct&&it.ct.length?clamp((t-it.ct[Math.min(i,it.ct.length-1)])/0.15):clamp((u-i*0.022)/0.18);c.style.opacity=clamp(p*2);c.style.transform=`translateY(${(1-back(p))*40}px) scale(${0.6+0.4*back(p)})`})}  // A案：1文字ずつ下から弾んで出る（0.022秒ずつずらす・1文字0.18秒。AI v11「テロップが遅い」で 0.035/0.22 から速く）
       else it.S.forEach((s,i)=>{const p=ease(clamp((u-i*0.08)/0.25));s.style.opacity=p;s.style.transform=`translateY(${(1-p)*16}px)`});
       if(it.vt&&it.C){it.C.forEach((c,i)=>{const p=clamp((u-0.08-i*0.06)/0.28);c.style.opacity=clamp(p*2);c.style.transform=`translateY(${(1-back(p))*-60}px)`})}
