@@ -117,9 +117,15 @@ for a, b, _ in sorted(cards):
 open(W + '/enable.txt', 'w').write('+'.join(f'between(t,{a},{b + 0.03})' for a, b in mg) or '0')
 
 ins = {'broll': [], 'zoom': []}
+# イメージ動画の切り替わりを字幕・図解の切り替わりにそろえる（AI v19「画面の切り替わり時に別の動画が一瞬出てくる」）
+# 字幕は声より早め（JLAG）、イメージ動画は声の後（LAG）に合わせていたので、0.1〜0.2秒ずれて前の動画が2〜4コマ残っていた
+EDGES = sorted(set([c[0] for c in jc] + [c[0] for c in cards] + [c[1] for c in cards]))
+def snap(x):
+    near = [e for e in EDGES if abs(e - x) <= 0.3]
+    return min(near, key=lambda e: abs(e - x)) if near else x
 for b in story.get('BROLL', []):
-    ins['broll'].append({'clip': b['clip'], 'ss': b.get('ss', 0), 'start': 0 if b['from'] is None else t(b['from']),  # None＝動画の1コマ目から（冒頭に元の映像が一瞬映らない）
-                          'end': t(b['to']), 'dark': b.get('dark', 0.6), 'heavy': b.get('heavy', False), 'plain': b.get('plain', False)})
+    ins['broll'].append({'clip': b['clip'], 'ss': b.get('ss', 0), 'start': 0 if b['from'] is None else snap(t(b['from'])),  # None＝動画の1コマ目から（冒頭に元の映像が一瞬映らない）
+                          'end': snap(t(b['to'])), 'dark': b.get('dark', 0.6), 'heavy': b.get('heavy', False), 'plain': b.get('plain', False)})
 for z in story.get('ZOOM', []):
     ins['zoom'].append({'start': t(z['from']), 'end': t(z['to']), 'scale': z.get('scale', 1.15), 'y': z.get('y', 0.3), 'x': z.get('x', 0.5)})
 json.dump(ins, open(W + '/inserts.json', 'w'), ensure_ascii=False, indent=1)
