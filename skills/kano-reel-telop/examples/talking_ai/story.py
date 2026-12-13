@@ -6,16 +6,11 @@ def KW(w, big=False): return f"<span class='kb kw{' big' if big else ''}'>{w}</s
 AI = "<span class='tcy'>AI</span>"
 N30 = "<span class='tcy'>30</span>"
 CAPS = [
-(0.56,'j',f"{AI}でデザインが<br>{K('作れる時代')}に","","","n"),
-(2.98,'j',f"今からデザインを<br>学んでも","","","c"),
-(4.78,'j',f"{KW('遅い')}と<br>思ってませんか？","","","c"),
 (6.22,'j',f"実は{AI}が<br>広がるほど","","","n"),
 (7.70,'j',f"{K('求められる', True)}<br>{K('デザイナー', True)}がいる","","","n"),
 (9.82,'j',f"確かに<br>{KW('言われた通り')}に","","","n"),
 (11.50,'j',f"やるだけの<br>作業は","","","n"),
 (12.54,'j',f"{AI}に{KW('置き換わり')}<br>始めています","","","n"),
-(14.30,'j',f"でも{AI}は<br>使う人がいて","","","n"),
-(16.84,'j',f"{K('初めて力を発揮')}<br>します","","","n"),
 (18.36,'j',f"私もデザインで<br>迷うと","","","n"),
 (22.30,'j',f"{N30}分以上悩む<br>タイプだったんですが","","","n"),
 (24.60,'j',f"{AI}に相談する<br>ようになって","","","n"),
@@ -80,10 +75,9 @@ def CARDS(t, nextj, lab, DUR):
      + '</div>'
      + f'<div class="note" data-t="{t(86.78)}">{ICi("clock", 32)}その分を <span class="k">考える時間</span> に</div>'],
     ]
-_PILL = '<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">在宅歴6年</div>'
-NOTES = []   # v3：「在宅歴6年」は外す   # 権威づけ：冒頭だけ胸元に「在宅歴6年」（控えめに）
+_PILL = '<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">デザイン歴6年</div>'
+NOTES = [(None, 9.82, _PILL, 50, 1010)]   # v22：肩書きとして冒頭の顔の間だけ胸元に「デザイン歴6年」（最初のイメージ動画まで）
 BROLL = [
-    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 0, 'from': 2.98, 'to': 6.22, 'dark': 0.45},       # v3 今からデザインを学んでも遅いと思ってませんか → 悩む（口元に手）。マイナスを伝える
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 9.82, 'to': 14.30},                    # 言われた通りにやるだけの作業 → PC作業
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 7.5, 'from': 18.36, 'to': 22.26, 'dark': 0.45},      # v9 私もデザインで迷うと → 悩む（口元に手）
     {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0, 'from': 22.26, 'to': 24.60, 'dark': 0.3},     # v10 30分以上悩むタイプ → ソファでPCの画面をじっと見る（イラスト→実写のイメージ動画に）
