@@ -75,8 +75,8 @@ def CARDS(t, nextj, lab, DUR):
      + '</div>'
      + f'<div class="note" data-t="{t(86.78)}">{ICi("clock", 32)}その分を <span class="k">考える時間</span> に</div>'],
     ]
-_PILL = '<div class="pill" style="background:#CF6A8A;font-size:58px;padding:8px 30px 12px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(120,20,60,.25)">デザイン歴6年</div>'
-NOTES = [(None, 9.82, _PILL, 50, 1010)]   # v22：肩書きとして冒頭の顔の間だけ胸元に「デザイン歴6年」（最初のイメージ動画まで）
+_PILL = '<div class="pill" style="background:#CF6A8A;font-size:44px;padding:6px 22px 9px;box-shadow:0 0 0 3px #fff,0 5px 12px rgba(120,20,60,.2);opacity:.82">デザイン歴6年</div>'
+NOTES = [(None, 9.82, _PILL, 60, 1020)]   # v22：肩書きとして冒頭の顔の間だけ胸元に「デザイン歴6年」（最初のイメージ動画まで）
 BROLL = [
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 9.82, 'to': 14.30},                    # 言われた通りにやるだけの作業 → PC作業
     {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 7.5, 'from': 18.36, 'to': 22.26, 'dark': 0.45},      # v9 私もデザインで迷うと → 悩む（口元に手）
