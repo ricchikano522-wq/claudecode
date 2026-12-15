@@ -31,6 +31,9 @@ LPAD = 0.2  # 3つ目に "L" を含む区間は句読点の間を最大約0.4秒
 SPAD, SHORT = 0.02, 0.05  # 0.05〜0.12秒の短い無音（多くは小さい「っ」の詰まり）は約0.04秒までしか詰めない。0.025秒まで詰めると「もっと」が「もと」に聞こえた
 
 cfg = json.load(open(sys.argv[1]))
+EDGE = cfg.get('edge', EDGE)
+TH2, MIN2 = cfg.get('th2'), cfg.get('min2', 0.2)  # 動画ごとに句読点の間をさらに詰める（お任せ v4「句読点の余白をもう少し詰めたい」）：部屋の雑音で -50dB に届かない間が残っていた。
+# th2（例 -45）で MIN2 秒より長く静かな所だけを無音として足す。th 自体を -45 にすると「ほっと」の「っ」（0.125秒）まで句読点扱いで詰まった
 W = sys.argv[2]
 os.makedirs(W + '/parts', exist_ok=True)
 base = os.path.dirname(os.path.abspath(sys.argv[1]))
@@ -58,6 +61,15 @@ for r in cfg['ranges']:
     a2 = a if 'A' in fix else a + max(0, loud[0] * HOP - EDGE)
     b2 = b if 'B' in fix else min(b, a + (loud[-1] + 1) * HOP + EDGE)
     q = db[int(round(a2 / HOP)):int(round(b2 / HOP))] < TH; cur = a2; j = 0
+    if TH2 is not None:
+        q2 = db[int(round(a2 / HOP)):int(round(b2 / HOP))] < TH2; i = 0
+        while i < len(q2):
+            if q2[i]:
+                e = i
+                while e < len(q2) and q2[e]: e += 1
+                if (e - i) * HOP > MIN2: q[i:e] = True  # 声の端まで無音とみなす（端を0.025〜0.05秒残すと詰める効果がほぼ消えた。「進めて」が「詰めて」に聞こえるのは v3 から同じで、詰めたせいではない）
+                i = e
+            else: i += 1
     while j < len(q):
         if q[j]:
             e = j
