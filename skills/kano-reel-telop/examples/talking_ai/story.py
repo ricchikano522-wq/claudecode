@@ -79,8 +79,8 @@ _PILL = '<div class="pill" style="background:#CF6A8A;font-size:44px;padding:6px 
 NOTES = [(None, 9.82, _PILL, 60, 1020)]   # v22：肩書きとして冒頭の顔の間だけ胸元に「デザイン歴6年」（最初のイメージ動画まで）
 BROLL = [
     {'clip': B + '/1AYkeJOHmW2nnU4UVA4lO1ZRQXVJyDeaw.MOV', 'ss': 0, 'from': 9.82, 'to': 14.30},                    # 言われた通りにやるだけの作業 → PC作業
-    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 7.5, 'from': 18.36, 'to': 22.26, 'dark': 0.45},      # v9 私もデザインで迷うと → 悩む（口元に手）
-    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0, 'from': 22.26, 'to': 24.60, 'dark': 0.3},     # v10 30分以上悩むタイプ → ソファでPCの画面をじっと見る（イラスト→実写のイメージ動画に）
+    {'clip': B + '/1RvbP9rWPMK3IngDxVGlEE5ayhzn0_m4y.MOV', 'ss': 0, 'from': 18.36, 'to': 22.26, 'dark': 0.3},     # v27 私もデザインで迷うと → ソファでPCの画面をじっと見る
+    {'clip': B + '/1ded6tkw_cB-1AZvJoxlWaef_vMj7ONxF.MOV', 'ss': 7.5, 'from': 22.26, 'to': 24.60, 'dark': 0.45},      # v27 30分以上悩むタイプだったんですが → 悩む（口元に手）に入れ替え
     {'clip': B + '/1PyImA1XBXPnTgUvysccqA3SqdU6a2TuS.MOV', 'ss': 0, 'from': 24.60, 'to': 26.44},                    # v9 AIに相談するようになって → ソファでPC＋紅茶
     {'clip': B + '/1hbyfXE5IfhN1FM0tWtU4LxcPLRuzCZQK.MOV', 'ss': 0, 'from': 26.44, 'to': 30.04, 'dark': 0.3},     # v9 その30分が消えました → 紅茶を注ぐ（空いた時間・別の動画に切り替え）
     {'clip': B + '/1Lu_KTRiHwbLXNlCbzoNV_88MrDSfwNJq.MOV', 'ss': 2.0, 'from': 38.16, 'to': 43.68, 'dark': 0.3},     # 誰に何をどう伝えるか（考える）→ ノートに書く（窓の中）
