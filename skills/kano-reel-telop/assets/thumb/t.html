@@ -1,0 +1,18 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:"Zen Kaku Gothic New",sans-serif}
+#bg{position:absolute;inset:0;background-size:cover;background-position:center}
+#shade{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(rgba(30,20,15,.7) 40%,rgba(30,20,15,0))}
+#cap{position:absolute;left:40px;right:40px;top:170px;text-align:center;color:#fff;font-weight:900;font-size:118px;line-height:1.32;letter-spacing:.01em;
+ text-shadow:0 5px 0 rgba(40,28,22,.35),0 10px 34px rgba(40,28,22,.65)}
+.r{color:#F0B3B5}.y{color:#FFE27A}
+#cap{-webkit-text-stroke:12px rgba(55,32,28,.6);paint-order:stroke fill}.b{font-size:1.22em}
+.sm{font-size:.72em}
+.bx{display:inline-block;background:#CF6A8A;color:#fff;padding:0 .18em .06em;border-radius:14px;margin:.06em 0;-webkit-text-stroke:0;text-shadow:none;box-shadow:0 8px 22px rgba(80,20,40,.35)}
+.bxw{display:inline-block;background:#fff;color:#B5513F;padding:0 .18em .06em;border-radius:14px;margin:.06em 0;-webkit-text-stroke:0;text-shadow:none;box-shadow:0 8px 22px rgba(80,20,40,.3)}
+#cap.mid{top:auto;bottom:520px}
+
+#pill{position:absolute;left:60px;top:1060px;background:#CF6A8A;color:#fff;font-weight:900;font-size:44px;padding:6px 22px 9px;border-radius:999px;box-shadow:0 0 0 3px #fff,0 5px 12px rgba(120,20,60,.2);opacity:.82}
+</style></head><body><div id="bg"></div><div id="shade"></div><div id="cap"></div>
+<script>window.setT=(bg,html,cls)=>{document.getElementById('cap').className=cls||'';document.getElementById('bg').style.backgroundImage=`url(${bg})`;document.getElementById('cap').innerHTML=html}</script></body></html>

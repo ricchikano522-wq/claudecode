@@ -26,6 +26,7 @@ SPEED_FROM = [(特典案内の元の秒, 1.18)]   # compose.py の倍速は 1.16
 5. 字幕・図解・イメージ動画（story.py → timeline.py）
 6. 静止画で確かめる（preview.py）
 7. 書き出す（compose.py）
+7.5 YouTube ショートのサムネイル（毎回セットで）
 8. デザインの数値
 9. つまずいたこと
 
@@ -196,6 +197,16 @@ python3 scripts/talking/compose.py <作業フォルダ> <出力.mp4> 1.16
 - テロップや倍速だけ直す時：`template.html` / `data.js` を直したら全部やり直し。倍速だけなら `--skip-render` で数分
 - **YouTube ショート版**：リール版の後に `--skip-render --end <特典案内の開始秒>` で書き出す（数分）。特典案内（公式LINE〜）を落とすだけで、ほかはリール版と同じ。秒は `speed.json` の切り替え秒（今回 66.6）
 - 出力は `/home/user/claudecode/reel-sample/kano_short_<名前>_v<番号>.mp4`（YouTube 版は `_youtube_v<番号>`）（`.gitignore` 済み）。版ごとに番号を上げて、前の版と見比べられるようにする
+
+## 7.5 YouTube ショートのサムネイル（毎回、完成後にセットで）
+
+**本人の指示（お任せ完成時）：「YouTube ショート用の静止画もサムネイル案も毎回セットで最後に作成して」**。特典案内のない動画（リール版だけの動画）でも作る。動画が「OK」になったら、続けてサムネイル案を出す。
+
+1. **顔のコマを選ぶ**：`scripts/thumb/facescan.py <元動画> <face_landmarker.task> <scan.json>` で 0.1秒ごとに表情を採点（笑顔・まばたきなし・ブレなし）。上位を一覧にして目で選ぶ。**手がブレているコマは外す**（顔が良くても手の残像が目立つ）。モデルは `https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task`、`pip install mediapipe opencv-python-headless`、`apt-get install libegl1 libgles2`
+2. **背景**：元動画のコマを 1080×1920 で切り出す。**明るさの補正はしない**（白飛びした）。顔を寄せすぎない（等倍〜1.15倍まで）
+3. **文字**：`scripts/thumb/thumb.js <spec.json> <出力>`（`assets/thumb/t.html` と背景画像を同じフォルダに）。3段（上100px・キーワード150px・下94px）、キーワードは黄かピンク、**縁取りなし・淡いシャドウ**、上の黒いグラデーションは不透明度0.55
+4. **文言**：動画の冒頭のフック（最初の一言）に合わせる。見てから期待とずれないように。4案くらい（フックそのまま／問いかけ／数字・3つ／悩みの言葉）
+5. 出力は `reel-sample/kano_short_<名前>_thumb_<案>.jpg`（`.gitignore` 済み。本人の顔なので GitHub に上げない）
 
 ## 8. デザインの数値（template.html）
 
