@@ -76,6 +76,7 @@ for r in cfg['ranges']:
             while e < len(q) and q[e]: e += 1
             s0, e0 = a2 + j * HOP, a2 + e * HOP
             pad = min(LPAD, (e0 - s0) / 2) if 'L' in fix and e0 - s0 > MAXSIL else PAD if e0 - s0 > MAXSIL else SPAD if e0 - s0 > SHORT else None
+            if 'N' in fix: pad = None  # 3つ目に "N"：区間の中は詰めない（ツール v6「覚えるべき機能も」「得意を伸ばして」が細かく切れて聞こえた）
             if pad is not None and j > 0 and e < len(q):
                 segs.append([cur, s0 + pad]); cur = e0 - pad
             j = e
