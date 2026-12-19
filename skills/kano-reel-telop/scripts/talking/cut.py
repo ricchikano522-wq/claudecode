@@ -8,6 +8,7 @@ cut.json の例は examples/talking_shusei/cut.json。
   ranges   : 使う区間 [[開始秒, 終了秒], ...]（元動画の秒）。言い直し・噛み・カット指示の部分はここから外す
              3つ目に [開始, 終了, "A"] / "B" / "AB" を書くと、その端は無音で詰めずに指定秒のまま使う（"L" を足すと区間内の間を緩めに残す）
              （語頭の小さい子音や、語の途中で切りたい時）
+  tail_boost : 語尾だけ持ち上げる最大dB（例 8）。フレーズの終わり0.4秒で、直前の声より6dB以上小さい所だけ上げる（ツール v8）
   pause_after : 言い切りの間 [{"at": 元の秒, "sec": 0.15}]。次の言葉とくっついて切れて聞こえる所に、止めたコマ＋無音を挟む
   seg_fix  : 自動で切った後の細かい直し [{"seg": 直したい区間の開始秒(segs.json の値), "start"/"end": 新しい秒}]
              噛み（「しゃ写真」）や言葉の切れ端（「だからこそ」の「そ」）を音量の波形で探して切る時に使う
@@ -38,6 +39,32 @@ W = sys.argv[2]
 os.makedirs(W + '/parts', exist_ok=True)
 base = os.path.dirname(os.path.abspath(sys.argv[1]))
 src = cfg['src'] if os.path.isabs(cfg['src']) else os.path.join(base, cfg['src'])
+
+def tail_boost(Y, bounds, sr, db_max):
+    """語尾だけ持ち上げる（ツール v8「語尾の音量が小さく聞き取りにくい。語尾の音量のみ上げて」）
+    フレーズの終わり（区間のつなぎ目・80ms以上の無音の手前）から0.4秒以内で、直前1.5秒の声の大きさ（中央値）より
+    6dB以上小さい所を、差の分だけ（最大 db_max）上げる。無音（-50dB未満）は上げない。50msでなめらかにつなぐ"""
+    hop = sr // 100; m = Y.mean(axis=1) / 32768; nf = len(m) // hop
+    lv = np.array([20 * np.log10(np.sqrt(np.mean(m[i * hop:(i + 1) * hop] ** 2)) + 1e-9) for i in range(nf)])
+    voiced = lv > -50; ends = set(min(nf, b // hop) for b in bounds)
+    i = 0
+    while i < nf:  # 無音が8フレーム（80ms）以上続く手前もフレーズの終わり
+        if not voiced[i]:
+            e = i
+            while e < nf and not voiced[e]: e += 1
+            if e - i >= 8: ends.add(i)
+            i = e
+        else: i += 1
+    g = np.zeros(nf)
+    for e in ends:
+        s0 = max(0, e - 40); ref_v = lv[max(0, e - 150):e][voiced[max(0, e - 150):e]]
+        if len(ref_v) < 20: continue
+        ref = np.median(ref_v)
+        for k in range(s0, e):
+            if voiced[k] and lv[k] < ref - 6: g[k] = max(g[k], min(db_max, ref - 6 - lv[k] + 3))
+    g = np.convolve(g, np.ones(5) / 5, mode='same')
+    gl = np.interp(np.arange(len(Y)), np.arange(nf) * hop + hop / 2, 10 ** (g / 20))
+    return np.clip(Y * gl[:, None], -32767, 32767)
 
 def sh(*a):
     subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', *a], check=True)
@@ -119,8 +146,12 @@ for i, (a, b) in enumerate(segs):
     f1, f2 = int(0.012 * sr), int(0.03 * sr)
     seg[:f1] *= np.linspace(0, 1, f1)[:, None]; seg[-f2:] *= np.linspace(1, 0, f2)[:, None]; aud.append(seg)
 open(W + '/parts/list.txt', 'w').write('\n'.join(L))
+Y = np.concatenate(aud)
+if cfg.get('tail_boost'):
+    bounds = np.cumsum([len(x) for x in aud])[:-1]
+    Y = tail_boost(Y, bounds, sr, cfg['tail_boost'])
 out = wave.open(W + '/audio.wav', 'wb'); out.setnchannels(2); out.setsampwidth(2); out.setframerate(sr)
-out.writeframes(np.concatenate(aud).astype(np.int16).tobytes()); out.close()
+out.writeframes(Y.astype(np.int16).tobytes()); out.close()
 json.dump([n / 30 for n in NF], open(W + '/act.json', 'w'))
 sh('-f', 'concat', '-safe', '0', '-i', W + '/parts/list.txt', '-i', W + '/audio.wav',
    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'pcm_s16le', W + '/raw.mov')
