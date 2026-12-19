@@ -212,7 +212,7 @@ python3 scripts/talking/compose.py <作業フォルダ> <出力.mp4> 1.16
 
 **本人の指示（お任せ完成時）：「YouTube ショート用の静止画もサムネイル案も毎回セットで最後に作成して」**。特典案内のない動画（リール版だけの動画）でも作る。動画が「OK」になったら、続けてサムネイル案を出す。
 
-1. **顔のコマを選ぶ**：`scripts/thumb/facescan.py <元動画> <face_landmarker.task> <scan.json>` で 0.1秒ごとに表情を採点（笑顔・まばたきなし・ブレなし）。上位を一覧にして目で選ぶ。**手がブレているコマは外す**（顔が良くても手の残像が目立つ）。モデルは `https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task`、`pip install mediapipe opencv-python-headless`、`apt-get install libegl1 libgles2`
+1. **顔のコマを選ぶ**：`scripts/thumb/facescan.py <元動画> <face_landmarker.task> <scan.json>` で 0.1秒ごとに表情を採点（笑顔・まばたきなし・ブレなし）。上位を一覧にして目で選ぶ。**話している途中のコマは使わない**（「顔が事故ってる」と言われた）：点数は「笑顔×1.5−まばたき×2−口の開き×1.5−すぼめ」、前後0.1秒で笑顔と口の開きが変わらないコマだけ。**顔だけを拡大した一覧で**、口が開いたもの・目が細いものを外す。**手がブレているコマは外す**（顔が良くても手の残像が目立つ）。モデルは `https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task`、`pip install mediapipe opencv-python-headless`、`apt-get install libegl1 libgles2`
 2. **背景**：元動画のコマを 1080×1920 で切り出す。**明るさの補正はしない**（白飛びした）。顔を寄せすぎない（等倍〜1.15倍まで）
 3. **文字**：`scripts/thumb/thumb.js <spec.json> <出力>`（`assets/thumb/t.html` と背景画像を同じフォルダに）。3段（上100px・キーワード150px・下94px）、キーワードは黄かピンク、**縁取りなし・淡いシャドウ**、上の黒いグラデーションは不透明度0.55
 4. **文言**：**答えを書かない。「なぜ？」「何？」が残る形にする**（ツール：「全部覚えない」「1つに絞る」は答えになっていて疑問が生まれないと言われた）。型：中身を伏せる（「先にやること」）／問いかけ（「どれを選ぶ？」）／意外な主張（「完璧に覚えるほど仕事が遠のく」）／体験の続き（「1週間で挫折→そこで私が選んだ道」）。動画の冒頭のフック（最初の一言）に合わせる。見てから期待とずれないように。4案くらい（フックそのまま／問いかけ／数字・3つ／悩みの言葉）
