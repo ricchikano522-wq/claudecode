@@ -106,6 +106,8 @@ for r in cfg['ranges']:
             if 'N' in fix: pad = None  # 3つ目に "N"：区間の中は詰めない（ツール v6「覚えるべき機能も」「得意を伸ばして」が細かく切れて聞こえた）
             if pad is not None and j > 0 and e < len(q):
                 segs.append([cur, s0 + pad]); cur = e0 - pad
+            elif pad is not None and j == 0 and e < len(q) and 'A' not in fix:
+                cur = e0 - pad  # 区間の頭が th2 で無音になった時も詰める（ツール v9「伸ばしていくことです」の後の0.45秒の無音が残っていた）
             j = e
         else:
             j += 1
