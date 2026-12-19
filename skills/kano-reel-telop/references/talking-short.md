@@ -215,7 +215,7 @@ python3 scripts/talking/compose.py <作業フォルダ> <出力.mp4> 1.16
 1. **顔のコマを選ぶ**：`scripts/thumb/facescan.py <元動画> <face_landmarker.task> <scan.json>` で 0.1秒ごとに表情を採点（笑顔・まばたきなし・ブレなし）。上位を一覧にして目で選ぶ。**手がブレているコマは外す**（顔が良くても手の残像が目立つ）。モデルは `https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task`、`pip install mediapipe opencv-python-headless`、`apt-get install libegl1 libgles2`
 2. **背景**：元動画のコマを 1080×1920 で切り出す。**明るさの補正はしない**（白飛びした）。顔を寄せすぎない（等倍〜1.15倍まで）
 3. **文字**：`scripts/thumb/thumb.js <spec.json> <出力>`（`assets/thumb/t.html` と背景画像を同じフォルダに）。3段（上100px・キーワード150px・下94px）、キーワードは黄かピンク、**縁取りなし・淡いシャドウ**、上の黒いグラデーションは不透明度0.55
-4. **文言**：動画の冒頭のフック（最初の一言）に合わせる。見てから期待とずれないように。4案くらい（フックそのまま／問いかけ／数字・3つ／悩みの言葉）
+4. **文言**：**答えを書かない。「なぜ？」「何？」が残る形にする**（ツール：「全部覚えない」「1つに絞る」は答えになっていて疑問が生まれないと言われた）。型：中身を伏せる（「先にやること」）／問いかけ（「どれを選ぶ？」）／意外な主張（「完璧に覚えるほど仕事が遠のく」）／体験の続き（「1週間で挫折→そこで私が選んだ道」）。動画の冒頭のフック（最初の一言）に合わせる。見てから期待とずれないように。4案くらい（フックそのまま／問いかけ／数字・3つ／悩みの言葉）
 5. 出力は `reel-sample/kano_short_<名前>_thumb_<案>.jpg`（`.gitignore` 済み。本人の顔なので GitHub に上げない）
 
 ## 8. デザインの数値（template.html）
