@@ -24,6 +24,7 @@ const fs = require('fs'), path = require('path');
       const c = document.getElementById('cap'); c.style.top = '80px';
       for (const e of [c, ...c.querySelectorAll('*')]) { e.style.webkitTextStroke = '0'; e.style.textShadow = '0 4px 20px rgba(40,25,20,.55),0 2px 6px rgba(40,25,20,.35)'; }
     });
+    await p.evaluate(src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; }), it.bg);  // 背景画像の読み込みを待つ（ツール：1枚目が背景なしで書き出された）
     await p.waitForTimeout(300); await p.screenshot({path: `${O}/thumb_${it.name}.png`});
   }
   await b.close();
