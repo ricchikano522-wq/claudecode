@@ -19,6 +19,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 .jp:not(.vt) .kb{background:none!important;color:#E7A7A9!important;padding:0;margin:0;border-radius:0;font-size:1em;text-shadow:0 3px 0 rgba(40,28,22,.3),0 8px 26px rgba(40,28,22,.55)}
 .jp:not(.vt) .kb.kw{color:#FFE27A!important}
 .jp:not(.vt) .kb.big{font-size:1.25em}
+.gr{display:none}  /* gr：字幕の頭に置く目印。シーンの間ずっと少しずつ大きくなる（YESマン v4） */
 .jp:not(.vt) .kb{display:inline-block;transform-origin:50% 60%}
 .jp:not(.vt) .kb.kw{transform-origin:50% 95%}  /* ドスンの着地で下を支点に潰れる */
 .jp.mid.mc .L{font-family:'Shippori Mincho B1',serif;font-weight:800;color:#fff!important;letter-spacing:.06em}  /* 深刻さを伝える白い明朝 */
@@ -163,7 +164,7 @@ window.seek=t=>{
     if(it.kind==='ovimg'){const q=clamp(u/0.3),z=back(q);it.d.style.opacity=clamp(q*1.5)*clamp((it.t1-t)/0.2);it.d.style.transform=`translateY(-50%) scale(${0.7+0.3*z})`;continue}
     if(it.kind==='spot'){const q=ease(clamp(u/0.3)*clamp((it.t1-t)/0.2));it.d.style.opacity=q;continue}
     if(it.kind==='jp'){
-      if(it.P&&T.anim==='C'){let pt=-1e9;it.S.forEach((l,i)=>{const t0=T.linegap?(pt=Math.max(it.ct&&it.ct.length?it.ct[Math.min(it.L0[i],it.ct.length-1)]:it.t0,pt+T.linegap)):it.t0;const p=ease(clamp((t-t0)/0.45));l.style.opacity=p;l.style.transform='none';l.style.filter=p<1?`blur(${(1-p)*14}px)`:'none'});
+      if(it.P&&T.anim==='C'){if(it.gr===undefined)it.gr=!!it.d.querySelector('.gr');const g=it.gr?0.86+0.24*ease(clamp(u/Math.max(0.5,it.t1-it.t0))):1;let pt=-1e9;it.S.forEach((l,i)=>{const t0=T.linegap?(pt=Math.max(it.ct&&it.ct.length?it.ct[Math.min(it.L0[i],it.ct.length-1)]:it.t0,pt+T.linegap)):it.t0;const p=ease(clamp((t-t0)/0.45));l.style.opacity=p;l.style.transform=g===1?'none':`scale(${g})`;l.style.transformOrigin='50% 50%';l.style.filter=p<1?`blur(${(1-p)*14}px)`:'none'});
         // 強調語に変化をつける（AI v16「淡々と表示されるだけ。要点はボーンと大きく」）：要点（big）＝言った瞬間にボーンと飛び出す／強調＝ぷくっと弾む／注意（kw）＝上からドスンと落ちる
         if(!it.K){it.K=[...it.d.querySelectorAll('.kb')].map(k=>({k,i:Math.max(0,it.P.indexOf(k.querySelector('.ch')))}))}
         for(const {k,i} of it.K){const tk=T.linegap&&it.ct&&it.ct.length?it.ct[Math.min(i,it.ct.length-1)]:it.t0+0.12;const q=clamp((t-tk)/0.42);

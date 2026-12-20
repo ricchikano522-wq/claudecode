@@ -94,7 +94,7 @@ for r in cfg['ranges']:
             if q2[i]:
                 e = i
                 while e < len(q2) and q2[e]: e += 1
-                if (e - i) * HOP > MIN2 and not any(pa < a2 + e * HOP and a2 + i * HOP < pb for pa, pb in PROTECT): q[i:max(i, e - (PRE2 if e < len(q2) else 0))] = True  # 声の端まで無音とみなす（端を0.025〜0.05秒残すと詰める効果がほぼ消えた。「進めて」が「詰めて」に聞こえるのは v3 から同じで、詰めたせいではない）
+                if (e - i) * HOP > MIN2 and not any(pa + 0.15 < a2 + e * HOP and a2 + i * HOP < pb - 0.1 for pa, pb in PROTECT): q[i:max(i, e - (PRE2 if e < len(q2) else 0))] = True  # 声の端まで無音とみなす（端を0.025〜0.05秒残すと詰める効果がほぼ消えた。「進めて」が「詰めて」に聞こえるのは v3 から同じで、詰めたせいではない）
                 i = e
             else: i += 1
     while j < len(q):
@@ -103,7 +103,7 @@ for r in cfg['ranges']:
             while e < len(q) and q[e]: e += 1
             s0, e0 = a2 + j * HOP, a2 + e * HOP
             pad = min(LPAD, (e0 - s0) / 2) if 'L' in fix and e0 - s0 > MAXSIL else PAD if e0 - s0 > MAXSIL else SPAD if e0 - s0 > SHORT else None
-            if any(pa < e0 and s0 < pb for pa, pb in PROTECT): pad = None  # protect の中は th でも詰めない（YESマン v3「にとって」の「っ」の詰まりが -50dB 未満で詰められ「とて」になった）
+            if any(pa + 0.15 < e0 and s0 < pb - 0.1 for pa, pb in PROTECT): pad = None  # 窓の前後の余白（-0.15/+0.1）は除いて語の中だけ見る（YESマン v4：文頭の「実は」「もっと」の窓が前の無音にかかり、文の間が切れずに残った）  # protect の中は th でも詰めない（YESマン v3「にとって」の「っ」の詰まりが -50dB 未満で詰められ「とて」になった）
             if 'N' in fix: pad = None  # 3つ目に "N"：区間の中は詰めない（ツール v6「覚えるべき機能も」「得意を伸ばして」が細かく切れて聞こえた）
             if pad is not None and j > 0 and e < len(q):
                 segs.append([cur, s0 + pad]); cur = e0 - pad
